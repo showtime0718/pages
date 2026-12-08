@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《Claude 自動剪輯提示詞 20 個》｜AI 一人公司實驗室</title>
+<meta name="description" content="念錯、氣口、閒聊自動剪，配樂音效、字幕上色、動畫自動加，還能複製別人的剪輯風格。20 個複製就能用的 Claude 自動剪輯提示詞。">
+<style>
+  :root{
+    --bg:#f7f3ec; --card:#ffffff; --ink:#1f1d1a; --muted:#6b655c;
+    --accent:#e8692c; --accent-ink:#ffffff; --line:#e6dfd3; --soft:#fdf0e8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .topbar{background:var(--ink);color:#fff;font-size:14px}
+  .topbar a{display:block;padding:12px 20px;text-align:center;text-decoration:none}
+  .topbar b{color:var(--accent)}
+  header{padding:48px 0 24px}
+  .series{display:inline-block;font-size:13px;letter-spacing:.05em;color:var(--accent);
+    background:var(--soft);padding:4px 12px;border-radius:999px;font-weight:600}
+  h1{font-size:30px;line-height:1.35;margin:16px 0 12px}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .how{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:15px}
+  .how ol{margin:6px 0 0;padding-left:20px}
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+  nav.toc a{font-size:14px;text-decoration:none;background:var(--card);border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px}
+  section.cat{padding-top:28px}
+  h2{font-size:21px;margin:0 0 4px}
+  .cat-note{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .p-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+  .p-title{font-weight:700;font-size:16px}
+  .p-num{color:var(--accent);margin-right:6px}
+  .p pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;
+    background:#faf8f4;border-radius:10px;padding:10px 12px;color:#2b2925}
+  button.copy{flex:none;border:0;background:var(--ink);color:#fff;font-size:13px;padding:6px 12px;
+    border-radius:8px;cursor:pointer}
+  button.copy.done{background:var(--accent)}
+  .tip{font-size:14px;color:var(--muted);margin:24px 0 0;padding:14px 16px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0}
+  .sales{margin:48px 0 0;background:var(--ink);color:#fff;border-radius:20px;padding:32px 24px}
+  .sales h2{font-size:24px;color:#fff;margin-bottom:8px}
+  .sales .promise{font-size:17px;color:#f3d9c9;margin:0 0 20px}
+  .sales h3{font-size:16px;margin:24px 0 8px;color:var(--accent)}
+  .sales ul{margin:0;padding-left:20px}
+  .sales li{margin-bottom:6px}
+  .price{margin:24px 0 8px;font-size:15px;color:#d9d2c7}
+  .price b{font-size:26px;color:#fff}
+  .cta{display:block;text-align:center;background:var(--accent);color:var(--accent-ink);text-decoration:none;
+    font-weight:700;font-size:18px;padding:16px;border-radius:12px;margin-top:12px}
+  .small{font-size:13px;color:#b8b0a4;margin-top:10px;text-align:center}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:32px 0 48px}
+
+  .star{display:inline-block;font-size:12px;background:var(--soft);color:var(--accent);padding:1px 8px;border-radius:999px;margin-left:6px;font-weight:600;vertical-align:middle}
+  .ex{margin-top:10px;font-size:14px;border:1px dashed var(--accent);border-radius:10px;padding:10px 12px;background:#fffaf6}
+  .ex b{color:var(--accent)}
+  .ex pre{background:none;padding:0;margin-top:4px;font-size:14px}
+  .stats{display:flex;gap:10px;margin:18px 0}
+  .stats div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .stats b{display:block;font-size:22px;color:var(--accent)}
+  .stats span{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="topbar"><a href="https://www.instagram.com/wayne_fq/">每天拆 1 個 AI 省時技巧 → <b>追蹤 IG @wayne_fq</b></a></div>
+
+<div class="wrap">
+  <header>
+    <span class="series">AI 一人公司實驗室｜短影音系列</span>
+    <h1>《Claude 自動剪輯提示詞 20 個》</h1>
+    <p class="lead">做短影音最麻煩的就是剪輯：一句一句剪氣口、配音樂，還要想特效。現在我只負責拍，拍完毛片整支丟給 Claude。這 20 個提示詞，就是我交給它的指令，從剪掉念錯的句子、配樂音效、字幕上色，到照別人的風格剪，一步一步帶你做完。</p>
+    <div class="stats">
+      <div><b>20</b><span>個提示詞</span></div>
+      <div><b>6</b><span>個步驟</span></div>
+      <div><b>5</b><span>個我最常用</span></div>
+    </div>
+    
+    <div class="how">
+      <b>怎麼用最有效</b>
+      <ol>
+        <li>按「複製」，貼到 Claude。建議用 Claude Code，它能直接讀寫你的影片檔；用網頁版就把影片或錄音上傳。</li>
+        <li>把【中括號】換成你的檔名、旁白稿和喜歡的樣式，越具體越好。</li>
+        <li>第一次先用「一鍵自動剪輯總指令」跑完整支，再用後面的單項指令修你不滿意的地方。</li>
+      </ol>
+    </div>
+    <nav class="toc" id="toc"></nav>
+  </header>
+
+  <main id="list"></main>
+
+  <p class="tip">小提醒：Claude 剪完的是初版，一定要自己從頭看一遍再發。拍的時候念錯就停一下、整句重念，它會更好找。</p>
+
+  <section class="sales" id="join">
+    <h2>下週開放：AI 一人公司實驗室</h2>
+    <p class="promise">一個人、一支手機，用 AI 把短影音和日常工作都做完。</p>
+    <h3>裡面會有什麼</h3>
+    <ul>
+      <li><b>完整提示詞庫</b>：短影音、上班族工作、接案，持續更新。</li>
+      <li><b>我的短影音 AI 工作流</b>：從選題到發片，實際操作一步一步示範。</li>
+      <li><b>每週一次直播</b>：新工具實測，現場幫你改腳本。</li>
+      <li><b>作業與交流區</b>：把你的影片貼上來，我和同學一起給建議。</li>
+    </ul>
+    <h3>想第一時間知道？</h3>
+    <ul>
+      <li>追蹤 IG @wayne_fq，開放當天會在限時動態公布。</li>
+      <li>私訊我「社群」加入候補名單，開放時先通知你並給早鳥價。</li>
+    </ul>
+    <a class="cta" href="https://ig.me/m/wayne_fq">私訊「社群」加入候補 →</a>
+    <p class="small">這週每天還會再送一份免費資源，追蹤就不會錯過。</p>
+  </section>
+
+  <footer>© 阿瑋｜AI 一人公司實驗室 · IG @wayne_fq</footer>
+</div>
+
+<script>
+const DATA = [
+ {id:"setup", name:"開工：一句話交給 Claude", note:"先用總指令跑一次完整流程，熟了再用後面的單項指令微調。建議用 Claude Code（能直接處理影片檔），網頁版就把檔案上傳。", items:[
+  {t:"一鍵自動剪輯總指令", star:1, p:"你是我的短影音剪輯師。這是我拍好的毛片：【檔名】，直式 1080×1920，口播約【X】秒。\n請照順序幫我剪好：\n1. 降噪，音量調到一致。\n2. 轉成逐字稿（繁體中文、台灣用語），標上每句的起訖時間。\n3. 同一句念了很多次，只留最後一次。\n4. 剪掉換氣的氣口、嗯啊停頓、閒聊，和我低頭看提詞的空檔。\n5. 上字幕，每行不超過 14 個字，重點字上色【顏色】並放大。\n6. 配上原創配樂（人聲出現時自動調低）和重點音效。\n7. 重點的地方加簡單動畫（標題彈出、數字跑動、清單逐條出現）。\n每一步做完先跟我說你剪掉了哪些地方，全部完成再輸出 mp4。",
+   ex:"已剪掉：00:12–00:15 念錯的「第一個…」（保留 00:16 重念那次）\n00:31–00:34 低頭看提詞的空檔\n共刪 14 處氣口，影片從 58 秒變 34 秒"},
+  {t:"先把環境裝好", p:"我要在這台電腦用你剪輯影片。請幫我檢查並安裝需要的工具：ffmpeg（剪接、降噪、混音）、語音轉文字（例如 Whisper）、做字幕和動畫需要的套件。\n裝好後用一段 5 秒的測試影片跑一次，確認每個工具都能用，最後告訴我之後只要說哪一句話就能開始剪。"},
+  {t:"告訴 Claude 我的影片規格", p:"以後幫我剪的影片都照這個規格，請記住：\n- 尺寸：【1080×1920 直式】\n- 長度：【30–45 秒】\n- 字幕：【字體】、白底黑字，重點字用【顏色】\n- 配樂：【輕快／溫暖／科技感】，音量【小聲不蓋過人聲】\n- 開頭 3 秒放大標題：【例如：剪輯交給 Claude】\n- 結尾放：【留言關鍵字或追蹤提示】\n請把這些整理成一份「我的剪輯規格」，之後每次剪片前先讀一次。"}
+ ]},
+ {id:"cut", name:"念錯、氣口、閒聊，Claude 幫你剪", note:"拍的時候念錯就停一下，整句重念。剩下的交給 Claude 找。", items:[
+  {t:"念錯的，只留最後一次", star:1, p:"這是我毛片的逐字稿（含時間）：\n【貼上，或叫它自己先轉】\n\n我念錯時會停一下再整句重念。請找出所有「同一句念了不只一次」的地方，只保留最後一次，前面念錯的全部剪掉。\n剪之前先列出表格：原句、保留的時間、刪掉的時間，讓我確認。"},
+  {t:"剪掉氣口和嗯啊", p:"請把影片裡所有超過【0.3】秒的停頓、換氣聲、「嗯」「啊」「那個」剪掉。\n每句之間保留約【0.15】秒，聽起來才自然，不要剪到字的尾音。\n剪完告訴我原本幾秒、剪完幾秒、一共剪了幾處。"},
+  {t:"刪掉閒聊和看提詞的空檔", p:"我的旁白稿是：\n【貼上旁白稿】\n\n請拿毛片的逐字稿跟旁白稿對照，稿子裡沒有的內容（閒聊、自言自語、「等一下我重來」），還有我低頭看提詞、沒在講話的空檔，全部刪掉。\n有拿不準要不要刪的，列出來問我。"},
+  {t:"先給我剪輯清單，我確認再剪", p:"先不要動影片。請聽完整支毛片，給我一份剪輯清單：\n1. 要刪的段落（時間＋原因：念錯／氣口／閒聊／空檔）\n2. 建議加字幕重點的句子\n3. 建議加音效或動畫的位置\n我回「OK」你再開始剪；我說哪幾條不要，你就跳過。"},
+  {t:"太長了，幫我砍到 X 秒", p:"剪完的影片目前【X】秒，我想控制在【Y】秒內。\n請建議可以整句拿掉、但不影響意思的句子，按重要性排序，並說明拿掉每一句能省幾秒。也可以建議整體加速（例如 1.1 倍，不變聲）。"}
+ ]},
+ {id:"sound", name:"降噪、配樂、音效，Claude 幫你配", note:"手機錄音也能聽起來乾淨，配樂和音效不用自己挑。", items:[
+  {t:"降噪＋音量一致", p:"這段錄音是用手機在【房間／辦公室】錄的，有【冷氣聲／回音／車聲】。\n請幫我降噪，人聲要清楚但不要變得像機器人；再把整支音量調到一致（約 -14 LUFS，適合 IG 和 YouTube）。\n做完給我降噪前後各 5 秒對照，讓我聽差別。"},
+  {t:"配上原創配樂", p:"請幫這支影片配背景音樂，風格【輕快／溫暖／科技感】，長度跟影片一樣。\n要求：不能用有版權的歌；有人聲時配樂自動調低，沒講話時稍微拉高；開頭淡入、結尾淡出。\n我喜歡配樂大聲一點，但不能蓋過人聲。"},
+  {t:"重點加音效", p:"請看逐字稿，在這些地方加短音效：\n- 標題出現：「咻」\n- 列出第一、第二、第三點：「叮」\n- 數字或結果出現：「噹」\n- 好笑的地方：輕微的效果音\n音效要短、音量比人聲小，整支不要超過【8】個，免得太吵。加完列出每個音效的時間點。"}
+ ]},
+ {id:"caption", name:"字幕上色、加動畫，Claude 幫你做", note:"講什麼字幕就出現什麼，重點字自動上色、放大。", items:[
+  {t:"自動字幕＋重點上色", star:1, p:"請幫影片上字幕：\n- 跟著我講話的時間出現，一句一行，每行不超過 14 個字。\n- 用繁體中文、台灣用語，錯字和同音字照我的旁白稿修正：【貼上旁白稿】\n- 每句挑 1–2 個重點詞，用【顏色，例如陶土橘】上色並放大。\n- 字幕放在畫面下方三分之一，不要擋到臉。\n先給我全部字幕和重點詞的清單確認，再燒進影片。"},
+  {t:"字幕斷句修順", p:"以下是自動產生的字幕：\n【貼上】\n\n請重新斷句：不要把一個詞拆在兩行，不要只剩一個字在下一行，每行 8–14 字，標點全部拿掉，口語贅字（就是、然後）刪掉。時間軸跟著調整。"},
+  {t:"重點的地方加動畫", p:"請看逐字稿，幫我在畫面加簡單動畫：\n- 開頭 3 秒：大標題彈出【標題】\n- 講到步驟時：清單一條一條出現\n- 講到數字時：數字從 0 跑到終值\n- 講到「以前 vs 現在」時：左右對照\n動畫要乾淨、跟著講話的節奏出現，不要擋到字幕和人。先列出每個動畫的時間和內容給我看。"},
+  {t:"做封面和開頭 3 秒", p:"這支影片在講【主題】。\n請給我 5 個開頭 3 秒的大標題（每個 12 字內，要有具體結果或反常識），選一個你最推薦的放進影片開頭，並截一張當封面圖，標題字要大到手機上一眼看得清楚。"}
+ ]},
+ {id:"style", name:"喜歡誰的風格，直接複製", note:"看到喜歡的影片，丟給 Claude，叫它照這個風格剪你的。", items:[
+  {t:"拆解別人的剪輯風格", star:1, p:"這是我很喜歡的一支短影音：【上傳影片或貼連結的截圖＋逐字稿】\n請幫我拆解它的剪輯風格：\n1. 字幕：字體感覺、大小、位置、顏色、重點怎麼標\n2. 節奏：平均幾秒換一個畫面，句子間停頓多長\n3. 轉場和動畫：用了哪幾種\n4. 配樂和音效：風格、音量、在哪裡下\n5. 開頭 3 秒怎麼抓住人\n整理成一份我可以照做的「風格說明書」。"},
+  {t:"照這個風格剪我的影片", p:"請用剛剛整理的「風格說明書」剪我的影片：【檔名】。\n字幕樣式、轉場節奏、配樂感覺都照它做，但內容和畫面用我自己的，不要直接拿對方的素材。\n剪完列出你照搬了哪幾點、哪幾點因為我的素材不同而調整。"},
+  {t:"存成我自己的剪輯模板", p:"這一支剪出來我很滿意。請把這次的設定存成「我的剪輯模板」：字幕樣式、重點顏色、配樂風格和音量、音效清單、動畫種類、開頭和結尾格式。\n以後我只要說「用我的模板剪」，你就照這份設定做，不用再問一次。"}
+ ]},
+ {id:"check", name:"最後檢查，哪裡想改說一句", note:"你只要看一遍，哪裡想改再說。", items:[
+  {t:"輸出前全面檢查", star:1, p:"輸出前請幫我全面檢查一次：\n1. 重新把成品轉成逐字稿，跟旁白稿比對，有沒有漏句、重複、剪到半個字。\n2. 字幕有沒有錯字、超出畫面、擋到臉。\n3. 配樂和音效有沒有蓋過人聲，結尾那句有沒有聽得清楚。\n4. 每 5 秒截一張圖給我看。\n有問題先修，再告訴我修了哪些。"},
+  {t:"哪裡想改，說一句就好", p:"我看完了，請幫我改這幾個地方：\n- 【00:08】那句字幕重點改成「【詞】」\n- 【00:15】音效太吵，拿掉\n- 【00:22】那段節奏太慢，再剪緊一點\n- 配樂整體再大聲一點\n只改我說的地方，其他維持原樣，改完重新輸出。"}
+ ]}
+];
+
+const toc = document.getElementById('toc');
+const list = document.getElementById('list');
+let n = 0;
+function copyText(text, btn) {
+  const done = () => { btn.textContent = '已複製'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = '複製'; btn.classList.remove('done'); }, 1500); };
+  if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, () => fallback()); } else fallback();
+  function fallback() { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+}
+DATA.forEach(cat => {
+  const a = document.createElement('a');
+  a.href = '#' + cat.id; a.textContent = cat.name;
+  toc.appendChild(a);
+  const sec = document.createElement('section');
+  sec.className = 'cat'; sec.id = cat.id;
+  const h = document.createElement('h2'); h.textContent = cat.name; sec.appendChild(h);
+  const note = document.createElement('p'); note.className = 'cat-note'; note.textContent = cat.note; sec.appendChild(note);
+  cat.items.forEach(it => {
+    n++;
+    const d = document.createElement('div'); d.className = 'p';
+    d.innerHTML = '<div class="p-head"><span class="p-title"><span class="p-num"></span><span class="t"></span></span><button class="copy" type="button">複製</button></div><pre></pre>';
+    d.querySelector('.p-num').textContent = String(n).padStart(2, '0');
+    d.querySelector('.t').textContent = it.t;
+    if (it.star) { const s = document.createElement('span'); s.className = 'star'; s.textContent = '我最常用'; d.querySelector('.p-title').appendChild(s); }
+    d.querySelector('pre').textContent = it.p;
+    if (it.ex) { const e = document.createElement('div'); e.className = 'ex';
+      e.innerHTML = '<b>範例輸出</b><pre></pre>'; e.querySelector('pre').textContent = it.ex; d.appendChild(e); }
+    const btn = d.querySelector('button');
+    btn.addEventListener('click', () => copyText(it.p, btn));
+    sec.appendChild(d);
+  });
+  list.appendChild(sec);
+});
+</script>
+</body>
+</html>
