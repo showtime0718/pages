@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>輪播 5 張公式｜阿瑋</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#5c5c5c;--accent:#c0392b;--line:#e6e1d8;--bg:#fdfbf7;--card:#fff}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75}
+.wrap{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;font-size:14px}
+h1{font-size:34px;line-height:1.35;margin:10px 0 14px}
+h2{font-size:24px;margin:44px 0 12px}
+p{margin:10px 0}.muted{color:var(--muted)}
+.lead{font-size:18px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;
+padding:18px 20px;margin:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary.no{color:var(--accent);margin-right:8px}
+summary.hint{float:right;color:var(--muted);font-weight:400;font-size:14px}
+.prompt{background:#faf6ee;border:1px dashed var(--line);border-radius:10px;
+padding:14px 16px;white-space:pre-wrap;font-size:15px;margin-top:12px}
+button.copy{margin-top:10px;background:var(--ink);color:#fff;border:0;border-radius:999px;
+padding:8px 18px;font-size:15px;cursor:pointer}
+.about{border-top:2px solid var(--ink);margin-top:56px;padding-top:28px}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+border-radius:999px;padding:12px 26px;font-weight:700;margin-top:14px}
+ul{padding-left:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">免費資料包 · 阿瑋｜AI 一人公司實驗室</div>
+<h1>一張圖塞滿字，沒人滑到第 2 張</h1>
+<p class="lead">你以為輪播是把一篇文章切成 5 段，其實是 <strong>5 次讓人決定要不要繼續滑</strong>。</p>
+<p>我一個人做帳號，每天要出輪播。以前每張都塞滿，以為資訊越多越有價值，結果第 1 張就被滑掉。後來我改成 5 張各做一件事，下面每張都有可以直接複製給你的 AI 的提示詞，點開就能用。</p>
+
+<h2>5 張，各做一件事</h2>
+
+<details>
+<summary><span class="no">01</span>鉤子：先講結果，不講背景<span class="hint">點開看提示詞</span></summary>
+<p>第 1 張沒留住人，後面 4 張寫再好都沒用。先丟結果或問題，不要先自我介紹。</p>
+<div class="prompt" id="p1">請幫我寫 IG 輪播第 1 張的鉤子，給我 3 個版本選。
+
+主題：
+目標觀眾：
+
+要求：先講結果或丟一個問題，不要講背景、不要自我介紹。每一版都要有具體角色、會失去的東西，15 字以內講完。</div>
+<button class="copy" data-target="p1">複製提示詞</button>
+</details>
+
+<details>
+<summary><span class="no">02</span>痛點：講他卡住的那一幕<span class="hint">點開看提示詞</span></summary>
+<p>不講大道理，講具體場景。「很忙」沒感覺，「下班只剩 1 小時還要想題材」才有。</p>
+<div class="prompt" id="p2">請幫我寫輪播第 2 張：痛點。
+
+主題：
+觀眾卡住的場景：
+
+要求：80–120 字，寫那一幕發生什麼事、他心裡在想什麼，不要用形容詞堆疊，不要給解法，解法留到下一張。</div>
+<button class="copy" data-target="p2">複製提示詞</button>
+</details>
+
+<details>
+<summary><span class="no">03</span>框架：給步驟，不給感想<span class="hint">點開看提示詞</span></summary>
+<p>這張決定人家要不要收藏。編號清單、每步一句話，讓人截圖存起來。</p>
+<div class="prompt" id="p3">請幫我把這個主題整理成輪播第 3 張的框架清單。
+
+主題：
+我實際的做法：
+
+要求：3–5 步，每步一句話講完，動詞開頭。不要感想、不要雞湯句。最後加一句「第幾步最多人跳過」。</div>
+<button class="copy" data-target="p3">複製提示詞</button>
+</details>
+
+<details>
+<summary><span class="no">04</span>證據：放真的做過的數字<span class="hint">點開看提示詞</span></summary>
+<p>形容詞沒人信，數字和過程才有。沒有大數字沒關係，放你真的做過的那一次。</p>
+<div class="prompt" id="p4">請幫我寫輪播第 4 張：證據。
+
+我真的做過的事：
+
+要求：80–120 字，只用我給的數字，不准自己編造或放大。寫清楚「做了什麼 → 結果是什麼」，結尾一句話收。</div>
+<button class="copy" data-target="p4">複製提示詞</button>
+</details>
+
+<details>
+<summary><span class="no">05</span>CTA：只留一個動作<span class="hint">點開看提示詞</span></summary>
+<p>同時叫人收藏、分享、留言，結果一個都不做。只留一個：追蹤＋留言關鍵字。</p>
+<div class="prompt" id="p5">請幫我寫輪播第 5 張 CTA。
+
+我要送的資料：
+留言關鍵字：
+
+要求：只留一個動作——先追蹤、再留言關鍵字、私訊傳完整版。補一句「沒追蹤訊息可能會被擋掉」。不要同時叫人收藏或分享。</div>
+<button class="copy" data-target="p5">複製提示詞</button>
+</details>
+
+<h2>用之前，先知道這三件事</h2>
+<ul>
+<li><strong>這是公式，不是教材。</strong>上面是 5 張的分工和示範提示詞，讓你知道怎麼拆，不含我的輪播產線技能檔全文。</li>
+<li><strong>數字自己核對。</strong>AI 寫得快，但你沒做過的事不要寫上去，證據那張尤其。</li>
+<li><strong>先做一組再說。</strong>拿你最近一篇文套一次，看第 1 張留不留得住人。</li>
+</ul>
+
+<div class="about">
+<div class="kicker">ABOUT — 介紹</div>
+<h2>我是阿瑋，一個人用 AI 做完團隊的事</h2>
+<p>我離開家族企業，一個人出來做自媒體。沒有團隊、沒有剪輯師、沒有文案，寫腳本、做影片、經營脆和 IG，全部靠 AI 工具把事情做完。</p>
+<p>這套 5 張公式是我每天真的在用的產線其中一段。我在脆和 IG 每天拆 1 個 AI 省時技巧，完整版——每支影片背後的流程、範本、踩過的坑——都整理在實驗室裡。</p>
+<p><strong>AI Video Lab｜AI 短影音實驗室</strong>：陪跑實作社群，不是買了就放著的課程。每週拆一個實作、每日技巧完整版、作業交上來我親自回饋。</p>
+<a class="cta" href="https://www.skool.com/ai-video-labai-8100">加入 AI 短影音實驗室 →</a>
+<p class="muted">— 阿瑋，Threads @a20244226，IG @wayne_fq，TikTok @cancerpapawei</p>
+</div>
+</div>
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){
+b.addEventListener('click',function(){
+var t=document.getElementById(b.dataset.target).innerText;
+navigator.clipboard.writeText(t).then(function(){
+b.textContent='已複製 ✓'; setTimeout(function(){b.textContent='複製提示詞'},1600);
+});
+});
+});
+</script>
+</body>
+</html>
