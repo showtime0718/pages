@@ -128,14 +128,42 @@ color:var(--orange-bright);font-size:15px;font-weight:700;transition:all.18s;
 .cat-head .range{font-size:13px;color:var(--faint)}
 .cat-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);min-width:40px}
 .cat-desc{margin:6px 0 0;color:var(--muted);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px;align-items:start}
 .card{
 border:1px solid var(--line-soft);border-radius:var(--radius);
 background:linear-gradient(160deg,var(--panel2),var(--panel));
-padding:18px 20px;display:flex;gap:16px;align-items:flex-start;
-transition:border-color .2s,transform.2s;
+transition:border-color .2s;
 }
 .card:hover{border-color:rgba(103,232,249,.42)}
+.card[open]{border-color:rgba(103,232,249,.5)}
+.card-head{
+display:flex;gap:16px;align-items:flex-start;
+padding:18px 20px;cursor:pointer;list-style:none;min-height:44px;
+-webkit-tap-highlight-color:transparent;
+}
+.card-head::-webkit-details-marker{display:none}
+.card-head:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:var(--radius)}
+.card-main{flex:1;min-width:0}
+.card-title{display:block;font-size:18px;font-weight:900;line-height:1.4}
+.card-desc{display:block;margin-top:3px;color:var(--muted);font-size:15px}
+.tap-hint{display:inline-block;margin-top:9px;font-size:13px;font-weight:700;color:var(--cyan-bright);
+border:1px solid var(--line);border-radius:999px;padding:2px 11px;background:rgba(34,211,238,.07)}
+.card[open] .tap-hint{display:none}
+.chev{flex:0 0 auto;font-size:20px;line-height:1.2;color:var(--cyan-bright);transition:transform .2s;padding-top:8px}
+.card[open] .chev{transform:rotate(180deg)}
+.card-detail{padding:2px 20px 20px 78px}
+.card-how{margin:0 0 12px;color:var(--muted);font-size:15px}
+.prompt-box{border:1px solid var(--line);border-radius:14px;background:#060d18;overflow:hidden}
+.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+padding:9px 12px 9px 16px;border-bottom:1px solid var(--line-soft);
+font-size:13px;letter-spacing:.06em;color:var(--faint);font-weight:700}
+.prompt-copy{min-height:40px;padding:8px 16px;border-radius:999px;flex:0 0 auto;
+border:1px solid rgba(251,146,60,.55);background:rgba(251,146,60,.12);
+color:var(--orange-bright);font-size:14px;font-weight:700}
+.prompt-copy:hover{background:rgba(251,146,60,.22)}
+.prompt-text{margin:0;padding:14px 16px;white-space:pre-wrap;word-break:break-word;
+font-family:inherit;font-size:14.5px;line-height:1.8;color:#c9e6f5}
+@media (max-width:760px){.card-detail{padding:2px 16px 18px}}
 .card .idx{
 font-size:15px;font-weight:700;color:var(--cyan);
 border:1px solid var(--line);border-radius:10px;
@@ -143,8 +171,6 @@ width:42px;height:42px;flex:0 0 42px;
 display:flex;align-items:center;justify-content:center;
 background:rgba(34,211,238,.07);
 }
-.card h4{margin:1px 0 0;font-size:18px;font-weight:900;line-height:1.4}
-.card p{margin:3px 0 0;color:var(--muted);font-size:15px}
 .card[hidden],.cat[hidden]{display:none}
 
 .howto{
@@ -339,7 +365,7 @@ html{scroll-behavior:auto}
 <div>
 <span class="step-tag">第 2 步 · 對照清單</span>
 <h2 style="margin-top:14px">18 個技能，一條完整產線</h2>
-<p class="section-sub">每一支影片背後，就是這 18 本工作手冊在輪流上場。點分類可以只看你最缺的那一段。</p>
+<p class="section-sub">每一支影片背後，就是這 18 本工作手冊在輪流上場。點分類只看你最缺的那一段，點任一個技能展開，裡面有可以直接複製給 AI 的提示詞。</p>
 </div>
 </div>
 
@@ -360,12 +386,26 @@ html{scroll-behavior:auto}
 </div>
 <p class="cat-desc">影片還沒開拍之前，先決定這支要講什麼、怎麼講才有人停下來。</p>
 <div class="grid">
-<article class="card" data-cat="copy"><span class="idx mono">01</span><div><h4>短影音故事法</h4><p>故事＋連續轉折、3 秒鉤子</p></div></article>
-<article class="card" data-cat="copy"><span class="idx mono">02</span><div><h4>爆款評分表</h4><p>90 分以下不准交付</p></div></article>
-<article class="card" data-cat="copy"><span class="idx mono">03</span><div><h4>去 AI 味</h4><p>刪掉一眼看穿是 AI 寫的句型</p></div></article>
-<article class="card" data-cat="copy"><span class="idx mono">04</span><div><h4>Made to Stick</h4><p>讓人記得住的訊息怎麼寫</p></div></article>
-<article class="card" data-cat="copy"><span class="idx mono">05</span><div><h4>StoryBrand</h4><p>顧客是主角，你是嚮導</p></div></article>
-<article class="card" data-cat="copy"><span class="idx mono">06</span><div><h4>影響力心理學</h4><p>七大說服原則用在 CTA</p></div></article>
+<details class="card" data-cat="copy" open><summary class="card-head"><span class="idx mono">01</span><span class="card-main"><span class="card-title">短影音故事法</span><span class="card-desc">故事＋連續轉折、3 秒鉤子</span><span class="tap-hint">點開看提示詞</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="card-detail"><p class="card-how">先決定怎麼講，觀眾才會停下來看完。</p><div class="prompt-box"><div class="prompt-head"><span>直接複製這段給你的 AI</span><button class="prompt-copy" type="button" data-prompt="prompt-01">複製提示詞</button></div><pre class="prompt-text" id="prompt-01">請用「短影音故事法」幫我寫一支 45 秒腳本。
+主題：【填你的主題】
+目標觀眾：【填給誰看】
+要求：開頭 3 秒先下鉤子，中間要有連續轉折，結尾一句金句＋一個 CTA。先給我 3 個鉤子選，選完再寫完整腳本。</pre></div></div></details>
+<details class="card" data-cat="copy"><summary class="card-head"><span class="idx mono">02</span><span class="card-main"><span class="card-title">爆款評分表</span><span class="card-desc">90 分以下不准交付</span><span class="tap-hint">點開看提示詞</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="card-detail"><p class="card-how">發之前先打分，沒到標準就改，不要靠感覺。</p><div class="prompt-box"><div class="prompt-head"><span>直接複製這段給你的 AI</span><button class="prompt-copy" type="button" data-prompt="prompt-02">複製提示詞</button></div><pre class="prompt-text" id="prompt-02">請幫我這支腳本打分，滿分 100。
+腳本：【貼上你的腳本】
+請分別評：鉤子、故事連貫、情緒張力、CTA，並指出扣分最多的地方。90 分以下不要說「可以發」，直接給我改好的版本。</pre></div></div></details>
+<details class="card" data-cat="copy"><summary class="card-head"><span class="idx mono">03</span><span class="card-main"><span class="card-title">去 AI 味</span><span class="card-desc">刪掉一眼看穿是 AI 寫的句型</span><span class="tap-hint">點開看提示詞</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="card-detail"><p class="card-how">AI 寫得順不等於像人，刪掉套話才有你的聲音。</p><div class="prompt-box"><div class="prompt-head"><span>直接複製這段給你的 AI</span><button class="prompt-copy" type="button" data-prompt="prompt-03">複製提示詞</button></div><pre class="prompt-text" id="prompt-03">請幫我把下面這段文案去 AI 味。
+文案：【貼上文案】
+要求：刪掉套話和制式句型，改成真人講話的口氣，保留原意和數字。改完告訴我你刪了哪幾句、為什麼。</pre></div></div></details>
+<details class="card" data-cat="copy"><summary class="card-head"><span class="idx mono">04</span><span class="card-main"><span class="card-title">Made to Stick</span><span class="card-desc">讓人記得住的訊息怎麼寫</span><span class="tap-hint">點開看提示詞</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="card-detail"><p class="card-how">資訊很多沒用，被記住的那句才有用。</p><div class="prompt-box"><div class="prompt-head"><span>直接複製這段給你的 AI</span><button class="prompt-copy" type="button" data-prompt="prompt-04">複製提示詞</button></div><pre class="prompt-text" id="prompt-04">請用 Made to Stick 的原則，幫我把這個訊息變得讓人記得住。
+我想傳達的是：【填一句話】
+請給我：一個具體畫面、一個反直覺的說法、一個可以重複的短句。</pre></div></div></details>
+<details class="card" data-cat="copy"><summary class="card-head"><span class="idx mono">05</span><span class="card-main"><span class="card-title">StoryBrand</span><span class="card-desc">顧客是主角，你是嚮導</span><span class="tap-hint">點開看提示詞</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="card-detail"><p class="card-how">不要一直講自己多厲害，講顧客的問題和出路。</p><div class="prompt-box"><div class="prompt-head"><span>直接複製這段給你的 AI</span><button class="prompt-copy" type="button" data-prompt="prompt-05">複製提示詞</button></div><pre class="prompt-text" id="prompt-05">請用 StoryBrand 幫我整理這支影片的訊息。
+我的服務／產品：【填】
+顧客的問題：【填】
+要求：顧客是主角，我是嚮導。幫我寫出：顧客想要什麼、遇到什麼阻礙、我給他什麼計畫、最後呼籲他做什麼。</pre></div></div></details>
+<details class="card" data-cat="copy"><summary class="card-head"><span class="idx mono">06</span><span class="card-main"><span class="card-title">影響力心理學</span><span class="card-desc">七大說服原則用在 CTA</span><span class="tap-hint">點開看提示詞</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="card-detail"><p class="card-how">CTA 不是喊大聲，是給人一個現在行動的理由。</p><div class="prompt-box"><div class="prompt-head"><span>直接複製這段給你的 AI</span><button class="prompt-copy" type="button" data-prompt="prompt-06">複製提示詞</button></div><pre class="prompt-text" id="prompt-06">請檢查我這段 CTA 用了哪些說服原則。
+CTA 文案：【貼上】
+請指出目前用了哪幾種、缺哪一種最有力，並給我 2 個改強的版本。不要誇大承諾，不要製造假的急迫感。</pre></div></div></details>
 </div>
 </section>
 
@@ -376,11 +416,23 @@ html{scroll-behavior:auto}
 </div>
 <p class="cat-desc">不用剪輯軟體、不用露臉也能出片：給它錄音或分鏡，它把畫面做完。</p>
 <div class="grid">
-<article class="card" data-cat="make"><span class="idx mono">07</span><div><h4>Reel 產線</h4><p>錄音 → 降噪 → Q 版對嘴 → 成片</p></div></article>
-<article class="card" data-cat="make"><span class="idx mono">08</span><div><h4>真人出鏡 Reel</h4><p>全畫面動畫＋去背站角落</p></div></article>
-<article class="card" data-cat="make"><span class="idx mono">09</span><div><h4>輪播圖產線</h4><p>5–6 張圖＋雙平台文案</p></div></article>
-<article class="card" data-cat="make"><span class="idx mono">10</span><div><h4>HyperFrames</h4><p>用 HTML 做影片字卡和動畫</p></div></article>
-<article class="card" data-cat="make"><span class="idx mono">11</span><div><h4>元件庫</h4><p>約 450 個轉場、標題、圖表直接套</p></div></article>
+<details class="card" data-cat="make"><summary class="card-head"><span class="idx mono">07</span><span class="card-main"><span class="card-title">Reel 產線</span><span class="card-desc">錄音 → 降噪 → Q 版對嘴 → 成片</span><span class="tap-hint">點開看提示詞</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="card-detail"><p class="card-how">你負責講話，剩下的製作流程交給 AI 員工。</p><div class="prompt-box"><div class="prompt-head"><span>直接複製這段給你的 AI</span><button class="prompt-copy" type="button" data-prompt="prompt-07">複製提示詞</button></div><pre class="prompt-text" id="prompt-07">我有一段錄音，想做成一支 Reel。
+主題：【填】
+長度約：【填秒數】
+請先幫我列製作清單：降噪、切掉口誤和停頓、字幕分段、畫面要配什麼、封面標題寫什麼。列完等我確認再開始做。</pre></div></div></details>
+<details class="card" data-cat="make"><summary class="card-head"><span class="idx mono">08</span><span class="card-main"><span class="card-title">真人出鏡 Reel</span><span class="card-desc">全畫面動畫＋去背站角落</span><span class="tap-hint">點開看提示詞</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="card-detail"><p class="card-how">人出鏡增加信任，動畫負責把重點講清楚。</p><div class="prompt-box"><div class="prompt-head"><span>直接複製這段給你的 AI</span><button class="prompt-copy" type="button" data-prompt="prompt-08">複製提示詞</button></div><pre class="prompt-text" id="prompt-08">我要拍一支真人出鏡 Reel。
+腳本：【貼上】
+請幫我規劃：每一句話畫面要出現什麼動畫或圖卡、我站在畫面哪個位置、字幕放哪裡才不會被平台介面擋住。</pre></div></div></details>
+<details class="card" data-cat="make"><summary class="card-head"><span class="idx mono">09</span><span class="card-main"><span class="card-title">輪播圖產線</span><span class="card-desc">5–6 張圖＋雙平台文案</span><span class="tap-hint">點開看提示詞</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="card-detail"><p class="card-how">輪播適合講步驟和清單，一張一個重點最好存。</p><div class="prompt-box"><div class="prompt-head"><span>直接複製這段給你的 AI</span><button class="prompt-copy" type="button" data-prompt="prompt-09">複製提示詞</button></div><pre class="prompt-text" id="prompt-09">請把這個主題做成 5–6 張輪播圖文案。
+主題：【填】
+要求：第 1 張是鉤子，中間每張只講一個重點，最後一張是 CTA。每一張給我標題＋內文，並附上貼文文案和 5 個 hashtag。</pre></div></div></details>
+<details class="card" data-cat="make"><summary class="card-head"><span class="idx mono">10</span><span class="card-main"><span class="card-title">HyperFrames</span><span class="card-desc">用 HTML 做影片字卡和動畫</span><span class="tap-hint">點開看提示詞</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="card-detail"><p class="card-how">字卡和動畫不用剪輯軟體，用網頁技術就能做。</p><div class="prompt-box"><div class="prompt-head"><span>直接複製這段給你的 AI</span><button class="prompt-copy" type="button" data-prompt="prompt-10">複製提示詞</button></div><pre class="prompt-text" id="prompt-10">請用 HTML 幫我做一支影片字卡動畫。
+要呈現的文字：【填】
+風格：【填，例如深色科技感】
+要求：文字逐行飛入，重點數字要放大跳出來。先給我畫面規劃，確認後再寫程式碼。</pre></div></div></details>
+<details class="card" data-cat="make"><summary class="card-head"><span class="idx mono">11</span><span class="card-main"><span class="card-title">元件庫</span><span class="card-desc">約 450 個轉場、標題、圖表直接套</span><span class="tap-hint">點開看提示詞</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="card-detail"><p class="card-how">現成的轉場和圖表直接套，時間花在內容上。</p><div class="prompt-box"><div class="prompt-head"><span>直接複製這段給你的 AI</span><button class="prompt-copy" type="button" data-prompt="prompt-11">複製提示詞</button></div><pre class="prompt-text" id="prompt-11">我在做一支影片，需要現成的動畫元件。
+我需要的效果：【填，例如數字計數、標題飛入、圖表長出來】
+請從元件庫幫我挑 3 個最適合的，說明每個用在哪一句話旁邊，不要全部塞滿。</pre></div></div></details>
 </div>
 </section>
 
@@ -391,9 +443,16 @@ html{scroll-behavior:auto}
 </div>
 <p class="cat-desc">畫面做完還不夠，聲音對了，影片才有「活著」的感覺。</p>
 <div class="grid">
-<article class="card" data-cat="sound"><span class="idx mono">12</span><div><h4>免費音效庫</h4><p>可商用真實音效＋授權標註</p></div></article>
-<article class="card" data-cat="sound"><span class="idx mono">13</span><div><h4>AI 生成音效</h4><p>一句描述做出找不到的聲音</p></div></article>
-<article class="card" data-cat="sound"><span class="idx mono">14</span><div><h4>音效檢查</h4><p>讓 AI「聽」音效對齊和品質</p></div></article>
+<details class="card" data-cat="sound"><summary class="card-head"><span class="idx mono">12</span><span class="card-main"><span class="card-title">免費音效庫</span><span class="card-desc">可商用真實音效＋授權標註</span><span class="tap-hint">點開看提示詞</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="card-detail"><p class="card-how">音效要用得安心，授權先確認再放進影片。</p><div class="prompt-box"><div class="prompt-head"><span>直接複製這段給你的 AI</span><button class="prompt-copy" type="button" data-prompt="prompt-12">複製提示詞</button></div><pre class="prompt-text" id="prompt-12">請幫我找可商用的免費音效。
+需要的聲音：【填，例如科技感 whoosh、系統確認音】
+要求：每個音效附上來源和授權說明，標明能不能商用、要不要標註出處。</pre></div></div></details>
+<details class="card" data-cat="sound"><summary class="card-head"><span class="idx mono">13</span><span class="card-main"><span class="card-title">AI 生成音效</span><span class="card-desc">一句描述做出找不到的聲音</span><span class="tap-hint">點開看提示詞</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="card-detail"><p class="card-how">找不到的聲音，用一句描述讓 AI 做給你。</p><div class="prompt-box"><div class="prompt-head"><span>直接複製這段給你的 AI</span><button class="prompt-copy" type="button" data-prompt="prompt-13">複製提示詞</button></div><pre class="prompt-text" id="prompt-13">請幫我生成一個音效。
+我想要的聲音：【用一句話描述，例如「未來感的能量充能聲，2 秒」】
+用途：【填放在影片哪個位置】
+生成後告訴我長度和適合的音量大小。</pre></div></div></details>
+<details class="card" data-cat="sound"><summary class="card-head"><span class="idx mono">14</span><span class="card-main"><span class="card-title">音效檢查</span><span class="card-desc">讓 AI「聽」音效對齊和品質</span><span class="tap-hint">點開看提示詞</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="card-detail"><p class="card-how">發之前讓 AI 先聽一遍，抓對齊和音量問題。</p><div class="prompt-box"><div class="prompt-head"><span>直接複製這段給你的 AI</span><button class="prompt-copy" type="button" data-prompt="prompt-14">複製提示詞</button></div><pre class="prompt-text" id="prompt-14">請幫我檢查這支影片的音效。
+影片：【上傳或貼連結】
+請聽：音效有沒有對齊畫面動作、音量會不會蓋過人聲、有沒有刺耳或重複的聲音。列出要改的時間點。</pre></div></div></details>
 </div>
 </section>
 
@@ -404,10 +463,17 @@ html{scroll-behavior:auto}
 </div>
 <p class="cat-desc">工具會越裝越多，這一類是管工具的工具，讓 AI 員工不失憶、會成長。</p>
 <div class="grid">
-<article class="card" data-cat="manage"><span class="idx mono">15</span><div><h4>找技能</h4><p>缺能力先找現成的，不重做</p></div></article>
-<article class="card" data-cat="manage"><span class="idx mono">16</span><div><h4>交接摘要</h4><p>聊天太長開新局，員工不失憶</p></div></article>
-<article class="card" data-cat="manage"><span class="idx mono">17</span><div><h4>技能觀察</h4><p>把修正變成員工的成長紀錄</p></div></article>
-<article class="card" data-cat="manage"><span class="idx mono">18</span><div><h4>多 AI 分工</h4><p>便宜的寫初稿，強的檢查打分</p></div></article>
+<details class="card" data-cat="manage"><summary class="card-head"><span class="idx mono">15</span><span class="card-main"><span class="card-title">找技能</span><span class="card-desc">缺能力先找現成的，不重做</span><span class="tap-hint">點開看提示詞</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="card-detail"><p class="card-how">缺能力先找現成的，找不到再自己做。</p><div class="prompt-box"><div class="prompt-head"><span>直接複製這段給你的 AI</span><button class="prompt-copy" type="button" data-prompt="prompt-15">複製提示詞</button></div><pre class="prompt-text" id="prompt-15">我缺一個能力，想先找現成的技能，不要自己重做。
+我想做的事：【填】
+請幫我找有沒有現成的技能可用，比較 2–3 個選項的用途和限制，推薦一個並說明理由。</pre></div></div></details>
+<details class="card" data-cat="manage"><summary class="card-head"><span class="idx mono">16</span><span class="card-main"><span class="card-title">交接摘要</span><span class="card-desc">聊天太長開新局，員工不失憶</span><span class="tap-hint">點開看提示詞</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="card-detail"><p class="card-how">聊天開新局不用重講，交接摘要讓員工不失憶。</p><div class="prompt-box"><div class="prompt-head"><span>直接複製這段給你的 AI</span><button class="prompt-copy" type="button" data-prompt="prompt-16">複製提示詞</button></div><pre class="prompt-text" id="prompt-16">這段聊天太長了，我要開新對話。請幫我寫一份交接摘要。
+內容包含：我們在做什麼、已經決定了什麼、還沒做完什麼、重要數字和連結。寫成我貼到新對話就能直接接續的格式。</pre></div></div></details>
+<details class="card" data-cat="manage"><summary class="card-head"><span class="idx mono">17</span><span class="card-main"><span class="card-title">技能觀察</span><span class="card-desc">把修正變成員工的成長紀錄</span><span class="tap-hint">點開看提示詞</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="card-detail"><p class="card-how">你每次的修正，都變成員工下次的規矩。</p><div class="prompt-box"><div class="prompt-head"><span>直接複製這段給你的 AI</span><button class="prompt-copy" type="button" data-prompt="prompt-17">複製提示詞</button></div><pre class="prompt-text" id="prompt-17">剛才你做錯／我修正了你的做法，請把這次修正記下來。
+我修正的是：【填】
+請整理成一條以後要遵守的規則，寫清楚什麼情況適用，並確認你之後會照著做。</pre></div></div></details>
+<details class="card" data-cat="manage"><summary class="card-head"><span class="idx mono">18</span><span class="card-main"><span class="card-title">多 AI 分工</span><span class="card-desc">便宜的寫初稿，強的檢查打分</span><span class="tap-hint">點開看提示詞</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="card-detail"><p class="card-how">簡單的活給便宜的，重要的判斷給強的。</p><div class="prompt-box"><div class="prompt-head"><span>直接複製這段給你的 AI</span><button class="prompt-copy" type="button" data-prompt="prompt-18">複製提示詞</button></div><pre class="prompt-text" id="prompt-18">這個任務請分工完成，不要一個 AI 做到底。
+任務：【填】
+要求：便宜快速的模型先寫初稿，強的模型負責檢查和打分，最後把結論整理給我確認。先告訴我你打算怎麼分。</pre></div></div></details>
 </div>
 </section>
 
@@ -435,7 +501,7 @@ html{scroll-behavior:auto}
 <div class="limits">
 <h3>小技巧與限制提醒</h3>
 <ul>
-<li><strong>這份清單是目錄，不是教材。</strong>上面是 18 個技能的名字和一句話說明，讓你知道「原來可以這樣分工」，不是安裝教學。</li>
+<li><strong>這份清單是目錄，不是教材。</strong>上面是 18 個技能的名字、一句話說明和示範提示詞，讓你知道「原來可以這樣分工」，不是安裝教學。</li>
 <li><strong>技能檔本身不在這一頁。</strong>每一本手冊的完整內容、怎麼裝、怎麼用，我放在實驗室裡每週拆一個實作。</li>
 <li><strong>先跑順 2–3 個再加。</strong>一次全裝只會讓 AI 員工更混亂；用得到的，才算你的。</li>
 <li><strong>數字和承諾要自己核對。</strong>AI 照手冊做事很快，但發布、付款、刪除這類動作，永遠自己按最後一下。</li>
@@ -665,6 +731,12 @@ navigator.clipboard.writeText(LIST).then(done, fallback);
     btn.addEventListener('click', function(){
       var el = document.getElementById('copy-' + btn.dataset.copy);
       if(el) copyText(el.textContent.trim(), '已複製');
+    });
+  });
+  Array.prototype.slice.call(document.querySelectorAll('.prompt-copy[data-prompt]')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.dataset.prompt);
+      if(el) copyText(el.textContent.trim(), '提示詞已複製，貼給你的 AI 就能用');
     });
   });
 })();
