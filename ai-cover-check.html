@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>封面安全區 5 格檢查｜阿瑋</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#5c5c5c;--accent:#c4613b;--line:#e6e1d8;--bg:#fdfbf7;--card:#fff}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75}
+.wrap{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;font-size:14px}
+h1{font-size:34px;line-height:1.35;margin:10px 0 14px}
+h2{font-size:24px;margin:44px 0 12px}
+p{margin:10px 0}.muted{color:var(--muted)}
+.lead{font-size:18px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;
+padding:18px 20px;margin:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .no{color:var(--accent);margin-right:8px}
+summary .hint{float:right;color:var(--muted);font-weight:400;font-size:14px}
+.prompt{background:#faf6ee;border:1px dashed var(--line);border-radius:10px;
+padding:14px 16px;white-space:pre-wrap;font-size:15px;margin-top:12px}
+button.copy{margin-top:10px;background:var(--ink);color:#fff;border:0;border-radius:999px;
+padding:8px 18px;font-size:15px;cursor:pointer}
+.about{border-top:2px solid var(--ink);margin-top:56px;padding-top:28px}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+border-radius:999px;padding:12px 26px;font-weight:700;margin-top:14px}
+ul{padding-left:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">免費資料包 · 阿瑋｜AI 一人公司實驗室</div>
+<h1>我的人物被 TikTok 切掉一半，才學會留安全區</h1>
+<p class="lead">影片做完我以為就結束了。結果上 TikTok 一看，人物偏左，被介面切掉一截，標題也差點被按讚欄壓住。</p>
+<p>你以為封面好看就有人點，其實先要沒被切掉。後來我每支發布前固定過這 5 格，每格一句提示詞可以直接複製。</p>
+
+<h2>5 格，發布前逐格過</h2>
+
+<details>
+<summary><span class="no">01</span>標題進安全區<span class="hint">點開看提示詞</span></summary>
+<p>1080×1920 直式畫面，關鍵文字留在 x 90–880、y 210–1460。跑出去就往內移，不要賭平台不切。</p>
+<div class="prompt" id="p1">幫我檢查這張 1080×1920 封面：標題和關鍵文字是否全部落在安全區 x 90–880、y 210–1460 裡？跑出去的，告訴我往哪個方向移多少，不要改我的文案。</div>
+<button class="copy" data-target="p1">複製提示詞</button>
+</details>
+
+<details>
+<summary><span class="no">02</span>人物臉不靠邊<span class="hint">點開看提示詞</span></summary>
+<p>臉貼著邊緣放，預覽一裁就少一半。主體往畫面中間收，寧可小一點，不要被切。</p>
+<div class="prompt" id="p2">這張封面的人物臉和身體主體有沒有太靠左右邊緣？如果有，建議我縮小到多少、往中間移多少，讓 IG／TikTok／Threads 預覽裁切都不會切到臉。</div>
+<button class="copy" data-target="p2">複製提示詞</button>
+</details>
+
+<details>
+<summary><span class="no">03</span>右側留空給按讚欄<span class="hint">點開看提示詞</span></summary>
+<p>x 900 以右是按讚、留言、分享欄。那一條只放背景，不放字、不放臉。</p>
+<div class="prompt" id="p3">檢查這張封面右側 x 900 以後的區域：有沒有關鍵文字或人物臉落在那裡？有的話，幫我想一個把內容往左收、右側只留背景的排法。</div>
+<button class="copy" data-target="p3">複製提示詞</button>
+</details>
+
+<details>
+<summary><span class="no">04</span>底部留空給文案區<span class="hint">點開看提示詞</span></summary>
+<p>y 1500 以下會被帳號名和文案蓋住。標題、字幕、數字都不要放那裡。</p>
+<div class="prompt" id="p4">這張封面 y 1500 以下的底部區域，有沒有放標題、字幕或數字？如果有，告訴我應該上移到哪個 y 位置，才不會被平台文案區蓋住。</div>
+<button class="copy" data-target="p4">複製提示詞</button>
+</details>
+
+<details>
+<summary><span class="no">05</span>三平台預覽各看一次<span class="hint">點開看提示詞</span></summary>
+<p>IG、TikTok、Threads 的封面預覽比例不一樣。用專屬 cover，不要讓平台自己抓隨機幀，發布前三邊各看一眼。</p>
+<div class="prompt" id="p5">我這支直式影片要同步發 IG、TikTok、Threads。幫我列一張發布前封面檢查表：每個平台的預覽會裁掉哪裡、我要確認哪三件事，確認完才能按發布。</div>
+<button class="copy" data-target="p5">複製提示詞</button>
+</details>
+
+<h2>用之前，先知道這三件事</h2>
+<ul>
+<li><strong>這是檢查表，不是完整產線。</strong>上面是 5 格和示範提示詞，不含我每支影片抽幀疊安全區檢查的完整流程。</li>
+<li><strong>已發布的不用重發。</strong>舊影片被切一點就讓它去，從下一支開始留安全區。</li>
+<li><strong>封面要用專屬圖。</strong>不要讓平台抓隨機幀，標題和人物位置你自己決定。</li>
+</ul>
+
+<div class="about">
+<div class="kicker">ABOUT — 介紹</div>
+<h2>我是阿瑋，一個人用 AI 做完團隊的事</h2>
+<p>我離開家族企業，一個人出來做自媒體。沒有團隊、沒有剪輯師、沒有文案，寫腳本、做影片、經營脆和 IG，全部靠 AI 工具把事情做完。</p>
+<p>這 5 格是我的人物被 TikTok 切掉之後固定下來的檢查。我在脆和 IG 每天拆 1 個 AI 省時技巧，完整版——每支影片背後的流程、範本、踩過的坑——都整理在實驗室裡。</p>
+<p><strong>AI Video Lab｜AI 短影音實驗室</strong>：陪跑實作社群，不是買了就放著的課程。每週拆一個實作、每日技巧完整版、作業交上來我親自回饋。</p>
+<a class="cta" href="https://www.skool.com/ai-video-labai-8100">加入 AI 短影音實驗室 →</a>
+<p class="muted">— 阿瑋，Threads @a20244226，IG @wayne_fq，TikTok @cancerpapawei</p>
+</div>
+</div>
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){
+b.addEventListener('click',function(){
+var t=document.getElementById(b.dataset.target).innerText;
+navigator.clipboard.writeText(t).then(function(){
+b.textContent='已複製 ✓'; setTimeout(function(){b.textContent='複製提示詞'},1600);
+});
+});
+});
+</script>
+</body>
+</html>
