@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 員工交代單：4 格填完再派工｜阿瑋</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#5c5c5c;--accent:#c4613b;--line:#e6e1d8;--bg:#fdfbf7;--card:#fff}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75}
+.wrap{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;font-size:14px}
+h1{font-size:34px;line-height:1.35;margin:10px 0 14px}
+h2{font-size:24px;margin:44px 0 12px}
+p{margin:10px 0}.muted{color:var(--muted)}
+.lead{font-size:18px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;
+padding:18px 20px;margin:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary.no{color:var(--accent);margin-right:8px}
+summary.hint{float:right;color:var(--muted);font-weight:400;font-size:14px}
+.prompt{background:#faf6ee;border:1px dashed var(--line);border-radius:10px;
+padding:14px 16px;white-space:pre-wrap;font-size:15px;margin-top:12px}
+button.copy{margin-top:10px;background:var(--ink);color:#fff;border:0;border-radius:999px;
+padding:8px 18px;font-size:15px;cursor:pointer}
+.about{border-top:2px solid var(--ink);margin-top:56px;padding-top:28px}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+border-radius:999px;padding:12px 26px;font-weight:700;margin-top:14px}
+ul{padding-left:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">免費資料包 · 阿瑋｜AI 一人公司實驗室</div>
+<h1>AI 不是不好用，是你沒交代清楚</h1>
+<p class="lead">我一開始也是丟一句「幫我寫一篇文」，它就亂做。後來我派工前先填 4 格，寫出來的東西立刻不一樣。</p>
+<p>你以為差別在它變聰明，其實是它終於知道在幫誰做事、做給誰看、什麼叫做好。</p>
+
+<h2>交代單 4 格，每格點開複製</h2>
+
+<details>
+<summary><span class="no">01</span>我是誰<span class="hint">點開看填法</span></summary>
+<p>先講你的身分、署名、定位，一句話就好。它不知道你是誰，寫出來就誰都不像。</p>
+<div class="prompt" id="p1">
+我是（你的名字／署名），做（你的行業或主題），定位是（一句話講清你跟別人差在哪）。</div>
+<button class="copy" data-target="p1">複製這一格</button>
+</details>
+
+<details>
+<summary><span class="no">02</span>受眾是誰<span class="hint">點開看填法</span></summary>
+<p>寫給誰看、他們在意什麼。受眾越具體，開頭越知道要勾住誰。</p>
+<div class="prompt" id="p2">
+這篇寫給（年齡／身分／正在煩惱什麼的人）看，他們最在意的是（省時間／省錢／怕踩坑，挑一個寫）。</div>
+<button class="copy" data-target="p2">複製這一格</button>
+</details>
+
+<details>
+<summary><span class="no">03</span>規則是什麼<span class="hint">點開看填法</span></summary>
+<p>不能寫什麼、格式、長度、語氣。規則沒講，它就用平均值交差，看起來最 AI。</p>
+<div class="prompt" id="p3">
+不能寫：（你不碰的話題／不能保證的事）
+格式：（幾段／幾張卡／幾秒講完）
+語氣：（像真人隨手打的，短句、口語，不要排比、不要金句感）</div>
+<button class="copy" data-target="p3">複製這一格</button>
+</details>
+
+<details>
+<summary><span class="no">04</span>交付長什麼樣<span class="hint">點開看填法</span></summary>
+<p>成品格式、評分標準、什麼叫完成。沒講完成長什麼樣，你就只能一直退件重改。</p>
+<div class="prompt" id="p4">
+成品是：（一篇貼文／一支腳本／一組輪播文案）
+交之前先自己檢查：（你的標準，例如鉤子夠不夠具體、有沒有一句讓人想截圖的話）
+沒到標準先自己改一輪，再交給我。</div>
+<button class="copy" data-target="p4">複製這一格</button>
+</details>
+
+<details>
+<summary><span class="no">★</span>整張交代單，一次複製<span class="hint">點開複製</span></summary>
+<p>4 格拼在一起，填完括號裡的字，整段貼給你的 AI，再接上你要派的那件事。</p>
+<div class="prompt" id="p5">我是（名字／署名），做（行業或主題），定位是（一句話）。
+寫給（誰）看，他們最在意（什麼）。
+不能寫（什麼）；格式（長度／段數）；語氣（口語短句，不要排比金句）。
+成品是（什麼）；交之前先檢查（你的標準），沒到先自己改一輪。
+
+今天要派你做的是：（把任務寫在這裡）</div>
+<button class="copy" data-target="p5">複製整張交代單</button>
+</details>
+
+<h2>用之前，先知道這三件事</h2>
+<ul>
+<li><strong>這是空白單，不是我的填法。</strong>上面是 4 格和示範填法，我自己每天派工的完整交代單和進階範例在實驗室裡拆。</li>
+<li><strong>填一次，用很多次。</strong>4 格填好存起來，之後每次派工貼上，再換最後一行的任務就好。</li>
+<li><strong>先派一件小事試。</strong>不要第一次就叫它做完整個帳號，先寫一篇、改一支，看看差別在哪。</li>
+</ul>
+
+<div class="about">
+<div class="kicker">ABOUT — 介紹</div>
+<h2>我是阿瑋，一個人用 AI 做完團隊的事</h2>
+<p>我離開家族企業，一個人出來做自媒體。沒有團隊、沒有剪輯師、沒有文案，寫腳本、做影片、經營脆和 IG，全部靠 AI 工具把事情做完。</p>
+<p>這張交代單是我每天派工前真的在填的格式。我在脆和 IG 每天拆 1 個 AI 省時技巧，完整版——我自己的填法、每週實作拆解、作業回饋——都整理在實驗室裡。</p>
+<p><strong>AI Video Lab｜AI 短影音實驗室</strong>：陪跑實作社群，不是買了就放著的課程。每週拆一個實作、每日技巧完整版、作業交上來我親自回饋。</p>
+<a class="cta" href="https://www.skool.com/ai-video-labai-8100">加入 AI 短影音實驗室 →</a>
+<p class="muted">— 阿瑋，Threads @a20244226，IG @wayne_fq，TikTok @cancerpapawei</p>
+</div>
+</div>
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){
+b.addEventListener('click',function(){
+var t=document.getElementById(b.dataset.target).innerText;
+navigator.clipboard.writeText(t).then(function(){
+b.textContent='已複製 ✓'; setTimeout(function(){b.textContent='複製'},1600);
+});
+});
+});
+</script>
+</body>
+</html>
