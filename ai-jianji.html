@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>毛片丟給 AI，特效它自己上｜阿瑋</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#5c5c5c;--accent:#c4613b;--line:#e6e1d8;--bg:#fdfbf7;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75}
+.wrap{max-width:720px;margin:0 auto;padding:40px 20px 64px}.kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;font-size:14px}
+h1{font-size:34px;line-height:1.35;margin:10px 0 14px}h2{font-size:24px;margin:44px 0 12px}.lead{font-size:18px}.muted{color:var(--muted)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none}summary .no{color:var(--accent);margin-right:8px}
+summary .hint{float:right;color:var(--muted);font-weight:400;font-size:14px}
+.prompt{background:#faf6ee;border:1px dashed var(--line);border-radius:10px;padding:14px 16px;white-space:pre-wrap;font-size:15px;margin-top:12px}
+button.copy{margin-top:10px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 18px;font-size:15px;cursor:pointer}
+.about{border-top:2px solid var(--ink);margin-top:56px;padding-top:28px}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;padding:12px 26px;font-weight:700;margin-top:14px}
+</style></head><body><div class="wrap">
+<div class="kicker">免費資料包 · 阿瑋｜AI 一人公司實驗室</div>
+<h1>這支影片，我一秒都沒剪</h1>
+<p class="lead">我隨便拍一段，毛片丟給 AI。字幕、特效、封面，全部它做的。我做的事只有一件：講話。</p>
+<p>你以為要學剪輯軟體，其實先把風格講清楚、設定好，剩下的交給它。</p>
+
+<h2>我用的特效，每個點開有示範交代法</h2>
+
+<details><summary><span class="no">01</span>字幕自己跳<span class="hint">點開看交代法</span></summary>
+<p>逐字字幕、重點字變色放大。觀眾不用開聲音也看得懂。</p>
+<div class="prompt" id="p1">幫我上逐字字幕，講到哪亮到哪。重點字（挑 3 個以內的關鍵詞）變色放大，不要整句都變色。</div>
+<button class="copy" data-target="p1">複製這一格</button></details>
+
+<details><summary><span class="no">02</span>講到哪、秀到哪<span class="hint">點開看交代法</span></summary>
+<p>攝影機 HUD、反光疊層、動態排版、文字切片——唸到哪個特效，畫面就秀哪個。</p>
+<div class="prompt" id="p2">我唸到特效名的時候，畫面同步秀出那個效果，一次一個，不要疊滿版。唸完就收掉，回到我講話的畫面。</div>
+<button class="copy" data-target="p2">複製這一格</button></details>
+
+<details><summary><span class="no">03</span>數據自己長出來<span class="hint">點開看交代法</span></summary>
+<p>長條圖競賽、數據圖、地圖疊層、AI 聊天揭露，講數字不用自己做圖。</p>
+<div class="prompt" id="p3">講到數字或比較的時候，幫我做成圖表動畫，數字跑動到定位。數字以我講的為準，不要自己編。</div>
+<button class="copy" data-target="p3">複製這一格</button></details>
+
+<details><summary><span class="no">04</span>質感一次設定好<span class="hint">點開看交代法</span></summary>
+<p>極光、流體、裁切擦除、鏡頭震動、底片噪點，風格定一次，之後每支照用。</p>
+<div class="prompt" id="p4">我的風格是（科技感／自然感／黑色，挑一個）。轉場用（推拉／縮放／裁切擦除），不要閃爍、不要框框。設定好之後每支都照這個來。</div>
+<button class="copy" data-target="p4">複製這一格</button></details>
+
+<details><summary><span class="no">★</span>整段交代，一次複製<span class="hint">點開複製</span></summary>
+<p>把上面拼起來，填完括號，連毛片一起丟給你的 AI。</p>
+<div class="prompt" id="p5">這是我的毛片，幫我剪成直式短影音。
+風格：（科技感／自然感／黑色）
+字幕：逐字跳，重點字變色放大。
+我唸到特效名，畫面同步秀那個效果，一次一個。
+氣口和講錯的重念剪掉，配樂壓在人聲下面。
+封面標題：（一句話），人物和標題不要被平台介面切到。</div>
+<button class="copy" data-target="p5">複製整段</button></details>
+
+<h2>用之前，先知道這三件事</h2>
+<ul>
+<li><strong>這是清單和示範交代法，不是完整技能包。</strong>我實際用的技能檔、風格設定和完整剪法，在實驗室裡一步一步拆。</li>
+<li><strong>風格先講一次就好。</strong>設定好之後，你只負責拍和丟毛片。</li>
+<li><strong>先剪一支短的試。</strong>30 秒就好，看字幕和特效對不對得上你講的話。</li>
+</ul>
+
+<div class="about">
+<div class="kicker">ABOUT — 介紹</div>
+<h2>我是阿瑋，一個人用 AI 做完團隊的事</h2>
+<p>我離開家族企業，一個人出來做自媒體。沒有團隊、沒有剪輯師，寫腳本、做影片、經營脆和 IG，全部靠 AI 工具把事情做完。</p>
+<p><strong>AI Video Lab｜AI 短影音實驗室</strong>：陪跑實作社群，不是買了就放著的課程。每週拆一個實作、每日技巧完整版、作業交上來我親自回饋。想學完整的剪法——從風格設定到一支影片剪完——在裡面教你。</p>
+<a class="cta" href="https://www.skool.com/ai-video-labai-8100">加入 AI 短影音實驗室 →</a>
+<p class="muted">— 阿瑋，Threads @a20244226，IG @wayne_fq，TikTok @cancerpapawei</p>
+</div></div>
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;navigator.clipboard.writeText(t).then(function(){b.textContent='已複製 ✓';setTimeout(function(){b.textContent='複製'},1600);});});});
+</script></body></html>
