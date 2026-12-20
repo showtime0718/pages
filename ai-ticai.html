@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>題材 5 格表｜阿瑋</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#5c5c5c;--accent:#c4613b;--line:#e6e1d8;--bg:#fdfbf7;--card:#fff}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75}
+.wrap{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;font-size:14px}
+h1{font-size:34px;line-height:1.35;margin:10px 0 14px}
+h2{font-size:24px;margin:44px 0 12px}
+p{margin:10px 0}.muted{color:var(--muted)}
+.lead{font-size:18px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;
+padding:18px 20px;margin:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .no{color:var(--accent);margin-right:8px}
+summary .hint{float:right;color:var(--muted);font-weight:400;font-size:14px}
+.prompt{background:#faf6ee;border:1px dashed var(--line);border-radius:10px;
+padding:14px 16px;white-space:pre-wrap;font-size:15px;margin-top:12px}
+button.copy{margin-top:10px;background:var(--ink);color:#fff;border:0;border-radius:999px;
+padding:8px 18px;font-size:15px;cursor:pointer}
+.about{border-top:2px solid var(--ink);margin-top:56px;padding-top:28px}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+border-radius:999px;padding:12px 26px;font-weight:700;margin-top:14px}
+ul{padding-left:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">免費資料包 · 阿瑋｜AI 一人公司實驗室</div>
+<h1>想不到拍什麼？先填這 5 格</h1>
+<p class="lead">我不滑手機找靈感。我先翻自己今天卡住的那一步。</p>
+<p>有人跟我說「就是不知道要拍什麼」。我懂，我退回過 2 支腳本，一支都沒錄，那兩支都在講新功能。你以為缺靈感，其實缺一件真事。這 5 格，填完一格就能開拍，每格提示詞可以直接複製。</p>
+<h2>題材 5 格表</h2>
+<details>
+<summary><span class="no">01</span>今天卡住<span class="hint">點開看提示詞</span></summary>
+<p>哪一步做不完，就拍哪一步。</p>
+<div class="prompt" id="p1">我今天卡在＿＿，已經花了＿＿。幫我把這件事排成 30 秒口播：先講卡住的那一刻，再講我怎麼解，最後一句話收尾。不准編我沒講過的數字。</div>
+<button class="copy" data-target="p1">複製提示詞</button>
+</details>
+<details>
+<summary><span class="no">02</span>有人問過<span class="hint">點開看提示詞</span></summary>
+<p>留言、私訊問過你的，就是現成題材。</p>
+<div class="prompt" id="p2">有人問我「＿＿」。幫我把回答排成一支影片：先唸他的問題，再講我的做法，最後反問觀眾卡在哪。口語，不要教學腔。</div>
+<button class="copy" data-target="p2">複製提示詞</button>
+</details>
+<details>
+<summary><span class="no">03</span>做錯退回<span class="hint">點開看提示詞</span></summary>
+<p>被你打槍的那一版，觀眾最愛看。</p>
+<div class="prompt" id="p3">我做了一版＿＿，自己覺得不行，原因是＿＿。幫我排成對照影片：錯的那版長什麼樣、我為什麼退回、改完差在哪。</div>
+<button class="copy" data-target="p3">複製提示詞</button>
+</details>
+<details>
+<summary><span class="no">04</span>工具省一步<span class="hint">點開看提示詞</span></summary>
+<p>AI 幫你省掉哪段，就示範哪段。</p>
+<div class="prompt" id="p4">我用＿＿把＿＿這段省掉了，以前要＿＿，現在＿＿。幫我排成示範影片：嘴巴講到哪一步，畫面就秀那一步。</div>
+<button class="copy" data-target="p4">複製提示詞</button>
+</details>
+<details>
+<summary><span class="no">05</span>前後對照<span class="hint">點開看提示詞</span></summary>
+<p>以前怎麼做，現在呢。</p>
+<div class="prompt" id="p5">以前我＿＿，現在我＿＿。幫我排成對照開場：第一句先講結果，再倒回去講以前多麻煩。不要雞湯。</div>
+<button class="copy" data-target="p5">複製提示詞</button>
+</details>
+<div class="about"><h2>我是阿瑋</h2>
+<p>離開家族企業，一個人用 AI 做完團隊的事。每天拆 1 個 AI 省時技巧，寫稿、剪片、經營帳號都丟給 AI 員工，我只負責出真事跟驗收。</p>
+<p>想看我怎麼實際用這張表排一週題材、每週一堂實作課加作業批改，我的社群在這裡：</p>
+<a class="cta" href="https://www.skool.com/ai-video-labai-8100">AI Video Lab｜AI短影音實驗室</a>
+</div></div>
+<script>
+document.querySelectorAll('button.copy').forEach(b=>b.addEventListener('click',()=>{
+ const t=document.getElementById(b.dataset.target).innerText;
+ navigator.clipboard.writeText(t).then(()=>{b.textContent='已複製';setTimeout(()=>b.textContent='複製提示詞',1500)});
+}));
+</script></body></html>
