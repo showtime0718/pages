@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>貓狗打到血條見底，我跳出來喊停｜阿瑋</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#5c5c5c;--accent:#c4613b;--line:#e6e1d8;--bg:#fdfbf7;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75}
+.wrap{max-width:720px;margin:0 auto;padding:40px 20px 64px}.kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;font-size:14px}
+h1{font-size:34px;line-height:1.35;margin:10px 0 14px}h2{font-size:24px;margin:44px 0 12px}.lead{font-size:18px}.muted{color:var(--muted)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none}summary .no{color:var(--accent);margin-right:8px}
+summary .hint{float:right;color:var(--muted);font-weight:400;font-size:14px}
+.prompt{background:#faf6ee;border:1px dashed var(--line);border-radius:10px;padding:14px 16px;white-space:pre-wrap;font-size:15px;margin-top:12px}
+button.copy{margin-top:10px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 18px;font-size:15px;cursor:pointer}
+.about{border-top:2px solid var(--ink);margin-top:56px;padding-top:28px}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;padding:12px 26px;font-weight:700;margin-top:14px}
+</style></head><body><div class="wrap">
+<div class="kicker">免費資料包 · 阿瑋｜AI 一人公司實驗室</div>
+<h1>貓跟狗打到血條見底，我跳出來喊停</h1>
+<p class="lead">這支是我用 GPT 做的：先寫分鏡、定角色，再一段一段生成接起來。血條、招式、我本人跳進去勸架，全部 AI 畫面。</p>
+<p>你以為拍小電影要攝影棚和演員，其實一個人一台電腦，先把故事拆好就能開始。</p>
+
+<h2>入門四步，每步點開有示範交代法</h2>
+
+<details><summary><span class="no">01</span>先寫分鏡，不要直接生影片<span class="hint">點開看交代法</span></summary>
+<p>先把 20～30 秒拆成幾格：誰先動手、誰快輸了、最後怎麼收。結尾先想好，前面才不會亂打。</p>
+<div class="prompt" id="p1">幫我把這個想法拆成 9 格電影分鏡：主角是（角色 A）和（角色 B），在（場景）發生衝突。
+每格寫清楚：畫面裡有什麼、誰在做什麼、鏡頭遠近。
+最後一格要有反轉或收尾，不要打到一半沒結局。</div>
+<button class="copy" data-target="p1">複製這一格</button></details>
+
+<details><summary><span class="no">02</span>角色先定住，之後每段都帶它<span class="hint">點開看交代法</span></summary>
+<p>角色每段長不一樣，觀眾一眼就出戲。先定一張角色基準，之後每段生成都帶著它。</p>
+<div class="prompt" id="p2">這是我的角色基準圖。之後每一段都用同一個角色：臉、毛色／髮型、衣服不要變。
+這一段他要做的是：（一個動作就好）。背景是（場景），直式 9:16。</div>
+<button class="copy" data-target="p2">複製這一格</button></details>
+
+<details><summary><span class="no">03</span>一段一段接，不要一次生完整支<span class="hint">點開看交代法</span></summary>
+<p>一次生完整支最容易穿幫。拆成短段落，每段只演一件事，接起來反而順。</p>
+<div class="prompt" id="p3">接續上一段的最後一個畫面，角色和場景不要變。
+這一段只演：（一個動作）。演完停在（結束姿勢），讓我下一段接得上。</div>
+<button class="copy" data-target="p3">複製這一格</button></details>
+
+<details><summary><span class="no">04</span>加一個看得懂的進度：血條<span class="hint">點開看交代法</span></summary>
+<p>格鬥要有血條，觀眾才知道誰快輸了、緊張感在哪。任何對決都能套：比分、倒數、進度條。</p>
+<div class="prompt" id="p4">畫面上方加格鬥遊戲血條，左邊（角色 A）、右邊（角色 B）。
+這一段結束時，（角色 B）的血條剩一點點、閃紅色，其他不要多加文字。</div>
+<button class="copy" data-target="p4">複製這一格</button></details>
+
+<details><summary><span class="no">★</span>整段交代，一次複製<span class="hint">點開複製</span></summary>
+<p>把上面拼起來，填完括號，從分鏡開始一步一步來。</p>
+<div class="prompt" id="p5">我想做一支 20～30 秒直式 AI 動畫，主角是（角色 A）和（角色 B），場景是（場景）。
+先幫我拆 9 格分鏡，每格寫畫面、動作、鏡頭遠近，最後一格要有反轉收尾。
+角色先定基準圖，之後每段都帶著，不要換臉、不要換衣服。
+影片一段一段生成，每段只演一個動作，接續上一段最後畫面。
+畫面上方加血條，讓觀眾看得出誰快輸了。</div>
+<button class="copy" data-target="p5">複製整段</button></details>
+
+<h2>做完先驗收：這三關沒過，不要發</h2>
+<p>會叫 AI 生畫面的人很多，卡住的都是這三關。發之前逐格停下來查，查不過就只重生那一段，不要整支重來。</p>
+
+<details><summary><span class="no">關卡 1</span>血條跟招式對得上嗎<span class="hint">點開看檢查法</span></summary>
+<p>被打中的那一格，血才可以掉。血先掉、招還沒到，觀眾一眼出戲。逐格對：誰中招、掉多少、下一格血量有沒有接著。</p>
+<div class="prompt" id="p6">檢查這一段：血條只能在角色被打中的那一格往下掉。
+開始血量（__%）、結束血量（__%），中間不要自己回血、不要跳格。
+其他畫面不要動，只修血條。</div>
+<button class="copy" data-target="p6">複製這一格</button></details>
+
+<details><summary><span class="no">關卡 2</span>接段三查：姿勢、背景、血量<span class="hint">點開看檢查法</span></summary>
+<p>段落接不順，通常不是動作錯，是上一段結束的姿勢、背景位置、血量，跟下一段開頭對不上。三個都對齊，接縫就消失。</p>
+<div class="prompt" id="p7">接續上一段最後一格：角色姿勢停在（結束姿勢）、站在畫面（左／中／右）、血條剩（__%）。
+這一段只演（一個動作），演完停在（新結束姿勢），不要換背景、不要換衣服。</div>
+<button class="copy" data-target="p7">複製這一格</button></details>
+
+<details><summary><span class="no">關卡 3</span>真人跳進去那格，先留位子<span class="hint">點開看檢查法</span></summary>
+<p>真人突然出現最容易穿幫：大小不對、站位擠到角色。前一格先讓兩個角色往兩邊退，中間空出來，下一格人再進來，畫面才站得住。</p>
+<div class="prompt" id="p8">這一格兩個角色往畫面左右兩邊退，中間空出一個人的位子，鏡頭不要動。
+下一格（真人）站在中間空位，大小跟角色同一比例，不要擋住血條。</div>
+<button class="copy" data-target="p8">複製這一格</button></details>
+
+<h2>用之前，先知道這三件事</h2>
+<ul>
+<li><strong>這是入門整理，不是完整做法。</strong>分鏡怎麼拆細、角色怎麼固定不穿幫、段落怎麼接，完整拆解在實驗室裡一步一步教。</li>
+<li><strong>先做短的。</strong>20 秒、兩個角色、一個場景就好，跑通一次再加長。</li>
+<li><strong>結尾先想好。</strong>我跳出來喊停就是這支的記憶點，沒有收尾的打鬥看完就忘。</li>
+</ul>
+
+<div class="about">
+<div class="kicker">ABOUT — 介紹</div>
+<h2>我是阿瑋，一個人用 AI 做完團隊的事</h2>
+<p>我離開家族企業，一個人出來做自媒體。沒有團隊、沒有剪輯師，寫腳本、做影片、經營 IG 和 TikTok，全部靠 AI 工具把事情做完。</p>
+<p><strong>AI Video Lab｜AI 短影音實驗室</strong>：陪跑實作社群，不是買了就放著的課程。每週拆一個實作、每日技巧完整版、作業交上來我親自回饋。想學完整的動畫做法——從分鏡、定角色到一段一段接完——在裡面教你。</p>
+<a class="cta" href="https://www.skool.com/ai-video-labai-8100">加入 AI 短影音實驗室 →</a>
+<p class="muted">— 阿瑋，IG @wayne_fq，TikTok @cancerpapawei</p>
+</div></div>
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;navigator.clipboard.writeText(t).then(function(){b.textContent='已複製 ✓';setTimeout(function(){b.textContent='複製'},1600);});});});
+</script></body></html>
