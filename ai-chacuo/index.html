@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《AI 查錯包：安裝指令＋驗收句》｜AI 一人公司實驗室</title>
+<meta name="description" content="讓 AI 自己打開 Chrome 檢查它寫的網頁：Chrome DevTools MCP 安裝指令，加上 6 句貼上就能用的驗收句。">
+<style>
+  :root{
+    --bg:#f7f3ec; --card:#ffffff; --ink:#1f1d1a; --muted:#6b655c;
+    --accent:#e8692c; --accent-ink:#ffffff; --line:#e6dfd3; --soft:#fdf0e8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .topbar{background:var(--ink);color:#fff;font-size:14px}
+  .topbar a{display:block;padding:12px 20px;text-align:center;text-decoration:none}
+  .topbar b{color:var(--accent)}
+  header{padding:48px 0 24px}
+  .series{display:inline-block;font-size:13px;letter-spacing:.05em;color:var(--accent);
+    background:var(--soft);padding:4px 12px;border-radius:999px;font-weight:600}
+  h1{font-size:30px;line-height:1.35;margin:16px 0 12px}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .how{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:15px}
+  .how ol{margin:6px 0 0;padding-left:20px}
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+  nav.toc a{font-size:14px;text-decoration:none;background:var(--card);border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px}
+  section.cat{padding-top:28px}
+  h2{font-size:21px;margin:0 0 4px}
+  .cat-note{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .p-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+  .p-title{font-weight:700;font-size:16px}
+  .p-num{color:var(--accent);margin-right:6px}
+  .p pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;
+    background:#faf8f4;border-radius:10px;padding:10px 12px;color:#2b2925}
+  button.copy{flex:none;border:0;background:var(--ink);color:#fff;font-size:13px;padding:6px 12px;
+    border-radius:8px;cursor:pointer}
+  button.copy.done{background:var(--accent)}
+  .tip{font-size:14px;color:var(--muted);margin:24px 0 0;padding:14px 16px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0}
+  .sales{margin:48px 0 0;background:var(--ink);color:#fff;border-radius:20px;padding:32px 24px}
+  .sales h2{font-size:24px;color:#fff;margin-bottom:8px}
+  .sales .promise{font-size:17px;color:#f3d9c9;margin:0 0 20px}
+  .sales h3{font-size:16px;margin:24px 0 8px;color:var(--accent)}
+  .sales ul{margin:0;padding-left:20px}
+  .sales li{margin-bottom:6px}
+  .price{margin:24px 0 8px;font-size:15px;color:#d9d2c7}
+  .price b{font-size:26px;color:#fff}
+  .cta{display:block;text-align:center;background:var(--accent);color:var(--accent-ink);text-decoration:none;
+    font-weight:700;font-size:18px;padding:16px;border-radius:12px;margin-top:12px}
+  .small{font-size:13px;color:#b8b0a4;margin-top:10px;text-align:center}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:32px 0 48px}
+
+  .star{display:inline-block;font-size:12px;background:var(--soft);color:var(--accent);padding:1px 8px;border-radius:999px;margin-left:6px;font-weight:600;vertical-align:middle}
+  .ex{margin-top:10px;font-size:14px;border:1px dashed var(--accent);border-radius:10px;padding:10px 12px;background:#fffaf6}
+  .ex b{color:var(--accent)}
+  .ex pre{background:none;padding:0;margin-top:4px;font-size:14px}
+  .stats{display:flex;gap:10px;margin:18px 0}
+  .stats div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .stats b{display:block;font-size:22px;color:var(--accent)}
+  .stats span{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="topbar"><a href="https://www.instagram.com/wayne_fq/">每天拆 1 個 AI 省時技巧 → <b>追蹤 IG @wayne_fq</b></a></div>
+
+<div class="wrap">
+  <header>
+    <span class="series">AI 一人公司實驗室｜AI 工作術</span>
+    <h1>《AI 查錯包：安裝指令＋驗收句》</h1>
+    <p class="lead">AI 說網頁寫好了，結果一打開就跑版？裝上 Chrome 官方的免費工具 Chrome DevTools MCP，AI 就能自己打開 Chrome 檢查。上面是安裝指令，下面是驗收句，接在你的需求後面貼上就能用。</p>
+    <div class="stats">
+      <div><b>4</b><span>個安裝方法</span></div>
+      <div><b>6</b><span>句驗收句</span></div>
+      <div><b>0</b><span>元</span></div>
+    </div>
+    
+    <div class="how">
+      <b>怎麼用最有效</b>
+      <ol>
+        <li>先照「第一步」裝好，用測試句確認 AI 能打開 Chrome。</li>
+        <li>之後每次叫 AI 寫網頁，把「總驗收句」接在需求後面一起貼。</li>
+        <li>遇到特定問題（跑版、圖片、表單、太慢），貼對應的那一句。</li>
+      </ol>
+    </div>
+    <nav class="toc" id="toc"></nav>
+  </header>
+
+  <main id="list"></main>
+
+  <p class="tip">小提醒：AI 看得到也改得到它打開的瀏覽器裡的東西。密碼、個資不要放在裡面，用一個沒登入的乾淨瀏覽器檢查。</p>
+
+  <section class="sales" id="join">
+    <h2>下週開放：AI 一人公司實驗室</h2>
+    <p class="promise">一個人、一支手機，用 AI 把短影音和日常工作都做完。</p>
+    <h3>裡面會有什麼</h3>
+    <ul>
+      <li><b>完整提示詞庫</b>：短影音、上班族工作、接案，持續更新。</li>
+      <li><b>我的短影音 AI 工作流</b>：從選題到發片，實際操作一步一步示範。</li>
+      <li><b>每週一次直播</b>：新工具實測，現場幫你改腳本。</li>
+      <li><b>作業與交流區</b>：把你的影片貼上來，我和同學一起給建議。</li>
+    </ul>
+    <h3>想第一時間知道？</h3>
+    <ul>
+      <li>追蹤 IG @wayne_fq，開放當天會在限時動態公布。</li>
+      <li>私訊我「社群」加入候補名單，開放時先通知你並給早鳥價。</li>
+    </ul>
+    <a class="cta" href="https://ig.me/m/wayne_fq">私訊「社群」加入候補 →</a>
+    <p class="small">這週每天還會再送一份免費資源，追蹤就不會錯過。</p>
+  </section>
+
+  <footer>© 阿瑋｜AI 一人公司實驗室 · IG @wayne_fq</footer>
+</div>
+
+<script>
+const DATA = [
+ {id:"install", name:"第一步：安裝 Chrome DevTools MCP", note:"Chrome 官方團隊做的免費開源工具。需要先裝好 Node.js（LTS 版）和最新版 Chrome。以下指令整理自官方 GitHub：github.com/ChromeDevTools/chrome-devtools-mcp", items:[
+  {t:"用 Claude Code：貼這兩行", star:1, p:"/plugin marketplace add ChromeDevTools/chrome-devtools-mcp\n/plugin install chrome-devtools-mcp@chrome-devtools-plugins", ex:"在 Claude Code 對話框裡一行一行貼上、按 Enter。"},
+  {t:"其他 AI 工具：貼這段設定", p:"{\n  \"mcpServers\": {\n    \"chrome-devtools\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"chrome-devtools-mcp@latest\"]\n    }\n  }\n}", ex:"貼到你的 AI 工具的 MCP 設定檔（Cursor、VS Code 等都有）。"},
+  {t:"懶人版：叫 AI 自己幫你裝", p:"請幫我安裝 Chrome 官方的 Chrome DevTools MCP（github.com/ChromeDevTools/chrome-devtools-mcp）。\n照官方 README 的步驟做，裝好後用一句測試指令確認它能打開 Chrome，再告訴我裝好了沒有。"},
+  {t:"裝好後測試：貼這句", p:"Check the performance of https://developers.chrome.com", ex:"這是官方提供的測試句。AI 會自己打開 Chrome、錄一段效能紀錄，就代表裝好了。"}
+ ]},
+ {id:"check", name:"第二步：驗收句（叫它自己檢查）", note:"以後別再問「好了沒」，把下面這些句子接在你的需求後面。", items:[
+  {t:"總驗收句：檢查完再回報", star:1, p:"寫完之後，先用 Chrome DevTools MCP 自己打開網頁檢查，不要直接跟我說好了。\n逐條回報：\n☐ 畫面有沒有跑版（手機和電腦寬度都看）\n☐ 每個按鈕按下去有沒有反應\n☐ 主控台（Console）有沒有錯誤\n☐ 連線紀錄有沒有失敗的請求\n有問題就自己修，修完再檢查一次，全部通過才回報我。"},
+  {t:"版面跑掉：叫它自己看", p:"打開 【網址，例如 localhost:3000】，截圖給你自己看，跟我要的設計比對。\n列出每個跑版的地方，修好後再截一次圖確認。"},
+  {t:"圖片載不出來：叫它翻連線紀錄", p:"打開 【網址】，查看連線紀錄（Network），找出載入失敗的檔案（例如 404），告訴我原因，然後修好。"},
+  {t:"表單送不出去：叫它重現問題", p:"打開 【網址】，自己填一次表單並送出，把問題重現出來。\n看主控台和連線紀錄找出原因，修好後再填一次確認能送出。"},
+  {t:"網頁太慢：叫它錄載入過程", p:"幫 【網址】 錄一次效能紀錄（performance trace），找出最拖慢載入的前 3 個原因，依影響大小排序，並給我改法。"}
+ ]},
+ {id:"safe", name:"⚠️ 安全提醒", note:"官方提醒：它打開的瀏覽器裡的內容，AI 都看得到、也改得到。", items:[
+  {t:"開工前先貼這句", p:"這次檢查請只用一個乾淨的瀏覽器，不要登入任何帳號。\n遇到要輸入密碼、付款或填真實個資的地方，先停下來問我，不要自己填。"}
+ ]}
+];
+
+const toc = document.getElementById('toc');
+const list = document.getElementById('list');
+let n = 0;
+function copyText(text, btn) {
+  const done = () => { btn.textContent = '已複製'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = '複製'; btn.classList.remove('done'); }, 1500); };
+  if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, () => fallback()); } else fallback();
+  function fallback() { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+}
+DATA.forEach(cat => {
+  const a = document.createElement('a');
+  a.href = '#' + cat.id; a.textContent = cat.name;
+  toc.appendChild(a);
+  const sec = document.createElement('section');
+  sec.className = 'cat'; sec.id = cat.id;
+  const h = document.createElement('h2'); h.textContent = cat.name; sec.appendChild(h);
+  const note = document.createElement('p'); note.className = 'cat-note'; note.textContent = cat.note; sec.appendChild(note);
+  cat.items.forEach(it => {
+    n++;
+    const d = document.createElement('div'); d.className = 'p';
+    d.innerHTML = '<div class="p-head"><span class="p-title"><span class="p-num"></span><span class="t"></span></span><button class="copy" type="button">複製</button></div><pre></pre>';
+    d.querySelector('.p-num').textContent = String(n).padStart(2, '0');
+    d.querySelector('.t').textContent = it.t;
+    if (it.star) { const s = document.createElement('span'); s.className = 'star'; s.textContent = '我最常用'; d.querySelector('.p-title').appendChild(s); }
+    d.querySelector('pre').textContent = it.p;
+    if (it.ex) { const e = document.createElement('div'); e.className = 'ex';
+      e.innerHTML = '<b>範例輸出</b><pre></pre>'; e.querySelector('pre').textContent = it.ex; d.appendChild(e); }
+    const btn = d.querySelector('button');
+    btn.addEventListener('click', () => copyText(it.p, btn));
+    sec.appendChild(d);
+  });
+  list.appendChild(sec);
+});
+</script>
+</body>
+</html>
