@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>派工單：別再一句一句問 AI｜阿瑋</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#5c5c5c;--accent:#c4613b;--line:#e6e1d8;--bg:#fdfbf7;--card:#fff}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75}
+.wrap{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;font-size:14px}
+h1{font-size:34px;line-height:1.35;margin:10px 0 14px}
+h2{font-size:24px;margin:44px 0 12px}
+p{margin:10px 0}.muted{color:var(--muted)} .lead{font-size:18px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .no{color:var(--accent);margin-right:8px}
+summary .hint{float:right;color:var(--muted);font-weight:400;font-size:14px}
+.prompt{background:#faf6ee;border:1px dashed var(--line);border-radius:10px;padding:14px 16px;white-space:pre-wrap;font-size:15px;margin-top:12px}
+button.copy{margin-top:10px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 18px;font-size:15px;cursor:pointer}
+.about{border-top:2px solid var(--ink);margin-top:56px;padding-top:28px}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;padding:12px 26px;font-weight:700;margin-top:14px}
+ul{padding-left:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">免費資料包 · 阿瑋｜AI 一人公司實驗室</div>
+<h1>別再一句一句問 AI</h1>
+<p class="lead">一句一句問，你就是那個一直打電話催外送的人：邊做邊改、邊改邊等。一次把單下清楚，它才能自己跑完再回報。</p>
+<p>你以為高手是提示詞寫得漂亮，其實差別在派工方式：講結果、答錯先補資料、做完讓它自己檢查。</p>
+
+<h2>派工單 4 格，先填完再送出</h2>
+<details>
+<summary><span class="no">01</span>做什麼<span class="hint">點開看填法</span></summary>
+<p>成品長什麼樣，不要寫步驟。步驟是它的事，結果是你的事。</p>
+<div class="prompt" id="p1">我要的成品是：（一篇貼文／一組輪播文案／一支腳本），完成長這樣：（長度、段數、必備的一句話或一個數字）。</div>
+<button class="copy" data-target="p1">複製這一格</button>
+</details>
+<details>
+<summary><span class="no">02</span>去哪看<span class="hint">點開看填法</span></summary>
+<p>資料在哪、參考誰。沒給來源，它就用平均值猜，猜出來最 AI。</p>
+<div class="prompt" id="p2">先看這些再動手：（貼連結／檔案／你自己的舊文）。參考它的（結構／語氣／畫面），不要抄它的文字。</div>
+<button class="copy" data-target="p2">複製這一格</button>
+</details>
+<details>
+<summary><span class="no">03</span>範圍<span class="hint">點開看填法</span></summary>
+<p>能動什麼、不能碰什麼。範圍沒畫，它不是做太少，就是自作主張做太多。</p>
+<div class="prompt" id="p3">只做這一件：（範圍）。不要碰：（不能改的東西／不能保證的事／不要自己加的設定）。</div>
+<button class="copy" data-target="p3">複製這一格</button>
+</details>
+<details>
+<summary><span class="no">04</span>何時回<span class="hint">點開看填法</span></summary>
+<p>什麼時候回報、回報什麼。沒有這一格，你就只能一直問「好了沒」。</p>
+<div class="prompt" id="p4">做完先自己檢查：（你的標準），沒到先自己改一輪。回報時只講三件事：做完了什麼、卡在哪、要我決定什麼。</div>
+<button class="copy" data-target="p4">複製這一格</button>
+</details>
+<details>
+<summary><span class="no">★</span>整張派工單，一次複製<span class="hint">點開複製</span></summary>
+<p>4 格拼在一起，填完括號，整段貼給你的 AI。</p>
+<div class="prompt" id="p5">我要的成品是：（什麼），完成長這樣：（長度／格式／必備元素）。
+先看這些再動手：（連結／檔案／參考），學它的（結構／語氣），不要抄文字。
+只做：（範圍）。不要碰：（禁區）。
+做完先自己檢查：（標準），沒到先自己改一輪。回報只講：做完了什麼、卡在哪、要我決定什麼。</div>
+<button class="copy" data-target="p5">複製整張派工單</button>
+</details>
+
+<h2>答錯的時候，先別重問</h2>
+<ul>
+<li><strong>先補資料，不要換句話重問。</strong>它答錯多半是缺你腦中那塊背景，補上再叫它重做，比一直改問法快。</li>
+<li><strong>讓它自己檢查再交。</strong>檢查標準寫進派工單第 4 格，它先改一輪，你只看最後版。</li>
+<li><strong>這是空白單。</strong>上面是 4 格和示範填法，我自己每天派工的完整範例和進階用法在實驗室裡拆。</li>
+</ul>
+
+<div class="about">
+<div class="kicker">ABOUT — 介紹</div>
+<h2>我是阿瑋，一個人用 AI 做完團隊的事</h2>
+<p>我離開家族企業，一個人出來做自媒體。沒有團隊、沒有剪輯師、沒有文案，寫腳本、做影片、經營脆和 IG，全部靠 AI 工具把事情做完。</p>
+<p>這張派工單是我每天交代 AI 員工前真的在填的格式。我在脆和 IG 每天拆 1 個 AI 省時技巧，完整版——我自己的填法、每週實作拆解、作業回饋——都整理在實驗室裡。</p>
+<p><strong>AI Video Lab｜AI 短影音實驗室</strong>：陪跑實作社群，不是買了就放著的課程。每週拆一個實作、每日技巧完整版、作業交上來我親自回饋。</p>
+<a class="cta" href="https://www.skool.com/ai-video-labai-8100">加入 AI 短影音實驗室 →</a>
+<p class="muted">— 阿瑋，Threads @a20244226，IG @wayne_fq，TikTok @cancerpapawei</p>
+</div>
+</div>
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){
+b.addEventListener('click',function(){
+var t=document.getElementById(b.dataset.target).innerText;
+navigator.clipboard.writeText(t).then(function(){
+b.textContent='已複製 ✓'; setTimeout(function(){b.textContent='複製'},1600);
+});
+});
+});
+</script>
+</body>
+</html>
