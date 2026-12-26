@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>不想露臉？8 種動畫風格提示詞｜阿瑋</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#5c5c5c;--accent:#c4613b;--line:#e6e1d8;--bg:#fdfbf7;--card:#fff}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75}
+.wrap{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;font-size:14px}
+h1{font-size:34px;line-height:1.35;margin:10px 0 14px}
+h2{font-size:24px;margin:44px 0 12px}
+p{margin:10px 0}.muted{color:var(--muted)} .lead{font-size:18px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .no{color:var(--accent);margin-right:8px}
+summary .hint{float:right;color:var(--muted);font-weight:400;font-size:14px}
+.prompt{background:#faf6ee;border:1px dashed var(--line);border-radius:10px;padding:14px 16px;white-space:pre-wrap;font-size:15px;margin-top:12px}
+button.copy{margin-top:10px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 18px;font-size:15px;cursor:pointer}
+.about{border-top:2px solid var(--ink);margin-top:56px;padding-top:28px}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;padding:12px 26px;font-weight:700;margin-top:14px}
+ul{padding-left:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">免費資料包 · 阿瑋｜AI 一人公司實驗室</div>
+<h1>不想露臉？8 種動畫你選哪種</h1>
+<p class="lead">不想露臉，也能做內容。這 8 種動畫風格全是 Claude 一句話做出來的，我沒手改。</p>
+<p>先收藏，照你的內容選一種：講數字用圖表、講步驟用白板、講觀點用大字。每一種點開都有可以直接複製的提示詞，改括號裡的字就好。</p>
+
+<h2>8 種風格，點開複製提示詞</h2>
+<details>
+<summary><span class="no">01</span>動態圖表 — 講數字、比成本<span class="hint">點開看提示詞</span></summary>
+<p>數字會自己長出來，觀眾一眼看懂差多少。</p>
+<div class="prompt" id="p1">把這三個數字做成會長高的長條圖：（數字1、數字2、數字3），最高的先長、最低的最後跳出來，結尾大字打出結論：（一句話）。直式 1080x1920，字幕放下三分之一，不要蓋到圖。</div>
+<button class="copy" data-target="p1">複製這一句</button>
+</details>
+<details>
+<summary><span class="no">02</span>手繪白板 — 一步一步教<span class="hint">點開看提示詞</span></summary>
+<p>步驟一格一格畫出來，教學類最穩。</p>
+<div class="prompt" id="p2">用白板手繪，一步一步畫出這三步驟：（步驟1 → 步驟2 → 步驟3），每畫完一格停半秒、打一個勾，箭頭連起來。直式 1080x1920，字少、字大。</div>
+<button class="copy" data-target="p2">複製這一句</button>
+</details>
+<details>
+<summary><span class="no">03</span>手機畫面 — 秀操作、秀對話<span class="hint">點開看提示詞</span></summary>
+<p>假裝在滑手機，把流程演給觀眾看。</p>
+<div class="prompt" id="p3">做一個手機畫面動畫：手指點開（App/頁面），依序出現（畫面1、畫面2、畫面3），關鍵按鈕放大圈起來，結尾停在（結果畫面）2 秒。直式 1080x1920。</div>
+<button class="copy" data-target="p3">複製這一句</button>
+</details>
+<details>
+<summary><span class="no">04</span>動態大字 — 講一句觀點<span class="hint">點開看提示詞</span></summary>
+<p>一句話砸進畫面，適合金句和反差。</p>
+<div class="prompt" id="p4">把這句話做成動態大字：（你的觀點一句話），關鍵字一個一個砸進來、變色放大，背景全黑不要其他元素，最後整句停住 2 秒讓人截圖。直式 1080x1920。</div>
+<button class="copy" data-target="p4">複製這一句</button>
+</details>
+<details>
+<summary><span class="no">05</span>立體等角 — 講流程、講系統<span class="hint">點開看提示詞</span></summary>
+<p>一層一層疊上去，系統感最強。</p>
+<div class="prompt" id="p5">把這個流程做成一層一層的立體等角圖：（第1層 → 第2層 → 第3層），每層疊上去時旁邊標名字，結尾秀出完成比例：（數字%）。直式 1080x1920。</div>
+<button class="copy" data-target="p5">複製這一句</button>
+</details>
+<details>
+<summary><span class="no">06</span>新聞快報 — 講新消息<span class="hint">點開看提示詞</span></summary>
+<p>快報條加跑馬燈，新功能一出就能拍。</p>
+<div class="prompt" id="p6">把這則消息做成新聞快報：上方 LIVE 標籤、快報條寫（標題一句話），下面加跑馬燈滾（3 個重點），畫面中間放（主視覺描述）。直式 1080x1920，字不要被跑馬燈蓋住。</div>
+<button class="copy" data-target="p6">複製這一句</button>
+</details>
+<details>
+<summary><span class="no">07</span>Q 版對嘴 — 親切好笑<span class="hint">點開看提示詞</span></summary>
+<p>不用露臉也有「人」在講話。</p>
+<div class="prompt" id="p7">把我的自拍變成 Q 版角色，嘴巴跟著這段錄音對嘴：（貼上你的台詞或附錄音），角色放畫面下方，字幕在角色旁邊、不要蓋臉，講到重點時角色跳一下。直式 1080x1920。</div>
+<button class="copy" data-target="p7">複製這一句</button>
+</details>
+<details>
+<summary><span class="no">08</span>復古像素 — 懷舊、遊戲感<span class="hint">點開看提示詞</span></summary>
+<p>8-bit 遊戲畫面，娛樂類很吃這一套。</p>
+<div class="prompt" id="p8">做成 8-bit 復古像素遊戲風：標題（你的標題）、分數和愛心在角落、角色往前走過（3 個關卡/重點），結尾跳出 LEVEL UP。直式 1080x1920，字要看得清楚。</div>
+<button class="copy" data-target="p8">複製這一句</button>
+</details>
+
+<h2>選風格前，先想這 3 件</h2>
+<ul>
+<li><strong>先選內容，再選風格。</strong>數字配圖表、步驟配白板、觀點配大字——選錯風格，再好看也講不清楚。</li>
+<li><strong>字幕不要蓋主角。</strong>圖表、角色、快報條都是主角，字幕放下三分之一就好。</li>
+<li><strong>這是入門句。</strong>上面是 8 種的起手提示詞；我自己每支影片怎麼驗收、失敗時改哪一句，在實驗室裡拆。</li>
+</ul>
+
+<div class="about">
+<div class="kicker">ABOUT — 介紹</div>
+<h2>我是阿瑋，一個人用 AI 做完團隊的事</h2>
+<p>我離開家族企業，一個人出來做自媒體。沒有團隊、沒有剪輯師、沒有文案，寫腳本、做影片、經營脆和 IG，全部靠 AI 工具把事情做完。</p>
+<p>這 8 種風格是我自己在用的起手式。我在脆和 IG 每天拆 1 個 AI 省時技巧，完整版——每種風格的驗收標準、每週實作拆解、作業回饋——都整理在實驗室裡。</p>
+<p><strong>AI Video Lab｜AI 短影音實驗室</strong>：陪跑實作社群，不是買了就放著的課程。每週拆一個實作、每日技巧完整版、作業交上來我親自回饋。</p>
+<a class="cta" href="https://www.skool.com/ai-video-labai-8100">加入 AI 短影音實驗室 →</a>
+<p class="muted">— 阿瑋，Threads @a20244226，IG @wayne_fq，TikTok @cancerpapawei</p>
+</div>
+</div>
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){
+b.addEventListener('click',function(){
+var t=document.getElementById(b.dataset.target).innerText;
+navigator.clipboard.writeText(t).then(function(){
+b.textContent='已複製 ✓'; setTimeout(function(){b.textContent='複製'},1600);
+});
+});
+});
+</script>
+</body>
+</html>
