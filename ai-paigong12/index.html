@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《AI 派工表：Claude Code 作者的 12 招》｜AI 一人公司實驗室</title>
+<meta name="description" content="Claude Code 作者 Boris Cherny 的 12 招用法中文整理，每招都改成可以直接貼給 AI 的指令，另附派工單和驗收清單。">
+<style>
+  :root{
+    --bg:#f7f3ec; --card:#ffffff; --ink:#1f1d1a; --muted:#6b655c;
+    --accent:#e8692c; --accent-ink:#ffffff; --line:#e6dfd3; --soft:#fdf0e8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .topbar{background:var(--ink);color:#fff;font-size:14px}
+  .topbar a{display:block;padding:12px 20px;text-align:center;text-decoration:none}
+  .topbar b{color:var(--accent)}
+  header{padding:48px 0 24px}
+  .series{display:inline-block;font-size:13px;letter-spacing:.05em;color:var(--accent);
+    background:var(--soft);padding:4px 12px;border-radius:999px;font-weight:600}
+  h1{font-size:30px;line-height:1.35;margin:16px 0 12px}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .how{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:15px}
+  .how ol{margin:6px 0 0;padding-left:20px}
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+  nav.toc a{font-size:14px;text-decoration:none;background:var(--card);border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px}
+  section.cat{padding-top:28px}
+  h2{font-size:21px;margin:0 0 4px}
+  .cat-note{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .p-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+  .p-title{font-weight:700;font-size:16px}
+  .p-num{color:var(--accent);margin-right:6px}
+  .p pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;
+    background:#faf8f4;border-radius:10px;padding:10px 12px;color:#2b2925}
+  button.copy{flex:none;border:0;background:var(--ink);color:#fff;font-size:13px;padding:6px 12px;
+    border-radius:8px;cursor:pointer}
+  button.copy.done{background:var(--accent)}
+  .tip{font-size:14px;color:var(--muted);margin:24px 0 0;padding:14px 16px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0}
+  .sales{margin:48px 0 0;background:var(--ink);color:#fff;border-radius:20px;padding:32px 24px}
+  .sales h2{font-size:24px;color:#fff;margin-bottom:8px}
+  .sales .promise{font-size:17px;color:#f3d9c9;margin:0 0 20px}
+  .sales h3{font-size:16px;margin:24px 0 8px;color:var(--accent)}
+  .sales ul{margin:0;padding-left:20px}
+  .sales li{margin-bottom:6px}
+  .price{margin:24px 0 8px;font-size:15px;color:#d9d2c7}
+  .price b{font-size:26px;color:#fff}
+  .cta{display:block;text-align:center;background:var(--accent);color:var(--accent-ink);text-decoration:none;
+    font-weight:700;font-size:18px;padding:16px;border-radius:12px;margin-top:12px}
+  .small{font-size:13px;color:#b8b0a4;margin-top:10px;text-align:center}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:32px 0 48px}
+
+  .star{display:inline-block;font-size:12px;background:var(--soft);color:var(--accent);padding:1px 8px;border-radius:999px;margin-left:6px;font-weight:600;vertical-align:middle}
+  .ex{margin-top:10px;font-size:14px;border:1px dashed var(--accent);border-radius:10px;padding:10px 12px;background:#fffaf6}
+  .ex b{color:var(--accent)}
+  .ex pre{background:none;padding:0;margin-top:4px;font-size:14px}
+  .stats{display:flex;gap:10px;margin:18px 0}
+  .stats div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .stats b{display:block;font-size:22px;color:var(--accent)}
+  .stats span{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="topbar"><a href="https://www.instagram.com/wayne_fq/">每天拆 1 個 AI 省時技巧 → <b>追蹤 IG @wayne_fq</b></a></div>
+
+<div class="wrap">
+  <header>
+    <span class="series">AI 一人公司實驗室｜AI 工作術</span>
+    <h1>《AI 派工表：Claude Code 作者的 12 招》</h1>
+    <p class="lead">Claude Code 的作者最近公開了自己怎麼用 AI，我把 12 招分成 3 組，每一招都改成你可以直接複製、貼給 AI 的指令。最下面是派工單和驗收清單，交辦前填派工單，交件後貼驗收清單。</p>
+    <div class="stats">
+      <div><b>12</b><span>招</span></div>
+      <div><b>3</b><span>組</span></div>
+      <div><b>2</b><span>張表單</span></div>
+    </div>
+    
+    <div class="how">
+      <b>怎麼用最有效</b>
+      <ol>
+        <li>按「複製」，貼到 Claude 或 ChatGPT 都可以。</li>
+        <li>把【中括號】換成你自己的任務、日期和限制，越具體越好。</li>
+        <li>第一次用，先從「派工單」和「④ 先給檢查方法」開始，這兩個效果最明顯。</li>
+      </ol>
+    </div>
+    <nav class="toc" id="toc"></nav>
+  </header>
+
+  <main id="list"></main>
+
+  <p class="tip">小提醒：自動模式和整包交辦都不是零風險，刪除、對外發送、付款這類動作，一定要它先問你。</p>
+
+  <section class="sales" id="join">
+    <h2>下週開放：AI 一人公司實驗室</h2>
+    <p class="promise">一個人、一支手機，用 AI 把短影音和日常工作都做完。</p>
+    <h3>裡面會有什麼</h3>
+    <ul>
+      <li><b>完整提示詞庫</b>：短影音、上班族工作、接案，持續更新。</li>
+      <li><b>我的短影音 AI 工作流</b>：從選題到發片，實際操作一步一步示範。</li>
+      <li><b>每週一次直播</b>：新工具實測，現場幫你改腳本。</li>
+      <li><b>作業與交流區</b>：把你的影片貼上來，我和同學一起給建議。</li>
+    </ul>
+    <h3>想第一時間知道？</h3>
+    <ul>
+      <li>追蹤 IG @wayne_fq，開放當天會在限時動態公布。</li>
+      <li>私訊我「社群」加入候補名單，開放時先通知你並給早鳥價。</li>
+    </ul>
+    <a class="cta" href="https://ig.me/m/wayne_fq">私訊「社群」加入候補 →</a>
+    <p class="small">這週每天還會再送一份免費資源，追蹤就不會錯過。</p>
+  </section>
+
+  <footer>© 阿瑋｜AI 一人公司實驗室 · IG @wayne_fq</footer>
+</div>
+
+<script>
+const DATA = [
+ {id:"g1", name:"第一組：讓 AI 自己跑", note:"整理自 Claude Code 作者 Boris Cherny 2026/12/23 在 X 分享的用法，用一般人的工作情境改寫。", items:[
+  {t:"① 大工作整包交出去", star:1, p:"這件事我整包交給你：【任務，例如：把這週 3 支短影音從腳本到上字幕做完】。\n你自己排步驟、自己做，只有遇到下面這些情況才停下來問我：\n- 需要我做決定（例如二選一）\n- 缺資料或權限\n- 做完要我驗收\n其他時候不用回報，直接往下做。"},
+  {t:"② 放到雲端跑，筆電闔上也不停", p:"這個任務請用雲端工作階段跑，不要依賴我的電腦開著。\n做完把結果和檔案放在【位置】，並寫一段 5 行以內的摘要給我。"},
+  {t:"③ 開自動模式（但不是零風險）", p:"這次用自動模式做，但下面這些動作一律先停下來問我：\n- 刪除檔案或資料\n- 對外發送任何訊息、發文\n- 付款或改帳號設定\n其他一般操作可以直接做。", ex:"官方說明：自動模式會讓另一個 Claude 判斷每個動作能不能放行，但仍提醒使用者留意剩下的風險。"},
+  {t:"⑤ 排程：每週自動維護", p:"幫我設一個每週【一 09:00】自動跑的排程：\n1. 檢查【上週的資料／檔案】有沒有缺漏\n2. 整理成一頁摘要\n3. 有問題的地方列出來給我\n每次跑完通知我結果就好。"},
+  {t:"⑨ 審查和後續跟進也交給它", p:"你做完之後，再用另一個角度審查一次：\n- 找出錯字、數字錯誤、前後矛盾\n- 列出你沒把握的地方\n審查完自己修掉，修不了的再交給我，並在【日期】前提醒我跟進。"}
+ ]},
+ {id:"g2", name:"第二組：怎麼交辦", note:"像交辦同事一樣：講結果，不教步驟。", items:[
+  {t:"⑥ 只講結果，不教步驟", star:1, p:"【任務名稱】\n要什麼：【最後要交出的東西，越具體越好】\n限制：【預算／字數／風格／不能做的事】\n哪天要：【日期時間】\n步驟你自己決定，開始前先用 3 行告訴我你打算怎麼做。"},
+  {t:"⑦ 做錯了，先問它缺什麼", p:"你剛剛的結果跟我要的不一樣：【哪裡不對】。\n先不要重做。告訴我：你做這件事時缺了什麼資料、工具或說明？列出來，我補給你之後再重做。"},
+  {t:"⑧ 把規矩寫成一份文件", p:"幫我把我們這次的做事規矩整理成一份「規矩.md」，以後每次做事前先讀它：\n- 我的固定偏好（例如：字幕一律繁體）\n- 一定不能做的事\n- 交件前的檢查項目\n我改過你的地方也請加進去。"},
+  {t:"⑩ 給它一個能量化的數字", p:"這次的目標是【可以量化的數字，例如：開頭 3 秒完播率 60%／文案評分 85 分以上】。\n你每改一版就自己量一次，列出分數，沒達標就繼續改，達標了再交給我。"}
+ ]},
+ {id:"g4", name:"最重要的一招：先給它檢查方法", note:"作者說這是一年來唯一沒變的一招。", items:[
+  {t:"④ 先給檢查方法，再放手", star:1, p:"開始做之前，先跟我確認「怎樣算做對」：\n1. 列出 3–5 個驗收條件（可以打勾的那種）\n2. 說明你要怎麼自己檢查（截圖、試跑、對照清單）\n我同意後你再開始做，做完附上每一條的檢查結果。"}
+ ]},
+ {id:"g3", name:"第三組：心態", items:[
+  {t:"⑪ 看不懂就叫它做解說影片", p:"我看不懂【東西，例如：這份合約／這個系統】。\n請做一個 1 分鐘的解說（可以是動畫網頁或分段圖解），用國中生聽得懂的話，從「它在做什麼」講到「我要注意什麼」。"},
+  {t:"⑫ 交出你覺得太難的任務", p:"這個任務我覺得很難：【任務】。\n你先試著做做看，做不到的部分直接告訴我卡在哪裡。\n我會在一兩個月後新模型出來時，再拿同一份說明叫你做一次。"}
+ ]},
+ {id:"form", name:"🎁 派工單（直接填）", note:"複製後把【】換掉，整段貼給 AI。", items:[
+  {t:"派工單範本", star:1, p:"【派工單】\n任務：【一句話說要做什麼】\n要交出的東西：【檔案／格式／數量】\n背景：【為什麼要做、給誰看】\n限制：【不能做的事、風格、預算、字數】\n期限：【日期時間】\n可以用的資料和工具：【檔案、帳號、連結】\n什麼時候要停下來問我：【例如：要刪東西、要對外發送】\n驗收條件：\n☐ 【條件 1】\n☐ 【條件 2】\n☐ 【條件 3】\n開始前先用 3 行告訴我你的做法。"}
+ ]},
+ {id:"check", name:"🎁 驗收清單", note:"AI 交件後，貼這段請它自己先驗一次，你再看。", items:[
+  {t:"驗收清單", star:1, p:"交件前請逐條自己檢查，每條回答「✓ 通過」或「✕ 沒通過＋原因」：\n☐ 有交出我要的東西，格式和數量正確\n☐ 符合所有限制（沒做我說不能做的事）\n☐ 數字、日期、名字都核對過\n☐ 沒有錯字、前後沒有矛盾\n☐ 驗收條件每一條都附上檢查方法和結果\n☐ 列出你沒把握的地方\n沒通過的先修好再交。"}
+ ]}
+];
+
+const toc = document.getElementById('toc');
+const list = document.getElementById('list');
+let n = 0;
+function copyText(text, btn) {
+  const done = () => { btn.textContent = '已複製'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = '複製'; btn.classList.remove('done'); }, 1500); };
+  if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, () => fallback()); } else fallback();
+  function fallback() { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+}
+DATA.forEach(cat => {
+  const a = document.createElement('a');
+  a.href = '#' + cat.id; a.textContent = cat.name;
+  toc.appendChild(a);
+  const sec = document.createElement('section');
+  sec.className = 'cat'; sec.id = cat.id;
+  const h = document.createElement('h2'); h.textContent = cat.name; sec.appendChild(h);
+  const note = document.createElement('p'); note.className = 'cat-note'; note.textContent = cat.note; sec.appendChild(note);
+  cat.items.forEach(it => {
+    n++;
+    const d = document.createElement('div'); d.className = 'p';
+    d.innerHTML = '<div class="p-head"><span class="p-title"><span class="p-num"></span><span class="t"></span></span><button class="copy" type="button">複製</button></div><pre></pre>';
+    d.querySelector('.p-num').textContent = String(n).padStart(2, '0');
+    d.querySelector('.t').textContent = it.t;
+    if (it.star) { const s = document.createElement('span'); s.className = 'star'; s.textContent = '我最常用'; d.querySelector('.p-title').appendChild(s); }
+    d.querySelector('pre').textContent = it.p;
+    if (it.ex) { const e = document.createElement('div'); e.className = 'ex';
+      e.innerHTML = '<b>範例輸出</b><pre></pre>'; e.querySelector('pre').textContent = it.ex; d.appendChild(e); }
+    const btn = d.querySelector('button');
+    btn.addEventListener('click', () => copyText(it.p, btn));
+    sec.appendChild(d);
+  });
+  list.appendChild(sec);
+});
+</script>
+</body>
+</html>
