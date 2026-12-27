@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《一顆變 9,999 顆：分裂動畫提示詞》｜AI 一人公司實驗室</title>
+<meta name="description" content="一顆紅點在六角形裡分裂、25 秒漲到 9,999 顆爆開。這種分裂動畫的提示詞整理好，點開複製就能叫 AI 做。">
+<style>
+  :root{
+    --bg:#f7f3ec; --card:#ffffff; --ink:#1f1d1a; --muted:#6b655c;
+    --accent:#e8692c; --accent-ink:#ffffff; --line:#e6dfd3; --soft:#fdf0e8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .topbar{background:var(--ink);color:#fff;font-size:14px}
+  .topbar a{display:block;padding:12px 20px;text-align:center;text-decoration:none}
+  .topbar b{color:var(--accent)}
+  header{padding:48px 0 24px}
+  .series{display:inline-block;font-size:13px;letter-spacing:.05em;color:var(--accent);
+    background:var(--soft);padding:4px 12px;border-radius:999px;font-weight:600}
+  h1{font-size:30px;line-height:1.35;margin:16px 0 12px}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .how{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:15px}
+  .how ol{margin:6px 0 0;padding-left:20px}
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+  nav.toc a{font-size:14px;text-decoration:none;background:var(--card);border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px}
+  section.cat{padding-top:28px}
+  h2{font-size:21px;margin:0 0 4px}
+  .cat-note{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .p-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+  .p-title{font-weight:700;font-size:16px}
+  .p-num{color:var(--accent);margin-right:6px}
+  .p pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;
+    background:#faf8f4;border-radius:10px;padding:10px 12px;color:#2b2925}
+  button.copy{flex:none;border:0;background:var(--ink);color:#fff;font-size:13px;padding:6px 12px;
+    border-radius:8px;cursor:pointer}
+  button.copy.done{background:var(--accent)}
+  .tip{font-size:14px;color:var(--muted);margin:24px 0 0;padding:14px 16px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0}
+  .sales{margin:48px 0 0;background:var(--ink);color:#fff;border-radius:20px;padding:32px 24px}
+  .sales h2{font-size:24px;color:#fff;margin-bottom:8px}
+  .sales .promise{font-size:17px;color:#f3d9c9;margin:0 0 20px}
+  .sales h3{font-size:16px;margin:24px 0 8px;color:var(--accent)}
+  .sales ul{margin:0;padding-left:20px}
+  .sales li{margin-bottom:6px}
+  .price{margin:24px 0 8px;font-size:15px;color:#d9d2c7}
+  .price b{font-size:26px;color:#fff}
+  .cta{display:block;text-align:center;background:var(--accent);color:var(--accent-ink);text-decoration:none;
+    font-weight:700;font-size:18px;padding:16px;border-radius:12px;margin-top:12px}
+  .small{font-size:13px;color:#b8b0a4;margin-top:10px;text-align:center}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:32px 0 48px}
+
+  .star{display:inline-block;font-size:12px;background:var(--soft);color:var(--accent);padding:1px 8px;border-radius:999px;margin-left:6px;font-weight:600;vertical-align:middle}
+  .ex{margin-top:10px;font-size:14px;border:1px dashed var(--accent);border-radius:10px;padding:10px 12px;background:#fffaf6}
+  .ex b{color:var(--accent)}
+  .ex pre{background:none;padding:0;margin-top:4px;font-size:14px}
+  .stats{display:flex;gap:10px;margin:18px 0}
+  .stats div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .stats b{display:block;font-size:22px;color:var(--accent)}
+  .stats span{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="topbar"><a href="https://www.instagram.com/wayne_fq/">每天拆 1 個 AI 省時技巧 → <b>追蹤 IG @wayne_fq</b></a></div>
+
+<div class="wrap">
+  <header>
+    <span class="series">AI 一人公司實驗室｜AI 動畫</span>
+    <h1>《一顆變 9,999 顆：分裂動畫提示詞》</h1>
+    <p class="lead">一顆紅點在六角形裡一直分裂，數字一路往上衝，到 9,999 顆整個爆開。這種療癒分裂動畫不用自己寫程式，一句話叫 AI 做。下面每一格點開都能複製，把【中括號】換成你想要的形狀、顏色和數字就好。</p>
+    <div class="stats"><div><b>1</b><span>顆開始</span></div><div><b>9,999</b><span>顆爆開</span></div><div><b>6</b><span>格提示詞</span></div></div><div class="how">
+      <b>怎麼用最有效</b>
+      <ol><li>先複製第 1 格「一句話版」，貼給 Claude／ChatGPT 這種會寫程式的 AI。</li><li>想要跟影片一模一樣的節奏，用第 2 格「完整交代版」。</li><li>太慢、太快、沒爆開感，不要重做，貼第 5 格叫它只改那一處。</li></ol>
+    </div>
+    <nav class="toc" id="toc"></nav>
+  </header>
+
+  <main id="list"></main>
+
+  <p class="tip">小提醒：數字衝太快就不好看了。好看的關鍵是前面慢慢分裂、後面突然失控——提示詞裡「前慢後快」那句不要刪。</p>
+
+  <section class="sales" id="join">
+    <h2>我是阿瑋，一個人用 AI 做完團隊的事</h2>
+    <p class="promise">離開百萬家族企業，一個人用 AI 做短影音、經營自媒體，每天拆 1 個 AI 省時技巧。</p>
+    <h3>AI Video Lab｜AI 短影音實驗室</h3>
+    <ul>
+      <li>陪跑實作社群，不是買了就放著的課程。</li>
+      <li>每日技巧完整版、每週實作拆解、作業交上來我親自回饋。</li>
+      <li>這頁是入門版；我自己怎麼做這種動畫、失敗時改哪一句，在實驗室裡拆。</li>
+    </ul>
+    <a class="cta" href="https://www.skool.com/ai-video-labai-8100">加入 AI 短影音實驗室 →</a>
+    <p class="small">Threads @a20244226 · IG @wayne_fq · TikTok @cancerpapawei</p>
+  </section>
+
+  <footer>© 阿瑋｜AI 一人公司實驗室 · IG @wayne_fq</footer>
+</div>
+
+<script>
+const DATA = [
+ {id:"g1", name:"先做一支：複製就能跑", note:"貼給會寫程式的 AI（Claude、ChatGPT 都可以），它會給你一個可以直接打開的動畫。", items:[
+  {t:"① 一句話版", star:1, p:"幫我做一個直式 9:16 的分裂動畫：
+一顆紅色小球在一個發光的六角形裡面彈跳，每撞到牆壁一次就分裂成兩顆，顏色隨機變彩色。
+畫面上方有一個大數字即時顯示現在有幾顆，下面小字寫 MAX 9,999。
+前面分裂慢慢的，後面越來越快，大約 25 秒衝到 9,999 顆，然後六角形爆開、所有小球往外噴散，數字變紅色。
+深色背景，畫面乾淨，不要其他文字。做完給我可以直接打開看的檔案。"},
+  {t:"② 完整交代版（節奏照影片）", star:1, p:"幫我做一個直式 9:16、約 30 秒的分裂動畫，規格如下：
+- 深色背景，畫面中央一個白色發光邊框的六角形
+- 一開始只有 1 顆紅色小球在裡面彈跳
+- 小球撞牆就分裂成兩顆，新球顏色隨機（彩色小點）
+- 六角形上方大字顯示目前顆數，下方小字 MAX 9,999
+- 節奏前慢後快：前 10 秒慢慢分裂，中段加速，最後幾秒失控暴增
+- 到 9,999 顆時六角形邊框消失，所有小球往外爆開噴散，數字變紅
+- 球越多球要越小，畫面才不會糊成一團
+- 不要加標題、不要加浮水印
+做完先自己檢查：數字有沒有真的衝到 9,999、結尾有沒有爆開，再交給我。"}
+ ]},
+ {id:"g2", name:"換成你的版本", note:"形狀、顏色、數字都可以換，換完就是另一支。", items:[
+  {t:"③ 換形狀＋換數字", p:"照剛剛那支分裂動畫，改三個地方就好，其他不要動：
+1. 六角形換成【圓形／愛心／星形／三角形】
+2. 第一顆球換成【顏色，例如：金色】，分裂後變【彩色／同色系漸層】
+3. 上限從 9,999 改成【你想要的數字，例如：5,000】，上方小字跟著改 MAX【數字】
+改完給我新檔案，舊的不要覆蓋。"},
+  {t:"④ 結尾爆開加強版", p:"結尾爆開不夠有感覺，只改結尾，其他不要動：
+到上限那一瞬間先停頓 0.3 秒，然後邊框碎掉、所有小球帶著拖尾往外噴，數字放大變紅色，停留 2 秒再結束。"}
+ ]},
+ {id:"g3", name:"做壞了改哪一句", note:"不要整支重做，貼對應那句叫它只改一處。", items:[
+  {t:"⑤ 太慢／太快／糊成一團", p:"只改節奏，其他不要動：
+- 如果太慢：【前段分裂間隔縮短，讓 15 秒就破 1,000 顆】
+- 如果太快：【前 10 秒維持慢慢分裂，破 1,000 之後才加速】
+- 如果糊成一團：【球的半徑隨數量變小，最小不低於 1px，顏色亮度拉高】
+改完告訴我你改了哪個數字，不要整支重寫。"},
+  {t:"⑥ 交件前驗收清單", p:"交件前逐條自己檢查，每條回答 ✓ 或 ✕＋原因：
+☐ 一開始是 1 顆，數字從 1 開始跳
+☐ 撞牆才分裂，不是憑空變多
+☐ 節奏前慢後快，不是一路等速
+☐ 數字真的衝到上限（9,999），不是差不多
+☐ 到上限有爆開，邊框消失、球往外噴
+☐ 直式 9:16，數字和形狀都在畫面中央安全區
+沒通過的先修好再交。"}
+ ]}
+];
+
+const toc = document.getElementById('toc');
+const list = document.getElementById('list');
+let n = 0;
+function copyText(text, btn) {
+  const done = () => { btn.textContent = '已複製'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = '複製'; btn.classList.remove('done'); }, 1500); };
+  if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, () => fallback()); } else fallback();
+  function fallback() { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+}
+DATA.forEach(cat => {
+  const a = document.createElement('a');
+  a.href = '#' + cat.id; a.textContent = cat.name;
+  toc.appendChild(a);
+  const sec = document.createElement('section');
+  sec.className = 'cat'; sec.id = cat.id;
+  const h = document.createElement('h2'); h.textContent = cat.name; sec.appendChild(h);
+  const note = document.createElement('p'); note.className = 'cat-note'; note.textContent = cat.note; sec.appendChild(note);
+  cat.items.forEach(it => {
+    n++;
+    const d = document.createElement('div'); d.className = 'p';
+    d.innerHTML = '<div class="p-head"><span class="p-title"><span class="p-num"></span><span class="t"></span></span><button class="copy" type="button">複製</button></div><pre></pre>';
+    d.querySelector('.p-num').textContent = String(n).padStart(2, '0');
+    d.querySelector('.t').textContent = it.t;
+    if (it.star) { const s = document.createElement('span'); s.className = 'star'; s.textContent = '我最常用'; d.querySelector('.p-title').appendChild(s); }
+    d.querySelector('pre').textContent = it.p;
+    if (it.ex) { const e = document.createElement('div'); e.className = 'ex';
+      e.innerHTML = '<b>範例輸出</b><pre></pre>'; e.querySelector('pre').textContent = it.ex; d.appendChild(e); }
+    const btn = d.querySelector('button');
+    btn.addEventListener('click', () => copyText(it.p, btn));
+    sec.appendChild(d);
+  });
+  list.appendChild(sec);
+});
+</script>
+</body>
+</html>
