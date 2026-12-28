@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 畫面像玩具，差這 6 個詞｜阿瑋</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#5c5c5c;--accent:#c4613b;--line:#e6e1d8;--bg:#fdfbf7;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75}
+.wrap{max-width:720px;margin:0 auto;padding:40px 20px 64px}.kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;font-size:14px}
+h1{font-size:34px;line-height:1.35;margin:10px 0 14px}h2{font-size:24px;margin:44px 0 12px}.lead{font-size:18px}.muted{color:var(--muted)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none}summary .no{color:var(--accent);margin-right:8px}
+summary .hint{float:right;color:var(--muted);font-weight:400;font-size:14px}
+.prompt{background:#faf6ee;border:1px dashed var(--line);border-radius:10px;padding:14px 16px;white-space:pre-wrap;font-size:15px;margin-top:12px}
+button.copy{margin-top:10px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 18px;font-size:15px;cursor:pointer}
+.about{border-top:2px solid var(--ink);margin-top:56px;padding-top:28px}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;padding:12px 26px;font-weight:700;margin-top:14px}
+</style></head><body><div class="wrap">
+<div class="kicker">免費資料包 · 阿瑋｜AI 一人公司實驗室</div>
+<h1>同一台車，差這 6 個詞</h1>
+<p class="lead">你叫 AI 做畫面，做完像玩具，不是它不會，是你沒講出這 6 個詞。照順序一層一層加，調色放最後——順序錯了，前五個都白做。</p>
+<p class="muted">6 個詞是通用 3D／渲染術語，不是誰發明的。你叫得出名字，AI 才做得出來。</p>
+
+<h2>6 個詞，每格點開可複製</h2>
+
+<details><summary><span class="no">第 1 詞</span>大量複製 Instancing<span class="hint">點開看提示詞</span></summary>
+<p>一棟房子，變一整條街。場景先有量，畫面才不空。</p>
+<div class="prompt" id="p1">用大量複製（instancing）把（＿＿房子／招牌／路燈）複製成一整排，間距和高低有一點變化，不要整齊到像複製貼上。</div>
+<button class="copy" data-target="p1">複製這一詞</button></details>
+
+<details><summary><span class="no">第 2 詞</span>PBR 材質<span class="hint">點開看提示詞</span></summary>
+<p>柏油有顆粒，車身有刮痕。表面有故事，才不像塑膠玩具。</p>
+<div class="prompt" id="p2">材質用 PBR（physically based materials）：（＿＿柏油／車身／牆面）要有顆粒、刮痕和粗糙度變化，不要光滑塑膠感。</div>
+<button class="copy" data-target="p2">複製這一詞</button></details>
+
+<details><summary><span class="no">第 3 詞</span>平面反射 Planar Reflection<span class="hint">點開看提示詞</span></summary>
+<p>雨後的路，把整條街映出來。</p>
+<div class="prompt" id="p3">地面加平面反射（planar reflection）：（＿＿雨後路面／水面）映出兩邊的（＿＿建築／招牌／車燈），反射帶一點模糊，不要鏡子一樣清楚。</div>
+<button class="copy" data-target="p3">複製這一詞</button></details>
+
+<details><summary><span class="no">第 4 詞</span>自發光＋光暈<span class="hint">點開看提示詞</span></summary>
+<p>招牌亮起來，才有夜晚的感覺。</p>
+<div class="prompt" id="p4">（＿＿招牌／霓虹燈／車燈）用自發光材質（emissive）加光暈（bloom），亮度剛好溢出來一點，不要糊成一團。</div>
+<button class="copy" data-target="p4">複製這一詞</button></details>
+
+<details><summary><span class="no">第 5 詞</span>體積光 Volumetric Light<span class="hint">點開看提示詞</span></summary>
+<p>車燈穿過雨霧，變成一道光柱。</p>
+<div class="prompt" id="p5">加體積光（volumetric light）：（＿＿車燈／路燈）的光穿過（＿＿雨霧／灰塵）變成看得見的光柱，空氣要有厚度。</div>
+<button class="copy" data-target="p5">複製這一詞</button></details>
+
+<details><summary><span class="no">第 6 詞</span>調色 Color Grading（放最後）<span class="hint">點開看提示詞</span></summary>
+<p>前面五層都到位了，最後才調色。順序錯了，前五個都白做。</p>
+<div class="prompt" id="p6">最後才調色（color grading）：整體往（＿＿青橙／冷藍夜色／暖黃）走，暗部不要死黑，亮部不要爆掉。前面五層沒到位之前不要先調。</div>
+<button class="copy" data-target="p6">複製這一詞</button></details>
+
+<h2>順序清單（截圖存這張）</h2>
+<p>1 大量複製 → 2 PBR 材質 → 3 平面反射 → 4 自發光＋光暈 → 5 體積光 → 6 調色（最後）</p>
+<p class="muted">這 6 格是填空版，換掉括號就能用。完整的交代單怎麼寫、你的畫面卡在哪一層，社群裡每週實作拆給你看、作業交上來我親自回。</p>
+
+<div class="about">
+<div class="kicker">ABOUT — 介紹</div>
+<h2>我是阿瑋，一個人用 AI 做完團隊的事</h2>
+<p>我離開家族企業，一個人出來做自媒體。沒有團隊、沒有剪輯師，寫腳本、做影片、經營 IG 和 TikTok，全部靠 AI 工具把事情做完。</p>
+<p><strong>AI Video Lab｜AI 短影音實驗室</strong>：陪跑實作社群，不是買了就放著的課程。每週拆一個實作、每日技巧完整版、作業交上來我親自回饋。</p>
+<a class="cta" href="https://www.skool.com/ai-video-labai-8100">加入 AI 短影音實驗室 →</a>
+<p class="muted">— 阿瑋，IG @wayne_fq，TikTok @cancerpapawei</p>
+</div></div>
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;navigator.clipboard.writeText(t).then(function(){b.textContent='已複製 ✓';setTimeout(function(){b.textContent='複製'},1600);});});});
+</script></body></html>
