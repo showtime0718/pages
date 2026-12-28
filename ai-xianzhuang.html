@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude 新手別亂裝，先裝這 5 個｜阿瑋</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#5c5c5c;--accent:#c4613b;--line:#e6e1d8;--bg:#fdfbf7;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75}
+.wrap{max-width:720px;margin:0 auto;padding:40px 20px 64px}.kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;font-size:14px}
+h1{font-size:34px;line-height:1.35;margin:10px 0 14px}h2{font-size:24px;margin:44px 0 12px}.lead{font-size:18px}.muted{color:var(--muted)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none}summary .no{color:var(--accent);margin-right:8px}
+summary .hint{float:right;color:var(--muted);font-weight:400;font-size:14px}
+.prompt{background:#faf6ee;border:1px dashed var(--line);border-radius:10px;padding:14px 16px;white-space:pre-wrap;font-size:15px;margin-top:12px;word-break:break-all}
+button.copy{margin-top:10px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 18px;font-size:15px;cursor:pointer}
+.about{border-top:2px solid var(--ink);margin-top:56px;padding-top:28px}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;padding:12px 26px;font-weight:700;margin-top:14px}
+.warn{background:#fff3ec;border:1px solid #f0c9b4;border-radius:14px;padding:16px 20px;margin:20px 0}
+</style></head><body><div class="wrap">
+<div class="kicker">免費資料包 · 阿瑋｜AI 一人公司實驗室</div>
+<h1>Claude 新手別亂裝，先裝這 5 個</h1>
+<p class="lead">技能裝一堆不叫厲害。先裝這 5 個就夠：想清楚再動手、選題不用猜、去 AI 味、網頁告別公版、一句話做影片。</p>
+<div class="warn"><strong>裝之前先看來源跟權限。</strong>同名山寨版很多，只裝下面寫的正版來源；來路不明的不要裝。每個技能選一種裝法就好，不要重複裝兩份。</div>
+
+<h2>5 個安裝清單，每格點開可複製</h2>
+
+<details><summary><span class="no">01</span>Superpowers — 先想清楚再動手<span class="hint">點開看安裝指令</span></summary>
+<p>叫它先想清楚、想好計畫再動手，不然直接衝進去亂改。來源：obra/superpowers（原作者 Jesse Vincent）。</p>
+<div class="prompt" id="p1">npx skills add obra/superpowers -a claude-code</div>
+<button class="copy" data-target="p1">複製安裝指令</button>
+<p class="muted">裝好這樣用：先跟它說你要做的事，讓它先提計畫，你點頭它才動手。</p></details>
+
+<details><summary><span class="no">02</span>Last 30 Days — 選題不用猜<span class="hint">點開看安裝指令</span></summary>
+<p>抓最近 30 天大家在聊什麼，選題就做這個。來源：mvanhorn/last30days-skill。</p>
+<div class="prompt" id="p2">/plugin marketplace add mvanhorn/last30days-skill
+/plugin install last30days</div>
+<button class="copy" data-target="p2">複製安裝指令</button>
+<p class="muted">在 Claude Code 裡貼這兩行。裝好輸入 /last30days 加你的主題。</p></details>
+
+<details><summary><span class="no">03</span>Humanizer — 去 AI 味<span class="hint">點開看安裝指令</span></summary>
+<p>專門修那種一眼假的 AI 句子，改回人講話的樣子。來源：blader/humanizer。</p>
+<div class="prompt" id="p3">npx skills add blader/humanizer</div>
+<button class="copy" data-target="p3">複製安裝指令</button>
+<p class="muted">裝好把文案丟給它，叫它用 humanizer 改一遍，意思不變、口氣變人話。</p></details>
+
+<details><summary><span class="no">04</span>Frontend Design — 告別公版<span class="hint">點開看安裝指令</span></summary>
+<p>Anthropic 官方設計技能，網頁不再是公版圓角卡片。來源：anthropics/skills。</p>
+<div class="prompt" id="p4">npx skills add anthropics/skills --skill frontend-design</div>
+<button class="copy" data-target="p4">複製安裝指令</button>
+<p class="muted">做網頁前先說清楚你要的感覺，讓它用 frontend-design 做，不要只丟一句「幫我做網頁」。</p></details>
+
+<details><summary><span class="no">05</span>Remotion Skills — 一句話做影片<span class="hint">點開看安裝指令</span></summary>
+<p>用程式做影片，字幕、轉場、動畫一次算好。來源：remotion-dev/skills（Remotion 官方）。</p>
+<div class="prompt" id="p5">npx skills add remotion-dev/skills</div>
+<button class="copy" data-target="p5">複製安裝指令</button>
+<p class="muted">需要 Node.js 跟 Remotion 專案；商用前先看 Remotion 的授權條款。</p></details>
+
+<h2>安裝順序（截圖存這張）</h2>
+<p>01 Superpowers → 02 Last 30 Days → 03 Humanizer → 04 Frontend Design → 05 Remotion Skills</p>
+<p class="muted">這份是清單＋安裝指令，技能檔案本身去正版來源裝。裝完怎麼派工、怎麼驗收、你的影片卡在哪一步，社群裡每週實作拆給你看、作業交上來我親自回。</p>
+
+<div class="about">
+<div class="kicker">ABOUT — 介紹</div>
+<h2>我是阿瑋，一個人用 AI 做完團隊的事</h2>
+<p>我離開家族企業，一個人出來做自媒體。沒有團隊、沒有剪輯師，寫腳本、做影片、經營 IG 和 TikTok，全部靠 AI 工具把事情做完。</p>
+<p><strong>AI Video Lab｜AI 短影音實驗室</strong>：陪跑實作社群，不是買了就放著的課程。每週拆一個實作、每日技巧完整版、作業交上來我親自回饋。</p>
+<a class="cta" href="https://www.skool.com/ai-video-labai-8100">加入 AI 短影音實驗室 →</a>
+<p class="muted">— 阿瑋，IG @wayne_fq，TikTok @cancerpapawei</p>
+</div></div>
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;navigator.clipboard.writeText(t).then(function(){b.textContent='已複製 ✓';setTimeout(function(){b.textContent='複製安裝指令'},1600);});});});
+</script></body></html>
