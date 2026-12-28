@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark">
+<title>退休試算表｜你的房貸，退休前繳得完嗎？</title>
+<meta name="description" content="填年紀跟房貸，看退休後還要繳幾年、每個月要存多少。">
+<meta property="og:title" content="退休試算表｜你的房貸，退休前繳得完嗎？">
+<meta property="og:description" content="填年紀跟房貸，看退休後還要繳幾年、每個月要存多少。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://showtime0718.github.io/pages/retirement-mortgage.html">
+<style>
+:root{--bg:#fff;--ink:#151515;--muted:#555;--soft:#f1f1ef;--card:#fff;--line:#c9c9c5;--accent:#ffe600;--strong:#222;--on-strong:#fff;--danger:#a82020;--sans:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--ink:#f5f5f5;--muted:#bcbcbc;--soft:#242424;--card:#191919;--line:#565656;--strong:#f2f2f2;--on-strong:#151515;--danger:#ffadad}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
+main{max-width:640px;margin:auto;padding:18px 16px 48px}
+.brand{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.brand a{color:var(--muted);font-weight:500}
+h1{font-size:clamp(25px,7.4vw,40px);line-height:1.3;margin:22px 0 8px;font-weight:900}
+mark{background:var(--accent);color:#111;padding:0 4px}
+.intro{margin:0 0 20px;color:var(--muted);font-size:16px}
+section{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px 15px;margin-bottom:22px}
+h2{font-size:21px;line-height:1.4;margin:0 0 14px;font-weight:800}
+.f{display:grid;grid-template-columns:1fr 150px;align-items:center;gap:4px 12px;margin-bottom:11px}
+.f label{font-size:16px;font-weight:700}
+.f small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.w{position:relative}
+.w input{width:100%;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:700 20px var(--sans);text-align:right;padding:0 40px 0 8px}
+.w span{position:absolute;right:12px;top:12px;font-size:15px;color:var(--muted)}
+input[aria-invalid=true]{border:2px solid var(--danger)}
+:focus-visible{outline:3px solid #777;outline-offset:2px}
+.err{color:var(--danger);font-size:14px;margin:0 0 10px}.err:empty{display:none}
+.out{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:16px}
+.say{font-size:18px;margin:0 0 12px}
+.big{font-size:clamp(36px,11vw,50px);line-height:1.15;font-weight:900;display:block;margin:2px 0;font-variant-numeric:tabular-nums}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.vs div{background:var(--soft);border-radius:10px;padding:11px 10px;font-size:14px}
+.vs b{display:block;white-space:nowrap;font-size:clamp(18px,5.8vw,30px);line-height:1.3;font-variant-numeric:tabular-nums}
+.vs .hot{background:var(--accent);color:#111}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:9px 0;font-size:15px}
+dt{color:var(--muted)}dd{margin:0;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+button,.dl{display:block;width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 16px var(--sans);cursor:pointer;text-align:center;text-decoration:none;padding:11px}
+.carry{margin-bottom:14px}
+.dl{background:var(--strong);color:var(--on-strong)}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0}
+footer{margin-top:26px;font-size:15px}
+</style>
+</head>
+<body><main>
+<div class="brand"><span>阿瑋</span><a href="https://www.instagram.com/show_time0718/" target="_blank" rel="noopener">回到 IG</a></div>
+<h1>你的房貸，<br><mark>退休前繳得完嗎？</mark></h1>
+<p class="intro">把格子裡的數字改成你的，下面會自動算好。填的數字只留在你的手機，不會傳出去。</p>
+
+<section id="A"><h2>① 退休後，房貸還要繳幾年</h2>
+<div class="f"><label for="a_age">你現在幾歲</label><div class="w"><input id="a_age" inputmode="numeric" value="45"><span>歲</span></div></div>
+<div class="f"><label for="a_ret">打算幾歲退休<small>勞保用 65 歲開始領來算</small></label><div class="w"><input id="a_ret" inputmode="numeric" value="65"><span>歲</span></div></div>
+<div class="f"><label for="a_bal">房貸還欠多少<small>銀行App看「貸款餘額」</small></label><div class="w"><input id="a_bal" inputmode="decimal" value="500"><span>萬</span></div></div>
+<div class="f"><label for="a_yrs">房貸還剩幾年</label><div class="w"><input id="a_yrs" inputmode="decimal" value="30"><span>年</span></div></div>
+<div class="f"><label for="a_rate">房貸利率</label><div class="w"><input id="a_rate" inputmode="decimal" value="2.36"><span>%</span></div></div>
+<div class="f"><label for="a_sal">月薪</label><div class="w"><input id="a_sal" inputmode="numeric" value="60000"><span>元</span></div></div>
+<div class="f"><label for="a_lao">退休時勞保年資<small>到那天總共保幾年</small></label><div class="w"><input id="a_lao" inputmode="decimal" value="30"><span>年</span></div></div>
+<div class="f"><label for="a_pen">公司提撥勞退幾年<small>到那天總共提幾年</small></label><div class="w"><input id="a_pen" inputmode="decimal" value="30"><span>年</span></div></div>
+<p class="err" id="a_err" role="alert"></p>
+<div class="out" aria-live="polite"><p class="say" id="a_say"></p>
+<dl><div><dt>房貸每個月繳</dt><dd id="a_pay"></dd></div><div><dt>勞保每月大約領</dt><dd id="a_l"></dd></div><div><dt>勞退每月大約領</dt><dd id="a_p"></dd></div><div><dt>兩個加起來</dt><dd id="a_sum"></dd></div><div><dt>扣掉房貸，每月剩</dt><dd id="a_left"></dd></div></dl></div>
+<p class="note">勞保薪水最高用 45,800 算，勞退只算公司提的 6%，兩個都要滿 15 年才能月領。勞退用提撥期間年化 3%、退休後分 20 年領、年化 1.2% 估算；薪水和房貸利率當作不變。實際金額以勞保局和銀行為準。</p>
+</section>
+
+<section id="B"><h2>② 等房貸繳完再存，還是現在一起存</h2>
+<button type="button" class="carry" id="carry">用我在 ① 填的年紀和房貸年數</button>
+<div class="f"><label for="b_age">你現在幾歲</label><div class="w"><input id="b_age" inputmode="numeric" value="40"><span>歲</span></div></div>
+<div class="f"><label for="b_ret">打算幾歲退休</label><div class="w"><input id="b_ret" inputmode="numeric" value="65"><span>歲</span></div></div>
+<div class="f"><label for="b_yrs">房貸還剩幾年</label><div class="w"><input id="b_yrs" inputmode="decimal" value="20"><span>年</span></div></div>
+<div class="f"><label for="b_goal">退休想存到多少<small>不包含房子</small></label><div class="w"><input id="b_goal" inputmode="decimal" value="346"><span>萬</span></div></div>
+<div class="f"><label for="b_rate">假設一年報酬率<small>放定存可以改成 1.7</small></label><div class="w"><input id="b_rate" inputmode="decimal" value="6"><span>%</span></div></div>
+<p class="err" id="b_err" role="alert"></p>
+<div class="out" aria-live="polite"><p class="say" id="b_say"></p>
+<div class="vs"><div>現在就開始<br>每月存<b id="b_now"></b></div><div class="hot">等房貸繳完才開始<br>每月存<b id="b_late"></b></div></div>
+<dl><div><dt>現在開始，總共放進去</dt><dd id="b_nowT"></dd></div><div><dt>等繳完才開始，總共放進去</dt><dd id="b_lateT"></dd></div></dl></div>
+<p class="note">用每個月固定存、每月複利計算，報酬率是假設，實際會有高有低。</p>
+</section>
+
+<a class="dl" href="retirement-mortgage.xlsx" download="退休試算表.xlsx">下載 Excel 版</a>
+<footer>算完傳給跟你一起繳房貸的那個人。有問題回 <a href="https://www.instagram.com/show_time0718/" target="_blank" rel="noopener">IG</a> 問我，記得追蹤我。</footer>
+<noscript>請開啟 JavaScript 才能試算，或下載 Excel 版。</noscript>
+</main>
+<script>
+// 每月付款：現值 pv、未來值 fv、月利率 i、期數 n
+function pmtPv(pv,i,n){return i===0?pv/n:pv*i/(1-Math.pow(1+i,-n))}
+function pmtFv(fv,i,n){return i===0?fv/n:fv*i/(Math.pow(1+i,n)-1)}
+function calcA(v){
+  const end=v.age+v.yrs, over=v.bal===0?0:Math.max(0,end-Math.max(v.age,v.ret));
+  const pay=v.bal===0||v.yrs===0?0:pmtPv(v.bal*1e4,v.rate/1200,v.yrs*12);
+  const w=Math.min(v.sal,45800);
+  const lao=v.lao<15?0:Math.max(w*v.lao*0.00775+3000,w*v.lao*0.0155);
+  const m=0.0025, pot=Math.min(v.sal,150000)*0.06*(Math.pow(1+m,v.pen*12)-1)/m;
+  const pen=v.pen<15?0:pmtPv(pot,0.001,240);
+  return {end,over,pay,total:pay*12*over/1e4,lao,pen,sum:lao+pen,left:lao+pen-(over>0?pay:0)};
+}
+function calcB(v){
+  const end=v.age+v.yrs, gap=Math.max(0,v.ret-end), n=v.ret-v.age, i=v.rate/1200, g=v.goal*1e4;
+  const now=n<=0?null:pmtFv(g,i,n*12), late=gap<=0?null:pmtFv(g,i,gap*12);
+  return {end,gap,now,late,nowT:now===null?null:now*12*n/1e4,lateT:late===null?null:late*12*gap/1e4};
+}
+if(typeof document!=='undefined'){
+const $=id=>document.getElementById(id);
+const R={a:{age:[18,80,'年紀'],ret:[50,80,'退休年齡'],bal:[0,100000,'房貸餘額'],yrs:[0,40,'房貸年數'],rate:[0,20,'房貸利率'],sal:[0,10000000,'月薪'],lao:[0,60,'勞保年資'],pen:[0,60,'勞退年數']},
+b:{age:[18,80,'年紀'],ret:[50,80,'退休年齡'],yrs:[0,40,'房貸年數'],goal:[1,100000,'目標金額'],rate:[0,15,'報酬率']}};
+const yuan=x=>Math.round(x).toLocaleString('zh-TW')+' 元', wan=x=>x.toLocaleString('zh-TW',{maximumFractionDigits:1})+' 萬', yr=x=>+x.toFixed(1);
+function read(k){const v={},bad=[];for(const f in R[k]){const el=$(k+'_'+f),[lo,hi,name]=R[k][f];
+  const t=el.value.normalize('NFKC').replace(/[,\s]/g,''),n=t===''?NaN:Number(t),ok=n>=lo&&n<=hi;
+  el.setAttribute('aria-invalid',String(!ok));if(!ok)bad.push(name+'請填 '+lo.toLocaleString()+' 到 '+hi.toLocaleString());v[f]=n}
+  $(k+'_err').textContent=bad.join('；');return bad.length?null:v}
+function put(o){for(const id in o)$(id).textContent=o[id]}
+function say(el,pre,big,post){el.replaceChildren(pre);if(big){const b=document.createElement('b');b.className='big';b.textContent=big;el.append(b)}el.append(post||'')}
+function A(){const v=read('a');if(!v){say($('a_say'),'先把紅框的數字改好');put({a_pay:'－',a_l:'－',a_p:'－',a_sum:'－',a_left:'－'});return}
+  const r=calcA(v);
+  if(v.bal===0||v.yrs===0)say($('a_say'),'你沒有房貸要繳，退休金可以全部拿來過日子。');
+  else if(r.over>0)say($('a_say'),`房貸繳完那年，你 ${yr(r.end)} 歲。退休後還要繳`,`${yr(r.over)} 年`,`總共約 ${wan(r.total)}，趁有薪水先準備起來。`);
+  else say($('a_say'),'房貸繳完那年，你',`${yr(r.end)} 歲`,'退休前就繳完了。');
+  put({a_pay:yuan(r.pay),a_l:yuan(r.lao),a_p:yuan(r.pen),a_sum:yuan(r.sum),a_left:yuan(r.left)})}
+function B(){const v=read('b');if(!v){say($('b_say'),'先把紅框的數字改好');put({b_now:'－',b_late:'－',b_nowT:'－',b_lateT:'－'});return}
+  const r=calcB(v);
+  if(r.now===null)say($('b_say'),'你填的年紀已經到退休年齡了，把退休年齡往後調再看看。');
+  else if(r.late===null)say($('b_say'),`房貸繳完那年，你 ${yr(r.end)} 歲，已經到退休年齡，等繳完才存就來不及了。`);
+  else say($('b_say'),`房貸繳完那年，你 ${yr(r.end)} 歲，只剩 ${yr(r.gap)} 年可以存。`);
+  put({b_now:r.now===null?'－':yuan(r.now),b_late:r.late===null?'來不及':yuan(r.late),b_nowT:r.nowT===null?'－':wan(r.nowT),b_lateT:r.lateT===null?'－':wan(r.lateT)})}
+document.querySelectorAll('#A input').forEach(e=>e.addEventListener('input',A));
+document.querySelectorAll('#B input').forEach(e=>e.addEventListener('input',B));
+$('carry').addEventListener('click',()=>{for(const f of['age','ret','yrs'])$('b_'+f).value=$('a_'+f).value;B()});
+A();B();
+}
+</script>
+</body></html>
