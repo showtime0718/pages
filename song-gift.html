@@ -398,7 +398,7 @@
                 先打開她的專屬收禮頁看看
               </button>
               <p class="mt-4 text-[11px] leading-relaxed text-white/55">
-                ※ 本頁為前端體驗示範版，已內嵌《燭光安眠》完整原曲，尚未串接真實金流扣款。
+                ※ 已串接你的 Google 試算表（按下模擬付款完成會自動寫入一列訂單），尚未串接真實金流扣款。
               </p>
             </div>
           </div>
@@ -728,10 +728,51 @@
         state.payMethod = b.dataset.pay;
       });
     });
-    $("confirmMockPayBtn").addEventListener("click", () => {
+    const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwr5vBbxlOENaM5UQD7pPpU1DE86Q83RLAG4xPmf5UjgCJ-3qu5X1pE7QivRGrVGp_1yQ/exec";
+
+    async function sendOrderToSheet(payload) {
+      if (!SHEET_WEBHOOK_URL) return false;
+      try {
+        await fetch(SHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        });
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    $("confirmMockPayBtn").addEventListener("click", async () => {
+      const btn = $("confirmMockPayBtn");
+      const { total } = computeTotal();
+      const addonsList = [];
+      if ($("addonRush").checked) addonsList.push("24小時急件");
+      if ($("addonVertical").checked) addonsList.push("9:16限動版");
+      const payload = {
+        orderId: $("mockOrderId").textContent,
+        plan: PLANS[state.plan].name,
+        occasion: state.occasion,
+        recipient: $("recipientInput").value.trim() || "親愛的妳",
+        sender: $("senderInput").value.trim() || "永遠陪著妳的我們",
+        style: state.style,
+        message: $("messageInput").value.trim() || "",
+        addons: addonsList.join("、") || "無",
+        refCode: $("refCodeInput").value.trim().toUpperCase(),
+        total: total,
+        payMethod: state.payMethod,
+        status: "體驗單（已模擬付款）",
+      };
+      btn.disabled = true;
+      btn.textContent = "寫入訂單中⋯";
+      const ok = await sendOrderToSheet(payload);
+      btn.disabled = false;
+      btn.textContent = "模擬付款完成 → 打開專屬收禮頁";
       closeModal("checkoutModal");
       openGiftPreview();
-      showToast(`已模擬 ${state.payMethod} 付款完成，已為妳打開粉紅月光音樂盒！`);
+      showToast(ok ? "✓ 訂單已送出並寫入 Google 試算表！" : "已模擬付款完成，已為妳打開粉紅月光音樂盒！");
     });
 
     renderSummary();
