@@ -224,7 +224,7 @@
               </div>
               <div class="glass-card rounded-2xl p-4">
                 <p class="text-sm font-bold text-[#A63560]">♡ 送給自己的鼓勵</p>
-                <p class="mt-1 text-xs leading-relaxed text-[#7B5A68]">熬過低潮、換工作或開啟新人生，留一首歌紀念自己的勇敢。</p>
+                <p class="mt-1 text-xs leading-relaxed text-[#7B5A68]">熬過低潮、換工作，留一首歌紀念自己的勇敢。</p>
               </div>
               <div class="glass-card rounded-2xl p-4">
                 <p class="text-sm font-bold text-[#A63560]">♡ 戀愛紀念與告白</p>
@@ -246,10 +246,10 @@
         </div>
 
         <div class="mt-10 grid gap-6 lg:grid-cols-3">
-          <div class="plan-card flex flex-col rounded-3xl border border-[#C84B7A]/18 bg-[#FFF9FB] p-7" data-plan="basic">
+          <div role="button" tabindex="0" class="plan-card flex cursor-pointer flex-col rounded-3xl border border-[#C84B7A]/18 bg-[#FFF9FB] p-7 transition hover:-translate-y-0.5 hover:border-[#C84B7A]/50 hover:shadow-md" data-plan="basic">
             <div class="flex items-center justify-between">
               <span class="text-sm font-bold text-[#B33868]">微光單曲禮</span>
-              <span class="rounded-full bg-[#FBE4EC] px-3 py-1 text-[11px] font-medium text-[#A63560]">輕盈入門</span>
+              <span class="text-xs font-medium text-[#A63560]">輕盈入門</span>
             </div>
             <div class="mt-4 flex items-baseline gap-1.5">
               <span class="font-serif-tc text-3xl font-bold">NT$499</span>
@@ -264,9 +264,11 @@
             <button type="button" data-select-plan="basic" class="btn-soft mt-6 w-full rounded-full py-2.5 text-sm font-semibold">選擇微光單曲</button>
           </div>
 
-          <div class="plan-card relative flex flex-col rounded-3xl border-2 border-[#C84B7A] bg-white p-7 shadow-xl" data-plan="mv">
-            <span class="absolute -top-3 right-6 rounded-full bg-gradient-to-r from-[#E06290] to-[#B33868] px-3.5 py-1 text-[11px] font-semibold text-white">女生最愛</span>
-            <span class="text-sm font-bold text-[#B33868]">粉紅月河 MV 禮盒</span>
+          <div role="button" tabindex="0" class="plan-card flex cursor-pointer flex-col rounded-3xl border border-[#C84B7A]/18 bg-[#FFF9FB] p-7 transition hover:-translate-y-0.5 hover:border-[#C84B7A]/50 hover:shadow-md" data-plan="mv">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-[#B33868]">粉紅月河 MV 禮盒</span>
+              <span class="text-xs font-semibold text-[#C84B7A]">女生最愛</span>
+            </div>
             <div class="mt-4 flex items-baseline gap-2">
               <span class="text-sm text-[#B39AA5] line-through">NT$1,200</span>
               <span class="font-serif-tc text-3xl font-bold text-[#B33868]">NT$899</span>
@@ -281,10 +283,10 @@
             <button type="button" data-select-plan="mv" class="btn-rose mt-6 w-full rounded-full py-2.5 text-sm font-semibold">選擇 MV 禮盒</button>
           </div>
 
-          <div class="plan-card flex flex-col rounded-3xl border border-[#C84B7A]/18 bg-[#FFF9FB] p-7" data-plan="deluxe">
+          <div role="button" tabindex="0" class="plan-card flex cursor-pointer flex-col rounded-3xl border border-[#C84B7A]/18 bg-[#FFF9FB] p-7 transition hover:-translate-y-0.5 hover:border-[#C84B7A]/50 hover:shadow-md" data-plan="deluxe">
             <div class="flex items-center justify-between">
               <span class="text-sm font-bold text-[#B33868]">星河典藏雙版本</span>
-              <span class="rounded-full bg-[#FBE4EC] px-3 py-1 text-[11px] font-medium text-[#A63560]">含限動直式</span>
+              <span class="text-xs font-medium text-[#A63560]">含限動直式</span>
             </div>
             <div class="mt-4 flex items-baseline gap-1.5">
               <span class="font-serif-tc text-3xl font-bold">NT$1,490</span>
@@ -336,21 +338,46 @@
               </div>
 
               <div>
-                <label class="block text-sm font-semibold text-[#341D28]">4. 喜歡的嗓音與氛圍</label>
-                <div class="mt-2.5 flex flex-wrap gap-2" id="styleGroup">
-                  <button type="button" data-val="溫柔女聲 × 木吉他" class="style-opt pill-active rounded-full border border-[#C84B7A]/25 bg-white px-4 py-1.5 text-sm font-medium text-[#573846]">溫柔女聲 × 木吉他</button>
-                  <button type="button" data-val="甜美氣音 × 鋼琴弦樂" class="style-opt rounded-full border border-[#C84B7A]/25 bg-white px-4 py-1.5 text-sm font-medium text-[#573846]">甜美氣音 × 鋼琴弦樂</button>
-                  <button type="button" data-val="溫暖男聲 × 浪漫抒情" class="style-opt rounded-full border border-[#C84B7A]/25 bg-white px-4 py-1.5 text-sm font-medium text-[#573846]">溫暖男聲 × 浪漫抒情</button>
+                <label class="block text-sm font-semibold text-[#341D28]">4. 演唱嗓音（單獨選擇）</label>
+                <div class="mt-2.5 flex flex-wrap gap-2" id="voiceGroup">
+                  <button type="button" data-val="女生" class="voice-opt pill-active rounded-full border border-[#C84B7A]/25 bg-white px-5 py-1.5 text-sm font-medium text-[#573846]">女生</button>
+                  <button type="button" data-val="男生" class="voice-opt rounded-full border border-[#C84B7A]/25 bg-white px-5 py-1.5 text-sm font-medium text-[#573846]">男生</button>
+                  <button type="button" data-val="甜美" class="voice-opt rounded-full border border-[#C84B7A]/25 bg-white px-5 py-1.5 text-sm font-medium text-[#573846]">甜美</button>
                 </div>
               </div>
 
               <div>
-                <label for="messageInput" class="block text-sm font-semibold text-[#341D28]">5. 想寫進卡片與歌裡的一段話</label>
-                <textarea id="messageInput" rows="3" class="mt-2 w-full rounded-xl border border-[#C84B7A]/25 bg-white px-4 py-2.5 text-sm leading-relaxed outline-none focus:border-[#C84B7A]">謝謝妳一直這麼溫柔又勇敢。不用逼自己變得多完美，我們只希望妳能好好上班、安穩睡覺。風雨已經過去，生日快樂，有我們在。</textarea>
+                <label class="block text-sm font-semibold text-[#341D28]">5. 音樂風格客製</label>
+                <div class="mt-2.5 flex flex-wrap gap-2" id="styleGroup">
+                  <button type="button" data-val="木吉他民謠" class="style-opt pill-active rounded-full border border-[#C84B7A]/25 bg-white px-4 py-1.5 text-sm font-medium text-[#573846]">木吉他民謠</button>
+                  <button type="button" data-val="鋼琴弦樂抒情" class="style-opt rounded-full border border-[#C84B7A]/25 bg-white px-4 py-1.5 text-sm font-medium text-[#573846]">鋼琴弦樂抒情</button>
+                  <button type="button" data-val="夢幻流行" class="style-opt rounded-full border border-[#C84B7A]/25 bg-white px-4 py-1.5 text-sm font-medium text-[#573846]">夢幻流行</button>
+                  <button type="button" data-val="輕快節奏" class="style-opt rounded-full border border-[#C84B7A]/25 bg-white px-4 py-1.5 text-sm font-medium text-[#573846]">輕快節奏</button>
+                  <button type="button" data-val="其他自訂" class="style-opt rounded-full border border-[#C84B7A]/25 bg-white px-4 py-1.5 text-sm font-medium text-[#573846]">其他自訂</button>
+                </div>
+                <input id="customStyleInput" type="text" placeholder="想補充風格細節？（選填，例如：慢板微醺、副歌熱血、像夜晚散步⋯）" class="mt-2.5 w-full rounded-xl border border-[#C84B7A]/25 bg-white px-4 py-2 text-sm outline-none focus:border-[#C84B7A]" />
               </div>
 
               <div>
-                <label class="block text-sm font-semibold text-[#341D28]">6. 貼心加購</label>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label for="messageInput" class="block text-sm font-semibold text-[#341D28]">6. 想融入歌詞裡的故事與祝福</label>
+                  <span class="rounded-full bg-[#FBE0EA] px-2.5 py-0.5 text-[11px] font-medium text-[#A63560]">會直接寫進主歌與副歌歌詞</span>
+                </div>
+                <textarea id="messageInput" rows="3" placeholder="寫下你們的共同回憶、小習慣、想對她說的話，我們會把這些細節自然寫進歌詞裡唱出來⋯" class="mt-2 w-full rounded-xl border border-[#C84B7A]/25 bg-white px-4 py-2.5 text-sm leading-relaxed outline-none focus:border-[#C84B7A]">謝謝妳一直這麼溫柔又勇敢。不用逼自己變得多完美，我們只希望妳能好好上班、安穩睡覺。風雨已經過去，生日快樂，有我們在。</textarea>
+                <p class="mt-1.5 text-[11px] text-[#7B5A68]">小提示：越具體的畫面（例如：一起去的地方、常說的口頭禪、她撐過的事）唱出來越有溫度。</p>
+              </div>
+
+              <div class="rounded-2xl border border-[#C84B7A]/20 bg-[#FFF5F8]/80 p-4">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="cardMessageInput" class="text-sm font-semibold text-[#A63560]">7. 專屬電子卡片欄位</label>
+                  <span class="rounded-full bg-[#FBE0EA] px-2.5 py-0.5 text-[11px] font-medium text-[#A63560]">會顯示在收禮頁卡片上</span>
+                </div>
+                <input id="cardTitleInput" type="text" value="願妳每天都被溫柔接住" placeholder="卡片標題（選填，例如：生日快樂）" class="mt-2.5 w-full rounded-xl border border-[#C84B7A]/25 bg-white px-4 py-2 text-sm outline-none focus:border-[#C84B7A]" />
+                <textarea id="cardMessageInput" rows="3" placeholder="寫下想單獨印在卡片上給她看的話⋯" class="mt-2.5 w-full rounded-xl border border-[#C84B7A]/25 bg-white px-4 py-2.5 text-sm leading-relaxed outline-none focus:border-[#C84B7A]">打開這張卡片的時候，先深呼吸一下。這首歌是替妳留下的小宇宙，不管以後遇到什麼事，都有我們在背後陪著妳。</textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-[#341D28]">8. 貼心加購</label>
                 <div class="mt-2.5 grid gap-2.5 sm:grid-cols-2">
                   <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#C84B7A]/18 bg-white px-3.5 py-2.5 text-sm">
                     <input type="checkbox" id="addonRush" class="h-4 w-4 accent-[#C84B7A]" />
@@ -364,7 +391,7 @@
               </div>
 
               <div>
-                <label for="refCodeInput" class="block text-sm font-semibold text-[#341D28]">7. 推薦碼（示範碼：<code class="rounded bg-[#FBE0EA] px-1.5 py-0.5 text-xs text-[#A63560]">FRIEND50</code>）</label>
+                <label for="refCodeInput" class="block text-sm font-semibold text-[#341D28]">9. 推薦碼（示範碼：<code class="rounded bg-[#FBE0EA] px-1.5 py-0.5 text-xs text-[#A63560]">FRIEND50</code>）</label>
                 <div class="mt-2 flex gap-2">
                   <input id="refCodeInput" type="text" placeholder="輸入推薦碼折抵 NT$50" class="flex-1 rounded-xl border border-[#C84B7A]/25 bg-white px-4 py-2 text-sm uppercase outline-none focus:border-[#C84B7A]" />
                   <button id="applyRefBtn" type="button" class="btn-soft rounded-xl px-5 py-2 text-sm font-semibold">套用</button>
@@ -378,7 +405,7 @@
             <div class="music-box sticky top-24 rounded-3xl border border-white/15 p-7 text-[#FFF5F9]">
               <p class="text-[11px] font-semibold tracking-[0.22em] text-[#F4B6CC]">訂單試算預覽</p>
               <h3 id="summaryPlanName" class="font-serif-tc mt-1.5 text-2xl font-bold">粉紅月河 MV 禮盒</h3>
-              <p id="summaryMeta" class="mt-1 text-xs text-white/70">生日祝福 · 溫柔女聲 × 木吉他</p>
+              <p id="summaryMeta" class="mt-1 text-xs text-white/70">生日祝福 · 女生嗓音 × 木吉他民謠</p>
 
               <div class="mt-5 space-y-2.5 border-y border-white/15 py-4 text-sm">
                 <div class="flex justify-between"><span class="text-white/75">方案金額</span><span id="summaryBase">NT$899</span></div>
@@ -447,15 +474,25 @@
         </div>
       </div>
       <div class="p-6">
-        <p id="giftMessage" class="rounded-2xl border border-white/12 bg-white/8 p-4 text-sm leading-relaxed text-[#FFF0F6]"></p>
-        <p class="mt-3 text-right text-xs text-[#F9C6D8]">— <span id="giftSender">永遠陪著妳的我們</span></p>
+        <div class="rounded-2xl border border-[#F5B8CE]/25 bg-white/10 p-4">
+          <p id="giftCardTitle" class="font-serif-tc text-base font-bold text-[#F9C6D8]">願妳每天都被溫柔接住</p>
+          <p id="giftMessage" class="mt-2 whitespace-pre-line text-sm leading-relaxed text-[#FFF0F6]"></p>
+          <p class="mt-3 text-right text-xs text-[#F9C6D8]">— <span id="giftSender">永遠陪著妳的我們</span></p>
+        </div>
         <div class="mt-5 flex items-center gap-3 rounded-2xl bg-white/10 p-3.5">
           <button id="giftPlayBtn" type="button" class="btn-rose flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm">▶</button>
           <div class="min-w-0 flex-1">
             <p class="font-serif-tc truncate text-sm font-semibold">《妳溫暖的港灣》</p>
-            <p id="giftStyleText" class="truncate text-xs text-white/65">溫柔女聲 × 木吉他</p>
+            <p id="giftStyleText" class="truncate text-xs text-white/65">女生嗓音 · 木吉他民謠</p>
           </div>
           <span class="text-xs text-[#F9C6D8]">點擊播放原曲</span>
+        </div>
+        <div class="mt-4 rounded-2xl border border-white/12 bg-black/25 p-4">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-semibold tracking-[0.16em] text-[#F9C6D8]">故事融入歌詞 · 預覽段落</p>
+            <span class="text-[10px] text-white/50">播放時同步顯示</span>
+          </div>
+          <p id="giftLyricsPreview" class="font-serif-tc mt-2.5 whitespace-pre-line text-sm leading-7 text-[#FFF5F9]"></p>
         </div>
       </div>
     </div>
@@ -502,11 +539,22 @@
     const state = {
       plan: "mv",
       occasion: "生日祝福",
-      style: "溫柔女聲 × 木吉他",
+      voice: "女生",
+      style: "木吉他民謠",
       discount: 0,
       payMethod: "LINE Pay",
       isPlaying: false,
     };
+    function getStyleDisplay() {
+      const custom = ($("customStyleInput")?.value || "").trim();
+      if (state.style === "其他自訂") {
+        return custom || "客製風格";
+      }
+      return custom ? `${state.style}（${custom}）` : state.style;
+    }
+    function getFullVoiceStyleLabel() {
+      return `${state.voice}嗓音 × ${getStyleDisplay()}`;
+    }
     const DEMO_LYRICS = [
       { t: 0.0,   text: "前奏 · 獻給親愛的妳",     img: "moon" },
       { t: 12.8,  text: "時光總在指尖悄悄流逝",   img: "moon" },
@@ -574,7 +622,7 @@
     function renderSummary() {
       const { base, addons, discount, total } = computeTotal();
       $("summaryPlanName").textContent = PLANS[state.plan].name;
-      $("summaryMeta").textContent = `${state.occasion} · ${state.style}`;
+      $("summaryMeta").textContent = `${state.occasion} · ${getFullVoiceStyleLabel()}`;
       $("summaryBase").textContent = `NT$${base.toLocaleString()}`;
       $("summaryAddons").textContent = `+NT$${addons.toLocaleString()}`;
       $("rowAddons").classList.toggle("hidden", addons === 0);
@@ -584,16 +632,35 @@
       document.querySelectorAll(".plan-card").forEach((c) => {
         const active = c.dataset.plan === state.plan;
         c.classList.toggle("ring-2", active);
-        c.classList.toggle("ring-[#C84B7A]", active);
+        c.classList.toggle("ring-[#C84B7A]/70", active);
+        c.classList.toggle("bg-white", active);
+        c.classList.toggle("bg-[#FFF9FB]", !active);
       });
     }
 
+    function choosePlan(planKey) {
+      if (!PLANS[planKey]) return;
+      state.plan = planKey;
+      renderSummary();
+      $("order").scrollIntoView({ behavior: "smooth" });
+      showToast(`已選擇「${PLANS[state.plan].name}」`);
+    }
+    document.querySelectorAll(".plan-card").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("[data-select-plan]")) return;
+        choosePlan(card.dataset.plan);
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          choosePlan(card.dataset.plan);
+        }
+      });
+    });
     document.querySelectorAll("[data-select-plan]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.plan = btn.dataset.selectPlan;
-        renderSummary();
-        $("order").scrollIntoView({ behavior: "smooth" });
-        showToast(`已選擇「${PLANS[state.plan].name}」`);
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        choosePlan(btn.dataset.selectPlan);
       });
     });
     document.querySelectorAll("#occasionGroup .pill-opt").forEach((btn) => {
@@ -604,14 +671,26 @@
         renderSummary();
       });
     });
+    document.querySelectorAll("#voiceGroup .voice-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#voiceGroup .voice-opt").forEach((b) => b.classList.remove("pill-active"));
+        btn.classList.add("pill-active");
+        state.voice = btn.dataset.val;
+        renderSummary();
+      });
+    });
     document.querySelectorAll("#styleGroup .style-opt").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#styleGroup .style-opt").forEach((b) => b.classList.remove("pill-active"));
         btn.classList.add("pill-active");
         state.style = btn.dataset.val;
+        if (state.style === "其他自訂") {
+          $("customStyleInput").focus();
+        }
         renderSummary();
       });
     });
+    $("customStyleInput").addEventListener("input", renderSummary);
     $("addonRush").addEventListener("change", renderSummary);
     $("addonVertical").addEventListener("change", renderSummary);
     $("applyRefBtn").addEventListener("click", () => {
@@ -703,12 +782,41 @@
     document.querySelectorAll("[data-close-modal]").forEach((b) => b.addEventListener("click", () => closeModal(b.dataset.closeModal)));
     document.querySelectorAll(".modal-backdrop").forEach((m) => m.addEventListener("click", (e) => { if (e.target === m) closeModal(m.id); }));
 
+    function buildStoryLyricPreview(recipient, occasion, storyText) {
+      const cleaned = (storyText || "").replace(/\s+/g, " ").trim();
+      const parts = cleaned
+        .split(/[。！？!?;；\n]+/)
+        .map((s) => s.trim())
+        .filter((s) => s.length >= 2);
+      const line1 = parts[0] || `願溫柔的月光陪著${recipient}`;
+      const line2 = parts[1] || "把妳的勇敢唱進副歌裡";
+      const line3 = parts[2] || "那些走過的風雨都已過去";
+      return [
+        `［主歌 · 把故事寫進歌裡］`,
+        `${line1}`,
+        `${line2}`,
+        ``,
+        `［副歌 · 獻給${recipient}］`,
+        `${line3}`,
+        `願這份${occasion}，像月河一樣永遠陪著妳`,
+      ].join("\n");
+    }
     function openGiftPreview() {
+      const cardTitle = $("cardTitleInput").value.trim();
+      const cardMsg = $("cardMessageInput").value.trim();
+      const songMsg = $("messageInput").value.trim();
       $("giftOccasionBadge").textContent = `芭比月河 · 給妳的專屬${state.occasion}`;
       $("giftRecipient").textContent = $("recipientInput").value.trim() || "親愛的妳";
       $("giftSender").textContent = $("senderInput").value.trim() || "永遠陪著妳的我們";
-      $("giftMessage").textContent = $("messageInput").value.trim() || "願妳被世界溫柔以待。";
-      $("giftStyleText").textContent = state.style;
+      $("giftCardTitle").textContent = cardTitle || `給${$("recipientInput").value.trim() || "親愛的妳"}`;
+      $("giftCardTitle").classList.toggle("hidden", false);
+      $("giftMessage").textContent = cardMsg || songMsg || "願妳被世界溫柔以待。";
+      $("giftStyleText").textContent = getFullVoiceStyleLabel();
+      $("giftLyricsPreview").textContent = buildStoryLyricPreview(
+        $("recipientInput").value.trim() || "親愛的妳",
+        state.occasion,
+        songMsg
+      );
       $("giftImg").src = state.occasion === "愛自己紀念" ? COVER_MAP.vinyl : COVER_MAP.moon;
       openModal("giftModal");
     }
@@ -752,14 +860,28 @@
       const addonsList = [];
       if ($("addonRush").checked) addonsList.push("24小時急件");
       if ($("addonVertical").checked) addonsList.push("9:16限動版");
+      const customStyle = $("customStyleInput").value.trim();
+      const cardTitle = $("cardTitleInput").value.trim();
+      const cardMessage = $("cardMessageInput").value.trim();
+      const songMessage = $("messageInput").value.trim();
+      const combinedMessage = [
+        songMessage ? `【歌裡故事】${songMessage}` : "",
+        cardTitle ? `【卡片標題】${cardTitle}` : "",
+        cardMessage ? `【卡片內容】${cardMessage}` : "",
+      ].filter(Boolean).join("\n");
       const payload = {
         orderId: $("mockOrderId").textContent,
         plan: PLANS[state.plan].name,
         occasion: state.occasion,
         recipient: $("recipientInput").value.trim() || "親愛的妳",
         sender: $("senderInput").value.trim() || "永遠陪著妳的我們",
-        style: state.style,
-        message: $("messageInput").value.trim() || "",
+        voice: state.voice,
+        genre: state.style,
+        customStyle: customStyle,
+        style: getFullVoiceStyleLabel(),
+        cardTitle: cardTitle,
+        cardMessage: cardMessage,
+        message: combinedMessage || songMessage || "",
         addons: addonsList.join("、") || "無",
         refCode: $("refCodeInput").value.trim().toUpperCase(),
         total: total,
