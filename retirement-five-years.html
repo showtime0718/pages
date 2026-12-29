@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark">
+<title>退休金試算｜只存5年，夠不夠退休？</title>
+<meta name="description" content="填年紀跟每個月能存多少，看退休時有多少、能領到幾歲。">
+<meta property="og:title" content="退休金試算｜只存5年，夠不夠退休？">
+<meta property="og:description" content="填年紀跟每個月能存多少，看退休時有多少、能領到幾歲。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://showtime0718.github.io/pages/retirement-five-years.html">
+<style>
+:root{--bg:#fff;--ink:#151515;--muted:#555;--soft:#f1f1ef;--card:#fff;--line:#c9c9c5;--accent:#ffe600;--strong:#222;--on-strong:#fff;--danger:#a82020;--sans:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--ink:#f5f5f5;--muted:#bcbcbc;--soft:#242424;--card:#191919;--line:#565656;--strong:#f2f2f2;--on-strong:#151515;--danger:#ffadad}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
+main{max-width:640px;margin:auto;padding:18px 16px 48px}
+.brand{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.brand a{color:var(--muted);font-weight:500}
+h1{font-size:clamp(25px,7.4vw,40px);line-height:1.3;margin:22px 0 8px;font-weight:900}
+mark{background:var(--accent);color:#111;padding:0 4px}
+.intro{margin:0 0 20px;color:var(--muted);font-size:16px}
+section{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px 15px;margin-bottom:22px}
+h2{font-size:21px;line-height:1.4;margin:0 0 14px;font-weight:800}
+.f{display:grid;grid-template-columns:1fr 150px;align-items:center;gap:4px 12px;margin-bottom:11px}
+.f label{font-size:16px;font-weight:700}
+.f small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.w{position:relative}
+.w input{width:100%;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:700 20px var(--sans);text-align:right;padding:0 40px 0 8px}
+.w span{position:absolute;right:12px;top:12px;font-size:15px;color:var(--muted)}
+input[aria-invalid=true]{border:2px solid var(--danger)}
+:focus-visible{outline:3px solid #777;outline-offset:2px}
+.err{color:var(--danger);font-size:14px;margin:0 0 10px}.err:empty{display:none}
+.out{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:16px}
+.say{font-size:18px;margin:0 0 12px}
+.big{font-size:clamp(36px,11vw,50px);line-height:1.15;font-weight:900;display:block;margin:2px 0;font-variant-numeric:tabular-nums}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.vs div{background:var(--soft);border-radius:10px;padding:11px 10px;font-size:14px}
+.vs b{display:block;white-space:nowrap;font-size:clamp(18px,5.8vw,30px);line-height:1.3;font-variant-numeric:tabular-nums}
+.vs .hot{background:var(--accent);color:#111}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:9px 0;font-size:15px}
+dt{color:var(--muted)}dd{margin:0;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+button,.dl{display:block;width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 16px var(--sans);cursor:pointer;text-align:center;text-decoration:none;padding:11px}
+.carry{margin-bottom:14px}
+.dl{background:var(--strong);color:var(--on-strong)}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0}
+footer{margin-top:26px;font-size:15px}
+</style>
+</head>
+<body><main>
+<div class="brand"><span>阿瑋</span><a href="https://www.instagram.com/show_time0718/" target="_blank" rel="noopener">回到 IG</a></div>
+<h1>只存幾年，<br><mark>夠不夠退休？</mark></h1>
+<p class="intro">把格子裡的數字改成你的，下面會自動算好。填的數字只留在你的手機，不會傳出去。</p>
+<section><h2>① 存錢這幾年</h2>
+<div class="f"><label for="age">你現在幾歲</label><div class="w"><input id="age" inputmode="decimal" value="30"><span>歲</span></div></div>
+<div class="f"><label for="m">每個月能存多少</label><div class="w"><input id="m" inputmode="decimal" value="15000"><span>元</span></div></div>
+<div class="f"><label for="y">打算存幾年<small>存完就停，不用再放</small></label><div class="w"><input id="y" inputmode="decimal" value="5"><span>年</span></div></div>
+<div class="f"><label for="r">假設一年報酬率</label><div class="w"><input id="r" inputmode="decimal" value="8"><span>%</span></div></div>
+</section>
+<section><h2>② 退休以後</h2>
+<div class="f"><label for="ret">幾歲開始領</label><div class="w"><input id="ret" inputmode="decimal" value="60"><span>歲</span></div></div>
+<div class="f"><label for="w">每個月想領多少</label><div class="w"><input id="w" inputmode="decimal" value="50000"><span>元</span></div></div>
+<div class="f"><label for="end">想領到幾歲</label><div class="w"><input id="end" inputmode="decimal" value="100"><span>歲</span></div></div>
+<p class="err" id="err" role="alert"></p>
+<div class="out" aria-live="polite"><p class="say" id="say"></p>
+<div class="vs"><div class="hot"><span id="l1"></span><b id="pot"></b></div><div><span id="l2"></span><b id="dep"></b></div></div>
+<dl><div><dt>自己總共放進去</dt><dd id="in"></dd></div><div><dt>退休後總共領到</dt><dd id="got"></dd></div><div><dt>領完帳上還有</dt><dd id="left"></dd></div><div><dt>要領到那時候，至少存</dt><dd id="need"></dd></div></dl></div>
+<p class="note">用每月複利計算，報酬率是假設，每年都當作一樣，實際會有高有低，也沒有扣掉物價上漲。定存用年利率 1.825%、每個月存一樣的錢、一路存到退休來比。</p>
+</section>
+<footer>算完傳給說「退休還早」的那個人。有問題回 <a href="https://www.instagram.com/show_time0718/" target="_blank" rel="noopener">IG</a> 問我，記得追蹤我。</footer>
+<noscript>請開啟 JavaScript 才能試算。</noscript>
+</main>
+<script>
+function grow(p,m,i,n){return i===0?p+m*n:p*Math.pow(1+i,n)+m*(Math.pow(1+i,n)-1)/i}
+function calc(v){
+  const i=v.r/1200,n=Math.round(v.y*12),t=Math.round((v.ret-v.age)*12),k=Math.round((v.end-v.ret)*12);
+  const at=s=>grow(grow(0,v.m,i,s),0,i,t-s), pot=at(n);
+  let bal=pot,got=0,months=0;
+  for(;months<k&&bal>0;months++){bal*=1+i;const x=Math.min(v.w,bal);got+=x;bal-=x;if(x<v.w)break}
+  const goal=i===0?v.w*k:v.w*(1-Math.pow(1+i,-k))/i;
+  let need=null;for(let s=0;s<=t;s++)if(at(s)>=goal-0.01){need=s;break}
+  return {put:v.m*n,pot,dep:grow(0,v.m,0.01825/12,t),got,left:bal,months,ok:months===k,need};
+}
+if(typeof document!=='undefined'){
+const $=id=>document.getElementById(id);
+const R={age:[0,79,'年紀'],m:[1,10000000,'每月存多少'],y:[0.1,60,'存幾年'],r:[0,15,'報酬率'],ret:[1,90,'開始領的年紀'],w:[1,10000000,'每月領多少'],end:[2,120,'領到幾歲']};
+const wan=x=>(x/1e4).toLocaleString('zh-TW',{maximumFractionDigits:x<1e6?1:0})+' 萬';
+const O=['l1','pot','l2','dep','in','got','left','need'];
+function yrs(n){const y=Math.floor(n/12),m=n%12;return (y?y+' 年':'')+(m?(y?' ':'')+m+' 個月':'')||'0 年'}
+function run(){
+  const v={},bad=[];
+  for(const f in R){const el=$(f),[lo,hi,name]=R[f],t=el.value.normalize('NFKC').replace(/[,\s]/g,''),n=t===''?NaN:Number(t),ok=n>=lo&&n<=hi;
+    el.setAttribute('aria-invalid',String(!ok));if(!ok)bad.push(name+'請填 '+lo.toLocaleString()+' 到 '+hi.toLocaleString());v[f]=n}
+  if(!bad.length&&v.age+v.y>v.ret)bad.push('存完那年要在開始領之前');
+  if(!bad.length&&v.end<=v.ret)bad.push('領到幾歲要大於開始領的年紀');
+  $('err').textContent=bad.join('；');
+  if(bad.length){$('say').textContent='先把數字改好';O.forEach(o=>$(o).textContent='－');return}
+  const r=calc(v),b=document.createElement('b');b.className='big';
+  if(r.ok){b.textContent=wan(r.got);$('say').replaceChildren(`每個月存 ${v.m.toLocaleString()}，存 ${v.y} 年，領到 ${v.end} 歲總共`,b,'領得到，錢還夠。')}
+  else{b.textContent=Math.floor(v.ret+r.months/12)+' 歲';$('say').replaceChildren('照這樣領，錢大約會用到',b,'可以多存幾年、晚點領，或每個月少領一點。')}
+  $('l1').textContent=`存 ${v.y} 年，${v.ret} 歲有`;$('l2').textContent=`放定存，存到 ${v.ret} 歲`;
+  $('pot').textContent=wan(r.pot);$('dep').textContent=wan(r.dep);$('in').textContent=wan(r.put);$('got').textContent=wan(r.got);$('left').textContent=wan(r.left);
+  $('need').textContent=r.need===null?'存到退休也不夠':yrs(r.need);
+}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',run));run();
+}
+</script>
+</body></html>
