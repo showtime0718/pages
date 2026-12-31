@@ -5,7 +5,34 @@
 <section><h2>02｜美元定存＆匯率試算</h2><p class="muted">同樣一筆美元，利息增加，不代表換回台幣一定賺更多。</p><div class="grid"><div><label for="usd">美元本金（USD）</label><input id="usd" type="number" min="0" value="10000"></div><div><label for="months">存款期間（月）</label><input id="months" type="number" min="1" max="120" step="1" value="12"></div><div><label for="oldRate">原年利率（%）</label><input id="oldRate" type="number" min="0" max="100" step="0.01" value="3"></div><div><label for="newRate">新年利率（%）</label><input id="newRate" type="number" min="0" max="100" step="0.01" value="3.25"></div><div><label for="buy">原換匯成本（台幣／美元）</label><input id="buy" type="number" min="0.01" step="0.01" value="32"></div><div><label for="sell">到期換回匯率（台幣／美元）</label><input id="sell" type="number" min="0.01" step="0.01" value="31"></div></div><div id="fx" class="result" aria-live="polite"></div><small>以上為可修改的假設數字，非即時匯率或銀行報價；採單利，不含稅費及換匯價差以外的成本。舊定存通常按原合約利率計息。</small></section>
 <section><h2>03｜升息自查清單</h2><p id="progress" aria-live="polite"></p><div id="checks"></div><div class="result"><strong>直接問銀行專員：</strong><p id="question">我的房貸跟哪個指標走？加碼是多少？這次指標有沒有調整？如果有，從哪一期開始、每月會扣多少？</p><button id="copy" type="button">複製詢問文字</button><small id="copyStatus" role="status"></small></div></section>
 <section><h2>04｜帶走你的試算結果</h2><p>下載 CSV 可用 Excel 開啟；或列印成 PDF 留存。</p><button id="download" type="button">下載試算表 CSV</button> <button onclick="window.print()">列印／存成 PDF</button></section>
-<section><h2>想了解自己的家庭現金流？</h2><p>追蹤資產規劃阿瑋，從看懂房貸與資產開始。</p><a class="cta" href="https://www.instagram.com/show_time0718/" target="_blank" rel="noopener noreferrer">追蹤 @show_time0718</a></section><footer>本工具為教育用途，不構成個別投資建議。輸入資料僅在瀏覽器內計算，不會送到伺服器。<p>參考：<a href="https://rate.landbank.com.tw/zh-TW/TWDInfo/Exmloan">土銀指標利率</a> · <a href="https://www.fubon.com/banking/faq/mortgage.htm">富邦房貸說明</a></p></footer></main><script>
+<section><h2>想了解自己的家庭現金流？</h2><p>追蹤資產規劃阿瑋，從看懂房貸與資產開始。</p><a class="cta" href="https://www.instagram.com/show_time0718/" target="_blank" rel="noopener noreferrer">追蹤 @show_time0718</a></section><footer>本工具為教育用途，不構成個別投資建議。輸入資料僅在瀏覽器內計算，不會送到伺服器。<p>參考：<a href="https://rate.landbank.com.tw/zh-TW/TWDInfo/Exmloan">土銀指標利率</a> · <a href="https://www.fubon.com/banking/faq/mortgage.htm">富邦房貸說明</a></p></footer></main>
+<!-- 阿瑋簡介 start -->
+<style>
+.aw-about,.aw-about *{all:revert;box-sizing:border-box}
+.aw-about{display:block;background:#24221f;color:#f4ecdf;padding:56px 0 60px;margin:36px 0 0;text-align:left;font:400 16px/1.8 -apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.aw-about .aw-in{max-width:1080px;margin:auto;padding:0 28px}
+.aw-about h2,.aw-about h3,.aw-about p{margin:0}
+.aw-about .aw-eye{font-size:12px;font-weight:700;letter-spacing:.15em;color:#d8ae76;margin-bottom:22px}
+.aw-about .aw-grid{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:start}
+.aw-about img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#fff;border-radius:3px;filter:saturate(.75)}
+.aw-about h2{font-size:clamp(30px,4vw,43px);line-height:1.35;letter-spacing:-.03em;font-weight:700}
+.aw-about .aw-role{font-size:13px;color:#d8ae76;margin:13px 0 22px}
+.aw-about .aw-intro{color:#d7cdbf}
+.aw-about .aw-svc{padding:22px 0;border-bottom:1px solid #514a41}
+.aw-about h3{font-size:18px;line-height:1.35;color:#d8ae76;margin-bottom:10px;font-weight:700}
+.aw-about .aw-svc p{font-size:14px;color:#d0c6b7}
+.aw-about .aw-svc .aw-small{font-size:12px;color:#b0a28f;margin-top:10px}
+.aw-about .aw-act{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.aw-about .aw-btn{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:12px 22px;border-radius:4px;background:#d8ae76;color:#24221f;text-decoration:none;border:1px solid #d8ae76;font-weight:700;font-size:14px}
+.aw-about .aw-btn.aw-sec{background:transparent;border-color:#786850;color:#e0c9a8}
+.aw-about .aw-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.aw-about .aw-note{font-size:12px;color:#aa9e8b;line-height:1.9;margin-top:17px}
+.aw-about .aw-note a{color:#d8ae76}
+@media(max-width:760px){.aw-about .aw-in{padding:0 20px}.aw-about .aw-grid{grid-template-columns:1fr;gap:25px}.aw-about img{width:150px;height:180px;object-position:top}.aw-about .aw-intro{font-size:15px}.aw-about .aw-btn{flex:1 1 auto}}
+</style>
+<section class="aw-about" id="about-awei" aria-label="關於阿瑋"><div class="aw-in"><p class="aw-eye">ABOUT / 關於阿瑋</p><div class="aw-grid"><img src="../img/awei.webp" width="480" height="640" alt="江嘉瑋，資產規劃阿瑋" loading="lazy"><div><h2>有資產，<br>也要有生活的選擇。</h2><p class="aw-role">江嘉瑋｜資產規劃阿瑋<br>資產規劃顧問・退休現金流規劃</p><p class="aw-intro">我協助有房、有資產的人，整理負債、改善現金流，提早規劃退休。從盤點房產、投資與每月收支開始，安排適合自己的下一步。</p><div class="aw-svc"><h3>海外所得配置 × 現金流規劃</h3><p>可評估海外所得型態的配息配置，同時檢視稅務與可運用現金流。具體商品的所得性質，依商品文件及實際分配來源確認。</p><p class="aw-small">依現行規定，全戶全年海外所得達100萬元，須全數計入基本所得額；加計其他法定項目後，全戶基本所得額未達750萬元，無須繳納個人基本稅額。750萬元是基本所得額門檻，並非每筆海外配息皆免稅，亦不代表免除來源國稅負。</p></div><div class="aw-svc"><h3>投資紀錄 × 銀行財力整理</h3><p>協助整理投資持有明細、配息入帳與所得資料，提供銀行作為財力及還款能力審核的佐證；資產與收入的認列方式、比例及期間，依各銀行規定。</p></div><div class="aw-act"><a class="aw-btn" href="https://lin.ee/UzWQ1bb" target="_blank" rel="noopener noreferrer">預約一對一資產諮詢 ↗</a><a class="aw-btn aw-sec" href="https://www.instagram.com/show_time0718/" target="_blank" rel="noopener noreferrer">追蹤 IG ↗</a></div><p class="aw-note">先了解你的資產、負債與生活目標，再討論配置。<br>稅務來源：<a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/basic-tax-question/oversea-income/awYgOG9" target="_blank" rel="noopener noreferrer">財政部海外所得問答 ↗</a>　財力參考：<a href="https://www.sc.com/tw/personal-loan/articles/what-is-income-proof/" target="_blank" rel="noopener noreferrer">銀行財力文件說明 ↗</a></p></div></div></div></section>
+<!-- 阿瑋簡介 end -->
+<script>
 const $=id=>document.getElementById(id), val=id=>$(id).value.trim()===''?NaN:Number($(id).value), fmt=n=>Math.round(n).toLocaleString('zh-TW'), money=n=>'NT$ '+fmt(n), signed=n=>(n>=0?'+':'−')+money(Math.abs(n)), pay=(p,r,n)=>r===0?p/n:p*(r/1200)/(-Math.expm1(-n*Math.log1p(r/1200)));
 let mortgage=null,fx=null;
 function calc(){const p=val('principal')*10000,y=val('years'),r=val('rate'),d=val('delta'),n=Math.round(y*12);mortgage=null;if([p,y,r,d].every(Number.isFinite)&&p>=0&&p<=1e10&&n>=1&&n<=600&&r>=0&&r<=100&&r+d>=0&&r+d<=100){let a=pay(p,r,n),b=pay(p,r+d,n),diff=b-a;mortgage={p,y:n/12,r,newRate:r+d,a,b,diff};$('mort').innerHTML='<div class="grid"><div>原月付<div class="num">'+money(a)+'</div></div><div>調整後月付<div class="num">'+money(b)+'</div></div></div><p>每月差額</p><div class="big">'+signed(diff)+'</div><p>一年差額（12期）：'+signed(diff*12)+'</p>';}else{$('mort').innerHTML='<p class="error">請輸入有效本金、年期與利率，調整後利率不可小於零。</p>';}
