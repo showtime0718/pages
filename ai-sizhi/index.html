@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《四隻 AI 員工對照表：先開哪隻？》｜AI 一人公司實驗室</title>
+<meta name="description" content="Muse、ChatGPT Dots、Grok Bot、OpenBot 四隻 AI 員工對照：台灣能不能開、每月多少、第一步點哪裡，另附開好後第一句可以貼的指令。">
+<style>
+  :root{
+    --bg:#f7f3ec; --card:#ffffff; --ink:#1f1d1a; --muted:#6b655c;
+    --accent:#e8692c; --accent-ink:#ffffff; --line:#e6dfd3; --soft:#fdf0e8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .topbar{background:var(--ink);color:#fff;font-size:14px}
+  .topbar a{display:block;padding:12px 20px;text-align:center;text-decoration:none}
+  .topbar b{color:var(--accent)}
+  header{padding:48px 0 24px}
+  .series{display:inline-block;font-size:13px;letter-spacing:.05em;color:var(--accent);
+    background:var(--soft);padding:4px 12px;border-radius:999px;font-weight:600}
+  h1{font-size:30px;line-height:1.35;margin:16px 0 12px}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .how{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:15px}
+  .how ol{margin:6px 0 0;padding-left:20px}
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+  nav.toc a{font-size:14px;text-decoration:none;background:var(--card);border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px}
+  section.cat{padding-top:28px}
+  h2{font-size:21px;margin:0 0 4px}
+  .cat-note{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .p-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+  .p-title{font-weight:700;font-size:16px}
+  .p-num{color:var(--accent);margin-right:6px}
+  .p pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;
+    background:#faf8f4;border-radius:10px;padding:10px 12px;color:#2b2925}
+  button.copy{flex:none;border:0;background:var(--ink);color:#fff;font-size:13px;padding:6px 12px;
+    border-radius:8px;cursor:pointer}
+  button.copy.done{background:var(--accent)}
+  .tip{font-size:14px;color:var(--muted);margin:24px 0 0;padding:14px 16px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0}
+  .sales{margin:48px 0 0;background:var(--ink);color:#fff;border-radius:20px;padding:32px 24px}
+  .sales h2{font-size:24px;color:#fff;margin-bottom:8px}
+  .sales .promise{font-size:17px;color:#f3d9c9;margin:0 0 20px}
+  .sales h3{font-size:16px;margin:24px 0 8px;color:var(--accent)}
+  .sales ul{margin:0;padding-left:20px}
+  .sales li{margin-bottom:6px}
+  .price{margin:24px 0 8px;font-size:15px;color:#d9d2c7}
+  .price b{font-size:26px;color:#fff}
+  .cta{display:block;text-align:center;background:var(--accent);color:var(--accent-ink);text-decoration:none;
+    font-weight:700;font-size:18px;padding:16px;border-radius:12px;margin-top:12px}
+  .small{font-size:13px;color:#b8b0a4;margin-top:10px;text-align:center}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:32px 0 48px}
+
+  .star{display:inline-block;font-size:12px;background:var(--soft);color:var(--accent);padding:1px 8px;border-radius:999px;margin-left:6px;font-weight:600;vertical-align:middle}
+  .ex{margin-top:10px;font-size:14px;border:1px dashed var(--accent);border-radius:10px;padding:10px 12px;background:#fffaf6}
+  .ex b{color:var(--accent)}
+  .ex pre{background:none;padding:0;margin-top:4px;font-size:14px}
+  .stats{display:flex;gap:10px;margin:18px 0}
+  .stats div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .stats b{display:block;font-size:22px;color:var(--accent)}
+  .stats span{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="topbar"><a href="https://www.instagram.com/wayne_fq/">每天拆 1 個 AI 省時技巧 → <b>追蹤 IG @wayne_fq</b></a></div>
+
+<div class="wrap">
+  <header>
+    <span class="series">AI 一人公司實驗室｜AI 工具清單</span>
+    <h1>《四隻 AI 員工對照表：先開哪隻？》</h1>
+    <p class="lead">四隻不用全開。先用免費的 Muse，把每天重複的事丟給它，用熟了、真的不夠，再加下一隻。下面是台灣能不能開、每月多少、第一步點哪裡，最後附上開好之後可以直接貼的指令。</p>
+    <div class="stats">
+      <div><b>4</b><span>隻 AI 員工</span></div>
+      <div><b>6</b><span>句指令</span></div>
+      <div><b>1</b><span>隻先開就好</span></div>
+    </div>
+    
+    <div class="how">
+      <b>怎麼用最有效</b>
+      <ol>
+        <li>先看總表，只挑一隻。沒有特別需求，就從 Muse 開始。</li>
+        <li>照那一隻的「第一步」點進官網，認明網址再登入或下載。</li>
+        <li>開好之後複製下面對應的指令，把【中括號】換成你自己的事。</li>
+      </ol>
+    </div>
+    <nav class="toc" id="toc"></nav>
+  </header>
+
+  <style>
+  .cmp{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px;margin:10px 0 24px}
+  .cmp th,.cmp td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+  .cmp th{font-size:13px;color:var(--muted)}
+  .cmp tr:last-child td{border-bottom:0}
+  .cmp td:first-child{font-weight:700;white-space:nowrap}
+  .ag{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+  .ag h3{margin:0 0 4px;font-size:18px}
+  .ag dl{margin:0}
+  .ag dt{font-size:13px;color:var(--accent);font-weight:700;margin-top:10px}
+  .ag dd{margin:2px 0 0;line-height:1.7;overflow-wrap:anywhere}
+  .ag a{color:var(--accent);font-weight:700}
+  </style>
+  <section class="cat" id="table">
+    <h2>總表：一眼看完四隻</h2>
+    <table class="cmp">
+      <tr><th>哪一隻</th><th>台灣能開嗎</th><th>每月多少</th></tr>
+      <tr><td>① Muse</td><td>可以</td><td>有免費版</td></tr>
+      <tr><td>② Dots</td><td>可以，分批開放</td><td>20 美金<br>（含在 Plus）</td></tr>
+      <tr><td>③ Grok Bot</td><td>可以訂</td><td>30 美金起</td></tr>
+      <tr><td>④ OpenBot</td><td>可以下載</td><td>個人用免費</td></tr>
+    </table>
+    <h2>一隻一隻看：第一步點哪裡</h2>
+    <div class="ag"><h3>① Muse（Meta）｜先開這隻</h3><dl>
+      <dt>適合</dt><dd>生活雜事、訂行程、填表單、每天固定要做的事。</dd>
+      <dt>台灣能不能開</dt><dd>可以，Meta 12 月已在台灣正式推出，限 18 歲以上。momo、Klook 這類在地合作功能是陸續開放，不一定馬上都有。</dd>
+      <dt>每月多少</dt><dd>多數日常功能免費。用量不夠才升級，網頁版約 NT$530 或 NT$2,700；手機 App 內訂閱比較貴。</dd>
+      <dt>第一步</dt><dd>打開 <a href="https://muse.ai" target="_blank" rel="noopener">muse.ai</a>，或在 App Store、Google Play 下載 Muse → 用 Facebook 或 Instagram 帳號登入 → 先只連一個服務。</dd>
+    </dl></div>
+    <div class="ag"><h3>② Dots（ChatGPT）｜想要背景盯專案</h3><dl>
+      <dt>適合</dt><dd>平常就用 ChatGPT，想要它在背景一直追進度。</dd>
+      <dt>台灣能不能開</dt><dd>台灣在 ChatGPT 支援名單裡，但 Plus 是分批開放，限 18 歲以上。看不到就是還沒輪到，不用為了它重辦帳號。</dd>
+      <dt>每月多少</dt><dd>含在 ChatGPT Plus，每月 20 美金（台灣約 NT$690）。免費版和 Go 沒有。</dd>
+      <dt>第一步</dt><dd>電腦打開 <a href="https://chatgpt.com/dots" target="_blank" rel="noopener">chatgpt.com/dots</a>；手機先把 ChatGPT App 更新到最新版，再從側欄點「Dots」。手機瀏覽器不支援。</dd>
+    </dl></div>
+    <div class="ag"><h3>③ Grok Bot（xAI）｜想組一支 AI 團隊</h3><dl>
+      <dt>適合</dt><dd>想讓好幾個 Bot 各管一件事。</dd>
+      <dt>台灣能不能開</dt><dd>台灣網頁可以訂閱，有台幣價格。官方文件沒有列出國家清單，付款前先看結帳頁。</dd>
+      <dt>每月多少</dt><dd>Premium 每月 30 美金起（台灣約 NT$1,040）。免費版和 8 美金的 Plus 都不含。網路上寫的「20 美金 Cursor Pro」是舊方案，只有原本就在訂的人能繼續用。</dd>
+      <dt>第一步</dt><dd>先確認方案是 Premium 以上 → 打開 <a href="https://grok.com/product/bot" target="_blank" rel="noopener">grok.com/product/bot</a> 下載 → 按「Sign in」登入，它會自動建好第一個 Bot。</dd>
+    </dl></div>
+    <div class="ag"><h3>④ OpenBot｜想省錢，裝自己電腦</h3><dl>
+      <dt>適合</dt><dd>已經在付 ChatGPT 或 Claude，也願意自己動手安裝。</dd>
+      <dt>台灣能不能開</dt><dd>官網直接下載，Mac、Windows、Linux 都有。你的 ChatGPT 或 Claude 帳號能用就行。</dd>
+      <dt>每月多少</dt><dd>個人用免費。拿來工作或接案要買授權，官網標價每月 10 歐元起。ChatGPT 或 Claude 的訂閱費另計。</dd>
+      <dt>第一步</dt><dd>打開 <a href="https://openbot.run/download" target="_blank" rel="noopener">openbot.run/download</a> 下載 → 安裝 → 連接你的 ChatGPT（Codex）或 Claude（Claude Code）。</dd>
+      <dt>別裝錯</dt><dd>這裡講的是 <b>openbot.run</b>。另一個 open.bot 是 CopilotKit 做的，同名但不同產品，帳號和教學都不通用。</dd>
+    </dl></div>
+  </section>
+
+  <main id="list"></main>
+
+  <p class="tip">小提醒：資料在 2026 年 12 月 31 日整理。台幣金額取自台灣媒體和教學網站的整理，價格和開放範圍都可能會改，付款前以官網結帳頁為準。</p>
+
+  <section class="sales" id="join">
+    <h2>AI 一人公司實驗室</h2>
+    <p class="promise">一個人、一支手機，用 AI 把短影音和日常工作都做完。</p>
+    <h3>裡面會有什麼</h3>
+    <ul>
+      <li><b>完整提示詞庫</b>：短影音、上班族工作、接案，持續更新。</li>
+      <li><b>我的短影音 AI 工作流</b>：從選題到發片，實際操作一步一步示範。</li>
+      <li><b>每週一次直播</b>：新工具實測，現場幫你改腳本。</li>
+      <li><b>作業與交流區</b>：把你的影片貼上來，我和同學一起給建議。</li>
+    </ul>
+    <h3>想第一時間知道？</h3>
+    <ul>
+      <li>追蹤 IG @wayne_fq，開放當天會在限時動態公布。</li>
+      <li>私訊我「社群」加入候補名單，開放時先通知你並給早鳥價。</li>
+    </ul>
+    <a class="cta" href="https://ig.me/m/wayne_fq">私訊「社群」加入候補 →</a>
+  </section>
+
+  <footer>© 阿瑋｜AI 一人公司實驗室 · IG @wayne_fq</footer>
+</div>
+
+<script>
+const DATA = [
+ {id:"pick", name:"還是不知道選哪隻？", note:"先貼這句，讓你現在用的 AI 幫你判斷。ChatGPT、Claude 都可以。", items:[
+  {t:"叫 AI 幫我選，只選一隻", p:"我想開一個 AI 代理，請幫我從下面四個裡選一個，只能選一個。\n1. Muse：有免費版，適合生活雜事、訂行程、填表單\n2. ChatGPT Dots：要 ChatGPT Plus，適合在背景追專案進度\n3. Grok Bot：每月 30 美金起，適合分角色、組一支 AI 團隊\n4. OpenBot：裝在自己電腦，用現有的 ChatGPT 或 Claude 訂閱\n\n我的狀況：\n- 每天重複在做的事：【列 3 件】\n- 已經在付費的 AI：【例如 ChatGPT Plus／沒有】\n- 每月最多願意多花：【金額】\n- 主要用：【手機／電腦】\n\n先問我最多 3 個問題，再告訴我選哪一個、為什麼，以及哪些情況下我根本不用多開。"}
+ ]},
+ {id:"muse", name:"① Muse 開好後，第一件交給它的事", note:"先給它一件每天都要做的小事。會送出、付款、刪除的，先叫它停下來問你。", items:[
+  {t:"每天固定整理一次", p:"每天早上【8 點】幫我做這件事：【例如：整理今天的行程和待辦】。\n用 5 行以內回報，最重要的放第一行。\n只整理給我看，不要替我回覆、送出或付款。需要我決定的，另外列出來問我。"},
+  {t:"訂行程、填表單前先比較", p:"我要【事情，例如：訂 1 月 15 日台北到高雄的住宿】，預算【金額】，條件是【條件】。\n先找 3 個選項，列出價格、優缺點和連結。\n等我選好再填資料。送出和付款前一定要停下來讓我確認。"}
+ ]},
+ {id:"dots", name:"② Dots 開好後，第一件交給它的事", note:"它的強項是在背景一直追，所以給它一個還在進行中的專案。", items:[
+  {t:"背景盯專案進度", p:"幫我追這個專案：【專案名稱】，截止日是【日期】。\n相關資料在：【檔案、信箱或對話】。\n每【週一早上】回報三件事：完成了什麼、卡在哪裡、這週我要做哪一件。\n有新進度或快到期才通知我，沒有變化就不用吵我。不要替我寄信給別人。"}
+ ]},
+ {id:"grok", name:"③ Grok Bot 開好後，第一件交給它的事", note:"先用一個 Bot 把一件事做對，再加第二個角色。", items:[
+  {t:"先設一個角色", p:"你是我的【角色，例如：資料蒐集員】，只負責【一件事】。\n資料來源只用：【網站或檔案】。\n交給我的格式：【例如：5 點摘要，每點附連結】。\n不確定的地方直接寫「不確定」，不要自己補。\n先做一次給我看，我說可以，再設成【每天／每週】自動做。"}
+ ]},
+ {id:"openbot", name:"④ OpenBot 裝好後，第一件交給它的事", note:"⚠️ 官方有提醒：同意啟用後，它能直接讀寫檔案、執行指令，不會每一步都問你。先備份，並用測試資料夾試。", items:[
+  {t:"先用測試資料夾試一次", p:"這次只能動這個資料夾：【測試資料夾路徑】，其他地方不要讀也不要改。\n請把裡面的檔案依【類型／日期】分類，先列出你打算怎麼搬，等我說「可以」再動手。\n不要刪除任何檔案。做完列出你改了哪些。"}
+ ]}
+];
+
+const toc = document.getElementById('toc');
+const list = document.getElementById('list');
+let n = 0;
+function copyText(text, btn) {
+  const done = () => { btn.textContent = '已複製'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = '複製'; btn.classList.remove('done'); }, 1500); };
+  if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, () => fallback()); } else fallback();
+  function fallback() { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+}
+DATA.forEach(cat => {
+  const a = document.createElement('a');
+  a.href = '#' + cat.id; a.textContent = cat.name;
+  toc.appendChild(a);
+  const sec = document.createElement('section');
+  sec.className = 'cat'; sec.id = cat.id;
+  const h = document.createElement('h2'); h.textContent = cat.name; sec.appendChild(h);
+  const note = document.createElement('p'); note.className = 'cat-note'; note.textContent = cat.note; sec.appendChild(note);
+  cat.items.forEach(it => {
+    n++;
+    const d = document.createElement('div'); d.className = 'p';
+    d.innerHTML = '<div class="p-head"><span class="p-title"><span class="p-num"></span><span class="t"></span></span><button class="copy" type="button">複製</button></div><pre></pre>';
+    d.querySelector('.p-num').textContent = String(n).padStart(2, '0');
+    d.querySelector('.t').textContent = it.t;
+    if (it.star) { const s = document.createElement('span'); s.className = 'star'; s.textContent = '我最常用'; d.querySelector('.p-title').appendChild(s); }
+    d.querySelector('pre').textContent = it.p;
+    if (it.ex) { const e = document.createElement('div'); e.className = 'ex';
+      e.innerHTML = '<b>範例輸出</b><pre></pre>'; e.querySelector('pre').textContent = it.ex; d.appendChild(e); }
+    const btn = d.querySelector('button');
+    btn.addEventListener('click', () => copyText(it.p, btn));
+    sec.appendChild(d);
+  });
+  list.appendChild(sec);
+});
+</script>
+</body>
+</html>
