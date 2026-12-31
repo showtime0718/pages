@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark">
+<title>房貸試算｜兩種繳法，30年後差多少？</title>
+<meta name="description" content="填你家的貸款，看本息一起還、只繳利息把差額拿去投資，最後差多少。">
+<meta property="og:title" content="房貸試算｜兩種繳法，30年後差多少？">
+<meta property="og:description" content="填你家的貸款，看本息一起還、只繳利息把差額拿去投資，最後差多少。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://showtime0718.github.io/pages/mortgage-principal.html">
+<style>
+:root{--bg:#fff;--ink:#151515;--muted:#555;--soft:#f1f1ef;--card:#fff;--line:#c9c9c5;--accent:#ffe600;--strong:#222;--on-strong:#fff;--danger:#a82020;--sans:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--ink:#f5f5f5;--muted:#bcbcbc;--soft:#242424;--card:#191919;--line:#565656;--strong:#f2f2f2;--on-strong:#151515;--danger:#ffadad}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
+main{max-width:640px;margin:auto;padding:18px 16px 48px}
+.brand{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.brand a{color:var(--muted);font-weight:500}
+h1{font-size:clamp(25px,7.4vw,40px);line-height:1.3;margin:22px 0 8px;font-weight:900}
+mark{background:var(--accent);color:#111;padding:0 4px}
+.intro{margin:0 0 20px;color:var(--muted);font-size:16px}
+section{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px 15px;margin-bottom:22px}
+h2{font-size:21px;line-height:1.4;margin:0 0 14px;font-weight:800}
+.f{display:grid;grid-template-columns:1fr 150px;align-items:center;gap:4px 12px;margin-bottom:11px}
+.f label{font-size:16px;font-weight:700}
+.f small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.w{position:relative}
+.w input{width:100%;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:700 20px var(--sans);text-align:right;padding:0 40px 0 8px}
+.w span{position:absolute;right:12px;top:12px;font-size:15px;color:var(--muted)}
+input[aria-invalid=true]{border:2px solid var(--danger)}
+:focus-visible{outline:3px solid #777;outline-offset:2px}
+.err{color:var(--danger);font-size:14px;margin:0 0 10px}.err:empty{display:none}
+.out{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:16px}
+.say{font-size:18px;margin:0 0 12px}
+.big{font-size:clamp(36px,11vw,50px);line-height:1.15;font-weight:900;display:block;margin:2px 0;font-variant-numeric:tabular-nums}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.vs div{background:var(--soft);border-radius:10px;padding:11px 10px;font-size:14px}
+.vs b{display:block;white-space:nowrap;font-size:clamp(18px,5.8vw,30px);line-height:1.3;font-variant-numeric:tabular-nums}
+.vs .hot{background:var(--accent);color:#111}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:9px 0;font-size:15px}
+dt{color:var(--muted)}dd{margin:0;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+button,.dl{display:block;width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 16px var(--sans);cursor:pointer;text-align:center;text-decoration:none;padding:11px}
+.carry{margin-bottom:14px}
+.dl{background:var(--strong);color:var(--on-strong)}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0}
+footer{margin-top:26px;font-size:15px}
+.tb{width:100%;border-collapse:collapse;font-size:15px}.tb th,.tb td{padding:9px 4px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.tb th:first-child,.tb td:first-child{text-align:left}.tb thead th{border:0;color:var(--muted);font-size:13px;white-space:normal}.tb .neg{color:var(--danger)}
+h3{font-size:16px;margin:18px 0 4px}
+</style>
+</head>
+<body><main>
+<div class="brand"><span>阿瑋</span><a href="https://www.instagram.com/show_time0718/" target="_blank" rel="noopener">回到 IG</a></div>
+<h1>同一筆房貸，<br><mark>兩種繳法差多少？</mark></h1>
+<p class="intro">把格子裡的數字改成你家的，下面會自動算好。填的數字只留在你的手機，不會傳出去。</p>
+<section><h2>① 影片裡的算法</h2>
+<div class="f"><label for="p">貸款金額</label><div class="w"><input id="p" inputmode="decimal" value="1600"><span>萬</span></div></div>
+<div class="f"><label for="r">房貸利率</label><div class="w"><input id="r" inputmode="decimal" value="2.55"><span>%</span></div></div>
+<div class="f"><label for="n">貸款年限</label><div class="w"><input id="n" inputmode="decimal" value="30"><span>年</span></div></div>
+<div class="f"><label for="k">假設投資一年報酬率</label><div class="w"><input id="k" inputmode="decimal" value="6"><span>%</span></div></div>
+<p class="err" id="err" role="alert"></p>
+<div class="out" aria-live="polite">
+<dl><div><dt>A 本金利息一起還</dt><dd id="pa"></dd></div><div><dt>B 只繳利息</dt><dd id="pb"></dd></div><div><dt>B 每個月拿去投資</dt><dd id="d"></dd></div></dl>
+<p class="say" id="say" style="margin-top:14px"></p>
+<dl><div><dt>B 投資累積到</dt><dd id="pot"></dd></div><div><dt>B 還掉貸款本金</dt><dd id="debt"></dd></div><div><dt>如果差額都花掉了</dt><dd id="spent"></dd></div></dl></div>
+<p class="note">這是假設寬限期每次到期都談得下來、一路只繳利息。A、B 每個月拿出來的錢一樣多。</p>
+</section>
+<section><h2>② 寬限期只談到幾年呢？</h2>
+<p class="intro">寬限期通常只有幾年。到期要跟銀行再談，或轉貸到別家，才能繼續只繳利息。談不下來，就要開始還本金，月付會變高。</p>
+<div class="f"><label for="g">只繳利息幾年<small>之後開始還本金</small></label><div class="w"><input id="g" inputmode="decimal" value="5"><span>年</span></div></div>
+<div class="out" aria-live="polite"><p class="say" id="say2"></p>
+<dl><div><dt>寬限期內月付</dt><dd id="g1"></dd></div><div><dt>到期後月付</dt><dd id="g2"></dd></div><div><dt>到期時投資有</dt><dd id="g3"></dd></div></dl></div>
+<p class="note">到期後，每個月一樣只拿出 A 的月付金額，不夠的部分從投資裡面領出來補。轉貸的手續費、設定費沒有算進去。</p>
+</section>
+<section><h2>③ 報酬率不一樣，結果差多少</h2>
+<table class="tb"><thead><tr><th>一年報酬率</th><th>一路只繳利息</th><th id="th">只繳利息 5 年</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="say" id="even" style="margin:14px 0 0;font-size:16px"></p>
+<p class="note">表格是貸款還清後，B 比 A 多（或少）的錢。</p>
+</section>
+<p class="note">用每月複利計算，房貸利率和報酬率都當作每年不變，實際會有高有低。這是試算，核貸和寬限期以銀行為準。</p>
+<footer>算完傳給正在繳房貸的另一半。有問題回 <a href="https://www.instagram.com/show_time0718/" target="_blank" rel="noopener">IG</a> 問我，記得追蹤我。</footer>
+<noscript>請開啟 JavaScript 才能試算。</noscript>
+</main>
+<script>
+function pmt(P,i,n){return i===0?P/n:P*i/(1-Math.pow(1+i,-n))}
+// 每月固定拿出 A 的月付；前 g 個月只繳利息，之後本息攤還，差額進出投資帳戶
+function plan(P,r,n,k,g){
+  const i=r/1200,j=k/1200,a=pmt(P,i,n),b=P*i,after=g<n?pmt(P,i,n-g):0;
+  let pot=0,peak=0,out=0;
+  for(let t=1;t<=n;t++){pot=(pot>0?pot*(1+j):pot)+a-(t<=g?b:after);if(t===g)peak=pot;if(pot<-1&&!out&&t>g)out=t}
+  return {a,b,after,pot,peak,out,net:g<n?pot:pot-P};
+}
+if(typeof document!=='undefined'){
+const $=id=>document.getElementById(id);
+const R={p:[1,100000,'貸款金額'],r:[0,15,'房貸利率'],n:[1,40,'貸款年限'],k:[0,15,'報酬率'],g:[0,40,'只繳利息幾年']};
+const wan=x=>Math.round(x/1e4).toLocaleString('zh-TW')+' 萬',yuan=x=>Math.round(x).toLocaleString('zh-TW')+' 元';
+const O=['pa','pb','d','pot','debt','spent','g1','g2','g3'];
+const say=(el,a,big,z)=>{const b=document.createElement('b');b.className='big';b.textContent=big;$(el).replaceChildren(a,b,z)};
+const cmp=x=>x>=0?'B 手上比 A 多':'B 反而比 A 少';
+function run(){
+  const v={},bad=[];
+  for(const f in R){const el=$(f),[lo,hi,name]=R[f],t=el.value.normalize('NFKC').replace(/[,\s]/g,''),x=t===''?NaN:Number(t),ok=x>=lo&&x<=hi;
+    el.setAttribute('aria-invalid',String(!ok));if(!ok)bad.push(name+'請填 '+lo.toLocaleString()+' 到 '+hi.toLocaleString());v[f]=x}
+  if(!bad.length&&v.g>v.n){bad.push('只繳利息的年數不能超過貸款年限');$('g').setAttribute('aria-invalid','true')}
+  $('err').textContent=bad.join('；');
+  if(bad.length){$('say').textContent=$('say2').textContent='先把數字改好';O.forEach(o=>$(o).textContent='－');$('tb').replaceChildren();$('even').textContent='';return}
+  const P=v.p*1e4,n=Math.round(v.n*12),g=Math.round(v.g*12),x=plan(P,v.r,n,v.k,n),y=plan(P,v.r,n,v.k,g);
+  $('pa').textContent='每月 '+yuan(x.a);$('pb').textContent='每月 '+yuan(x.b);$('d').textContent='每月 '+yuan(x.a-x.b);
+  say('say',`${v.n} 年後，兩邊貸款都還清，${cmp(x.net)}`,wan(Math.abs(x.net)),'');
+  $('pot').textContent=wan(x.pot);$('debt').textContent='－'+wan(P);$('spent').textContent='還欠 '+wan(P);
+  say('say2',`只繳利息 ${v.g} 年，${v.n} 年後貸款還清，${cmp(y.net)}`,wan(Math.abs(y.net)),y.out?`投資大約第 ${Math.ceil(y.out/12)} 年就領完，之後每個月要自己多補錢。`:'');
+  $('g1').textContent=g?yuan(y.b):'沒有寬限期';$('g2').textContent=g<n?yuan(y.after):'－';$('g3').textContent=wan(y.peak);
+  $('th').textContent=`只繳利息 ${v.g} 年`;
+  $('tb').replaceChildren(...[...new Set([0,2,4,6,8,v.k])].sort((a,b)=>a-b).map(k=>{const tr=document.createElement('tr');
+    [k+'%',...[n,g].map(q=>plan(P,v.r,n,k,q).net)].forEach((c,ix)=>{const td=document.createElement('td');td.textContent=ix?(Math.round(c/1e4)>0?'多 ':Math.round(c/1e4)<0?'少 ':'')+wan(Math.abs(c)):c;if(ix&&Math.round(c/1e4)<0)td.className='neg';tr.append(td)});return tr}));
+  $('even').textContent=`投資一年報酬要超過房貸利率 ${v.r}%，只繳利息才會比較划算。`;
+}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',run));run();
+}
+</script>
+</body></html>
