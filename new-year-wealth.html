@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>2027 你最容易從哪裡獲得財富？</title>
+<meta name="description" content="元旦早上要出門，你第一個拿哪一個？選一個，看看你家的錢最容易從哪裡來。">
+<meta name="theme-color" content="#fbf6ee">
+<meta property="og:title" content="2027 你最容易從哪裡獲得財富？">
+<meta property="og:description" content="四樣東西，你第一個拿哪一個？先選，別說答案。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://showtime0718.github.io/pages/new-year-wealth.html">
+<meta property="og:image" content="https://showtime0718.github.io/pages/img/new-year-wealth/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--paper:#fbf6ee;--ink:#1f2a44;--red:#c8452a;--sand:#f3e6d3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.in{max-width:620px;margin:auto;padding:0 20px}
+h1,h2{font-weight:900;line-height:1.3;margin:0;text-wrap:balance}h1{font-size:clamp(30px,8.2vw,42px)}h2{font-size:clamp(26px,7vw,36px)}
+h3{font-size:18px;margin:26px 0 4px;color:var(--red);font-weight:900}p{margin:0}
+#hi{color:var(--red);font-weight:700;margin-bottom:6px}
+#ask{padding-block:36px}#ask .sub{margin-top:10px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:48px}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.opts button{background:#fff;border:2px solid var(--sand);border-radius:16px;padding:8px 8px 12px;font-weight:900}
+.opts img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;margin-bottom:8px}
+.opts [aria-pressed=true]{border-color:var(--red)}
+#ans,#pair{background:var(--sand);padding-block:40px}
+#ans img{display:block;width:180px;aspect-ratio:1;object-fit:cover;border-radius:16px;margin-bottom:18px}
+#ans h2+p{margin-top:12px}
+#say{font-size:22px;font-weight:900;line-height:1.5}
+#send{padding-block:40px}#send h2+p,#pair h2+p{margin-top:12px}
+#msg{background:#fff;border:2px solid var(--sand);border-radius:16px;padding:16px;margin-top:18px;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.go{display:block;width:100%;margin-top:14px;background:var(--ink);color:#fff;border-radius:16px;font-weight:900;font-size:18px;min-height:56px}
+.go.alt{background:none;color:var(--ink);border:2px solid var(--ink)}
+#ok{min-height:28px;margin-top:8px;font-weight:700}
+#him{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+#him button{background:#fff;border:2px solid transparent;border-radius:14px;font-weight:900;padding:8px 4px;line-height:1.35}#him [aria-pressed=true]{border-color:var(--red)}
+#duo{margin-top:18px;font-size:20px;font-weight:700;line-height:1.6}
+#again{background:none;text-decoration:underline;text-underline-offset:4px;padding:0;margin-top:14px}
+footer{padding-block:28px 8px;font-size:15px}.ig{display:block;margin-top:14px;padding:14px;text-align:center;border-radius:16px;background:var(--red);color:#fff;font-weight:900;font-size:17px;text-decoration:none}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body>
+<main>
+<section id="ask"><div class="in"><p id="hi" hidden>有人把這題傳給你，想看你選哪一個。</p><h1>2027，你最容易從哪裡獲得財富？</h1><p class="sub">元旦早上要出門，玄關有四樣東西，你第一個拿哪一個？憑直覺選就好。</p><div class="opts" id="opts"></div></div></section>
+<div id="res" hidden>
+<section id="ans" tabindex="-1"><div class="in"><img id="pic" alt=""><h2 id="who"></h2><p id="mean"></p><h3>容易漏掉的地方</h3><p id="leak"></p><h3>今年先做這一件</h3><p id="todo"></p><h3>今晚可以對家裡那個人說</h3><p id="say"></p></div></section>
+<section id="send"><div class="in"><h2>家裡那個人會選哪一個？</h2><p>先別說你選什麼。把這題傳給他，等他選完再回來看下面。</p><p id="msg"></p><button class="go" id="share" hidden>傳給他測</button><button class="go" id="copy">複製，傳給他測</button><p id="ok" role="status"></p></div></section>
+<section id="pair"><div class="in"><h2>他選好了，<br>你們兩個合起來是這樣</h2><p>他選了哪一個？</p><div id="him"></div><p id="duo" role="status"></p><button id="again">換一個答案看看</button></div></section>
+</div>
+<footer><div class="in">這題是我自己編的，好玩就好。你們家真正的答案，在你們今晚聊的那十分鐘裡。<a class="ig" href="https://www.instagram.com/show_time0718/" target="_blank" rel="noopener">追蹤我的 IG</a></div></footer>
+</main>
+<!-- 阿瑋簡介 start -->
+<style>
+.aw-about,.aw-about *{all:revert;box-sizing:border-box}
+.aw-about{display:block;background:#24221f;color:#f4ecdf;padding:56px 0 60px;margin:36px 0 0;text-align:left;font:400 16px/1.8 -apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.aw-about .aw-in{max-width:1080px;margin:auto;padding:0 28px}
+.aw-about h2,.aw-about h3,.aw-about p{margin:0}
+.aw-about .aw-eye{font-size:12px;font-weight:700;letter-spacing:.15em;color:#d8ae76;margin-bottom:22px}
+.aw-about .aw-grid{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:start}
+.aw-about img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#fff;border-radius:3px;filter:saturate(.75)}
+.aw-about h2{font-size:clamp(30px,4vw,43px);line-height:1.35;letter-spacing:-.03em;font-weight:700}
+.aw-about .aw-role{font-size:13px;color:#d8ae76;margin:13px 0 22px}
+.aw-about .aw-intro{color:#d7cdbf}
+.aw-about .aw-svc{padding:22px 0;border-bottom:1px solid #514a41}
+.aw-about h3{font-size:18px;line-height:1.35;color:#d8ae76;margin-bottom:10px;font-weight:700}
+.aw-about .aw-svc p{font-size:14px;color:#d0c6b7}
+.aw-about .aw-svc .aw-small{font-size:12px;color:#b0a28f;margin-top:10px}
+.aw-about .aw-act{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.aw-about .aw-btn{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:12px 22px;border-radius:4px;background:#d8ae76;color:#24221f;text-decoration:none;border:1px solid #d8ae76;font-weight:700;font-size:14px}
+.aw-about .aw-btn.aw-sec{background:transparent;border-color:#786850;color:#e0c9a8}
+.aw-about .aw-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.aw-about .aw-note{font-size:12px;color:#aa9e8b;line-height:1.9;margin-top:17px}
+.aw-about .aw-note a{color:#d8ae76}
+@media(max-width:760px){.aw-about .aw-in{padding:0 20px}.aw-about .aw-grid{grid-template-columns:1fr;gap:25px}.aw-about img{width:150px;height:180px;object-position:top}.aw-about .aw-intro{font-size:15px}.aw-about .aw-btn{flex:1 1 auto}}
+</style>
+<section class="aw-about" id="about-awei" aria-label="關於阿瑋"><div class="aw-in"><p class="aw-eye">ABOUT / 關於阿瑋</p><div class="aw-grid"><img src="img/awei.webp" width="480" height="640" alt="江嘉瑋，資產規劃阿瑋" loading="lazy"><div><h2>有資產，<br>也要有生活的選擇。</h2><p class="aw-role">江嘉瑋｜資產規劃阿瑋<br>資產規劃顧問・退休現金流規劃</p><p class="aw-intro">我協助有房、有資產的人，整理負債、改善現金流，提早規劃退休。從盤點房產、投資與每月收支開始，安排適合自己的下一步。</p><div class="aw-svc"><h3>海外所得配置 × 現金流規劃</h3><p>可評估海外所得型態的配息配置，同時檢視稅務與可運用現金流。具體商品的所得性質，依商品文件及實際分配來源確認。</p><p class="aw-small">依現行規定，全戶全年海外所得達100萬元，須全數計入基本所得額；加計其他法定項目後，全戶基本所得額未達750萬元，無須繳納個人基本稅額。750萬元是基本所得額門檻，並非每筆海外配息皆免稅，亦不代表免除來源國稅負。</p></div><div class="aw-svc"><h3>投資紀錄 × 銀行財力整理</h3><p>協助整理投資持有明細、配息入帳與所得資料，提供銀行作為財力及還款能力審核的佐證；資產與收入的認列方式、比例及期間，依各銀行規定。</p></div><div class="aw-act"><a class="aw-btn" href="https://lin.ee/UzWQ1bb" target="_blank" rel="noopener noreferrer">預約一對一資產諮詢 ↗</a><a class="aw-btn aw-sec" href="https://www.instagram.com/show_time0718/" target="_blank" rel="noopener noreferrer">追蹤 IG ↗</a></div><p class="aw-note">先了解你的資產、負債與生活目標，再討論配置。<br>稅務來源：<a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/basic-tax-question/oversea-income/awYgOG9" target="_blank" rel="noopener noreferrer">財政部海外所得問答 ↗</a>　財力參考：<a href="https://www.sc.com/tw/personal-loan/articles/what-is-income-proof/" target="_blank" rel="noopener noreferrer">銀行財力文件說明 ↗</a></p></div></div></div></section>
+<!-- 阿瑋簡介 end -->
+
+<script>{
+const URL_='https://showtime0718.github.io/pages/new-year-wealth.html',$=i=>document.getElementById(i),P='img/new-year-wealth/';
+const D=[
+{k:'A',n:'舊鑰匙',w:'你的財富，在你已經有的東西裡',m:'你不用每次都從零開始。房子、存款、以前做過的決定，有些放著很久沒打開看了。',l:'東西有了就安心，一放好幾年沒整理。',t:'打開房貸帳單，看三個數字：利率多少、還剩幾年、每個月繳多少。沒有房貸，就把家裡所有帳戶列成一張表。',s:'「家裡有哪些帳戶，我們一起列一次好不好？」',g:'記得家裡已經有什麼',b:'放著好幾年沒整理'},
+{k:'B',n:'一包種子',w:'你的財富，在時間裡',m:'別人急著看結果，你願意等。你適合慢慢來、每個月都放一點的錢。',l:'想等準備好再開始，結果種子一直放在口袋裡。',t:'設一筆發薪日隔天的自動轉帳，金額小到你不會心痛。三個月後，再決定要不要加。',s:'「我們每個月先留一點，當以後退休用的，好嗎？」',g:'有耐心，等得住',b:'又說下個月再開始'},
+{k:'C',n:'新球鞋',w:'你的財富，在你的本事裡',m:'你坐不住，願意多走一步。加薪、接案、換跑道，機會常常是你走出去才碰到的。',l:'賺得到，也花得快。哪天腳停下來，錢就跟著停。',t:'今年第一筆多出來的錢，年終、獎金、加薪都算，先留一半，剩下的再決定怎麼花。',s:'「這次年終先留一半，剩下的我們帶小孩出去玩。」',g:'願意往外走，把錢賺回來',b:'錢一進來就想花'},
+{k:'D',n:'一壺熱茶',w:'你的財富，在家裡那個人身上',m:'你出門會想到替別人也倒一杯。家裡的錢有兩個人一起看，你就不用一個人猜。',l:'怕傷感情，錢的事放在心裡，自己一個人扛。',t:'這週找十分鐘，兩個人各自寫下今年最想完成的一件事，寫完交換看。只寫一件，不翻去年的帳。',s:'「今年你最想完成哪件事？先寫下來，我們交換看。」',g:'會找對方一起看',b:'怕吵架不敢開口'}];
+$('opts').innerHTML=D.map((d,i)=>`<button data-i="${i}" aria-pressed="false"><img src="${P+d.k}.jpg" width="500" height="500" alt="">${d.k} ${d.n}</button>`).join('');
+$('him').innerHTML=D.map((d,i)=>`<button data-i="${i}" aria-pressed="false">${d.k}<br>${d.n.replace(/^一[包壺]/,'')}</button>`).join('');
+const text=()=>'元旦早上要出門，你第一個拿哪一個？換你選，先別跟我說答案：\n'+URL_+'#for-you';
+$('msg').textContent=text();
+const mark=(id,i)=>document.querySelectorAll('#'+id+' button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+let cur=null,him=null;
+function duo(){mark('him',him);if(him===null){$('duo').textContent='';return}const a=D[cur],b=D[him];
+ $('duo').textContent=cur===him?`你們選了一樣的。強項一樣：${a.g}。要小心的也一樣，就是${a.b}。今年先約好，由誰來提醒。`:`你${a.g}。他${b.g}。你${a.b}的時候，讓他提醒你。他${b.b}的時候，換你提醒他。`}
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;him=null;const d=D[cur];mark('opts',cur);duo();
+ $('pic').src=P+d.k+'.jpg';$('pic').alt=d.n;$('who').innerHTML=d.w.replace('，','，<br>');$('mean').textContent=d.m;$('leak').textContent=d.l;$('todo').textContent=d.t;$('say').textContent=d.s;
+ $('res').hidden=false;$('ok').textContent='';setTimeout(()=>{$('ans').scrollIntoView();$('ans').focus({preventScroll:true})},250)};
+$('him').onclick=e=>{const b=e.target.closest('button');if(b){him=+b.dataset.i;duo()}};
+$('again').onclick=()=>$('ask').scrollIntoView();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('ok').textContent='複製好了，貼到 LINE 傳給他。'}catch{getSelection().selectAllChildren($('msg'));$('ok').textContent='已經幫你選起來，長按就能複製。'}};
+if(navigator.share){$('share').hidden=false;$('copy').className='go alt';$('copy').textContent='複製文字和連結';$('share').onclick=()=>navigator.share({text:text()}).catch(()=>{})}
+const route=()=>{$('hi').hidden=location.hash!=='#for-you'};route();addEventListener('hashchange',route);
+}</script></body></html>
