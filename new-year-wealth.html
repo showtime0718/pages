@@ -41,15 +41,20 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #duo{margin-top:18px;font-size:20px;font-weight:700;line-height:1.6}
 #again{background:none;text-decoration:underline;text-underline-offset:4px;padding:0;margin-top:14px}
 footer{padding-block:28px 8px;font-size:15px}.ig{display:block;margin-top:14px;padding:14px;text-align:center;border-radius:16px;background:var(--red);color:#fff;font-weight:900;font-size:17px;text-decoration:none}
+#all{padding-block:40px 8px}#list{margin-top:14px;border-top:2px solid var(--sand)}details{border-bottom:2px solid var(--sand)}
+summary{display:flex;align-items:center;gap:14px;padding:12px 0;cursor:pointer;font-weight:900;font-size:19px;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";margin-left:auto;color:var(--red)}[open] summary::after{content:"－"}summary img{width:64px;height:64px;border-radius:10px;object-fit:cover}
+summary small{display:block;font-size:16px;font-weight:400}summary:focus-visible{outline:3px solid var(--red)}details p{padding-bottom:10px}b{color:var(--red)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style></head><body>
 <main>
 <section id="ask"><div class="in"><p id="hi" hidden>有人把這題傳給你，想看你選哪一個。</p><h1>2027，你最容易從哪裡獲得財富？</h1><p class="sub">元旦早上要出門，玄關有四樣東西，你第一個拿哪一個？憑直覺選就好。</p><div class="opts" id="opts"></div></div></section>
 <div id="res" hidden>
-<section id="ans" tabindex="-1"><div class="in"><img id="pic" alt=""><h2 id="who"></h2><p id="mean"></p><h3>容易漏掉的地方</h3><p id="leak"></p><h3>今年先做這一件</h3><p id="todo"></p><h3>今晚可以對家裡那個人說</h3><p id="say"></p></div></section>
+<section id="ans" tabindex="-1"><div class="in"><img id="pic" alt=""><h2 id="who"></h2><h3>為什麼是這個</h3><p id="why"></p><p id="mean" style="margin-top:10px"></p><h3>容易漏掉的地方</h3><p id="leak"></p><h3>今年先做這一件</h3><p id="todo"></p><h3>今晚可以對家裡那個人說</h3><p id="say"></p></div></section>
 <section id="send"><div class="in"><h2>家裡那個人會選哪一個？</h2><p>先別說你選什麼。把這題傳給他，等他選完再回來看下面。</p><p id="msg"></p><button class="go" id="share" hidden>傳給他測</button><button class="go" id="copy">複製，傳給他測</button><p id="ok" role="status"></p></div></section>
 <section id="pair"><div class="in"><h2>他選好了，<br>你們兩個合起來是這樣</h2><p>他選了哪一個？</p><div id="him"></div><p id="duo" role="status"></p><button id="again">換一個答案看看</button></div></section>
+<section id="all"><div class="in"><h2>四個答案一次看</h2><div id="list"></div></div></section>
 </div>
 <footer><div class="in">這題是我自己編的，好玩就好。你們家真正的答案，在你們今晚聊的那十分鐘裡。<a class="ig" href="https://www.instagram.com/show_time0718/" target="_blank" rel="noopener">追蹤我的 IG</a></div></footer>
 </main>
@@ -83,11 +88,12 @@ footer{padding-block:28px 8px;font-size:15px}.ig{display:block;margin-top:14px;p
 <script>{
 const URL_='https://showtime0718.github.io/pages/new-year-wealth.html',$=i=>document.getElementById(i),P='img/new-year-wealth/';
 const D=[
-{k:'A',n:'舊鑰匙',w:'你的財富，在你已經有的東西裡',m:'你不用每次都從零開始。房子、存款、以前做過的決定，有些放著很久沒打開看了。',l:'東西有了就安心，一放好幾年沒整理。',t:'打開房貸帳單，看三個數字：利率多少、還剩幾年、每個月繳多少。沒有房貸，就把家裡所有帳戶列成一張表。',s:'「家裡有哪些帳戶，我們一起列一次好不好？」',g:'記得家裡已經有什麼',b:'放著好幾年沒整理'},
-{k:'B',n:'一包種子',w:'你的財富，在時間裡',m:'別人急著看結果，你願意等。你適合慢慢來、每個月都放一點的錢。',l:'想等準備好再開始，結果種子一直放在口袋裡。',t:'設一筆發薪日隔天的自動轉帳，金額小到你不會心痛。三個月後，再決定要不要加。',s:'「我們每個月先留一點，當以後退休用的，好嗎？」',g:'有耐心，等得住',b:'又說下個月再開始'},
-{k:'C',n:'新球鞋',w:'你的財富，在你的本事裡',m:'你坐不住，願意多走一步。加薪、接案、換跑道，機會常常是你走出去才碰到的。',l:'賺得到，也花得快。哪天腳停下來，錢就跟著停。',t:'今年第一筆多出來的錢，年終、獎金、加薪都算，先留一半，剩下的再決定怎麼花。',s:'「這次年終先留一半，剩下的我們帶小孩出去玩。」',g:'願意往外走，把錢賺回來',b:'錢一進來就想花'},
-{k:'D',n:'一壺熱茶',w:'你的財富，在家裡那個人身上',m:'你出門會想到替別人也倒一杯。家裡的錢有兩個人一起看，你就不用一個人猜。',l:'怕傷感情，錢的事放在心裡，自己一個人扛。',t:'這週找十分鐘，兩個人各自寫下今年最想完成的一件事，寫完交換看。只寫一件，不翻去年的帳。',s:'「今年你最想完成哪件事？先寫下來，我們交換看。」',g:'會找對方一起看',b:'怕吵架不敢開口'}];
+{k:'A',n:'舊鑰匙',w:'你的財富，在你已經有的東西裡',y:'鑰匙能打開的，都是原本就屬於你的門。你先拿它，表示出門前你會先確認家裡的東西還在。',m:'你不用每次都從零開始。房子、存款、以前做過的決定，有些放著很久沒打開看了。',l:'東西有了就安心，一放好幾年沒整理。',t:'打開房貸帳單，看三個數字：利率多少、還剩幾年、每個月繳多少。沒有房貸，就把家裡所有帳戶列成一張表。',s:'「家裡有哪些帳戶，我們一起列一次好不好？」',g:'記得家裡已經有什麼',b:'放著好幾年沒整理'},
+{k:'B',n:'一包種子',w:'你的財富，在時間裡',y:'四樣東西裡，只有種子今天拿了沒有用，要等。你還是先拿它，表示你看的是以後。',m:'別人急著看結果，你願意等。你適合慢慢來、每個月都放一點的錢。',l:'想等準備好再開始，結果種子一直放在口袋裡。',t:'設一筆發薪日隔天的自動轉帳，金額小到你不會心痛。三個月後，再決定要不要加。',s:'「我們每個月先留一點，當以後退休用的，好嗎？」',g:'有耐心，等得住',b:'又說下個月再開始'},
+{k:'C',n:'新球鞋',w:'你的財富，在你的本事裡',y:'球鞋要穿上、走出去才有用。你先拿它，表示你相信機會在門外，坐在家裡等不到。',m:'你坐不住，願意多走一步。加薪、接案、換跑道，機會常常是你走出去才碰到的。',l:'賺得到，也花得快。哪天腳停下來，錢就跟著停。',t:'今年第一筆多出來的錢，年終、獎金、加薪都算，先留一半，剩下的再決定怎麼花。',s:'「這次年終先留一半，剩下的我們帶小孩出去玩。」',g:'願意往外走，把錢賺回來',b:'錢一進來就想花'},
+{k:'D',n:'一壺熱茶',w:'你的財富，在家裡那個人身上',y:'那壺茶旁邊有兩個杯子。你先拿它，表示你出門的時候，心裡已經多算了一個人。',m:'你出門會想到替別人也倒一杯。家裡的錢有兩個人一起看，你就不用一個人猜。',l:'怕傷感情，錢的事放在心裡，自己一個人扛。',t:'這週找十分鐘，兩個人各自寫下今年最想完成的一件事，寫完交換看。只寫一件，不翻去年的帳。',s:'「今年你最想完成哪件事？先寫下來，我們交換看。」',g:'會找對方一起看',b:'怕吵架不敢開口'}];
 $('opts').innerHTML=D.map((d,i)=>`<button data-i="${i}" aria-pressed="false"><img src="${P+d.k}.jpg" width="500" height="500" alt="">${d.k} ${d.n}</button>`).join('');
+$('list').innerHTML=D.map(d=>`<details><summary><img src="${P+d.k}.jpg" width="500" height="500" alt="" loading="lazy"><span>${d.k} ${d.n}<small>${d.w.replace('你的財富，','')}</small></span></summary><p>${d.y}</p><p>${d.m}</p><p><b>容易漏掉：</b>${d.l}</p><p><b>今年先做：</b>${d.t}</p></details>`).join('');
 $('him').innerHTML=D.map((d,i)=>`<button data-i="${i}" aria-pressed="false">${d.k}<br>${d.n.replace(/^一[包壺]/,'')}</button>`).join('');
 const text=()=>'元旦早上要出門，你第一個拿哪一個？換你選，先別跟我說答案：\n'+URL_+'#for-you';
 $('msg').textContent=text();
@@ -96,7 +102,7 @@ let cur=null,him=null;
 function duo(){mark('him',him);if(him===null){$('duo').textContent='';return}const a=D[cur],b=D[him];
  $('duo').textContent=cur===him?`你們選了一樣的。強項一樣：${a.g}。要小心的也一樣，就是${a.b}。今年先約好，由誰來提醒。`:`你${a.g}。他${b.g}。你${a.b}的時候，讓他提醒你。他${b.b}的時候，換你提醒他。`}
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;him=null;const d=D[cur];mark('opts',cur);duo();
- $('pic').src=P+d.k+'.jpg';$('pic').alt=d.n;$('who').innerHTML=d.w.replace('，','，<br>');$('mean').textContent=d.m;$('leak').textContent=d.l;$('todo').textContent=d.t;$('say').textContent=d.s;
+ $('pic').src=P+d.k+'.jpg';$('pic').alt=d.n;$('who').innerHTML=d.w.replace('，','，<br>');$('why').textContent=d.y;$('mean').textContent=d.m;$('leak').textContent=d.l;$('todo').textContent=d.t;$('say').textContent=d.s;
  $('res').hidden=false;$('ok').textContent='';setTimeout(()=>{$('ans').scrollIntoView();$('ans').focus({preventScroll:true})},250)};
 $('him').onclick=e=>{const b=e.target.closest('button');if(b){him=+b.dataset.i;duo()}};
 $('again').onclick=()=>$('ask').scrollIntoView();
