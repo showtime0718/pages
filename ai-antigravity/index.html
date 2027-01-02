@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免費做動畫影片，只要 4 步｜AI 一人公司實驗室</title>
+<meta name="description" content="Google Antigravity 加 HyperFrames、FFmpeg、Whisper：開資料夾放錄音、打字叫它裝工具、丟 3 支喜歡的影片做風格表、用錄音照風格表做直式影片。4 步每步點開都有可複製的設定指令。">
+<style>
+  :root{--bg:#f7f3ec;--card:#ffffff;--ink:#1f1d1a;--muted:#6b655c;--accent:#e8692c;--line:#e6dfd3;--soft:#fdf0e8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .topbar{background:var(--ink);color:#fff;font-size:14px}
+  .topbar a{display:block;padding:12px 20px;text-align:center;text-decoration:none}
+  .topbar b{color:var(--accent)}
+  header{padding:48px 0 8px}
+  .series{display:inline-block;font-size:13px;letter-spacing:.05em;color:var(--accent);background:var(--soft);padding:4px 12px;border-radius:999px;font-weight:600}
+  h1{font-size:30px;line-height:1.35;margin:16px 0 12px}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .stats{display:flex;gap:10px;margin:18px 0}
+  .stats div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .stats b{display:block;font-size:22px;color:var(--accent)}
+  .stats span{font-size:13px;color:var(--muted)}
+  .how{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:15px}
+  .how ol{margin:6px 0 0;padding-left:20px}
+  section.cat{padding-top:28px}
+  h2{font-size:21px;margin:0 0 4px}
+  .cat-note{color:var(--muted);font-size:14px;margin:0 0 14px}
+  details.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  details.step summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none}
+  details.step summary::-webkit-details-marker{display:none}
+  details.step summary .num{color:var(--accent);margin-right:6px}
+  details.step summary .open-hint{float:right;font-size:13px;color:var(--muted);font-weight:400}
+  details.step[open ] summary .open-hint{display:none}
+  .step-body{margin-top:10px}
+  .step-body p{margin:0 0 10px;font-size:15px}
+  .step pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;background:#faf8f4;border-radius:10px;padding:12px;color:#2b2925}
+  button.copy{border:0;background:var(--ink);color:#fff;font-size:13px;padding:6px 12px;border-radius:8px;cursor:pointer;margin-top:10px}
+  button.copy.done{background:var(--accent)}
+  .tip{font-size:14px;color:var(--muted);margin:24px 0 0;padding:14px 16px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0}
+  .sales{margin:48px 0 0;background:var(--ink);color:#fff;border-radius:20px;padding:32px 24px}
+  .sales .tag{font-size:13px;letter-spacing:.08em;color:var(--accent);font-weight:700}
+  .sales h2{font-size:24px;color:#fff;margin:8px 0}
+  .sales p{margin:0 0 14px;color:#e8e0d4}
+  .cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:16px;border-radius:12px;margin-top:16px}
+  .small{font-size:13px;color:#b8b0a4;margin-top:12px;text-align:center}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:32px 0 48px}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="https://www.instagram.com/wayne_fq/">每天拆 1 個 AI 省時技巧 → <b>追蹤 IG @wayne_fq</b></a></div>
+<div class="wrap">
+  <header>
+    <span class="series">AI 一人公司實驗室｜免費資料包</span>
+    <h1>免費做動畫影片，只要 4 步</h1>
+    <p class="lead">不用先學剪輯軟體。Google Antigravity 當指揮，HyperFrames 做動畫畫面、FFmpeg 輸出影片、Whisper 把你的錄音變成字幕時間軸。你只要準備一段錄音，照下面 4 步打字交代，每步點開都有可以直接複製的設定指令，把【中括號】換成你自己的就好。</p>
+    <div class="stats">
+      <div><b>4</b><span>步完成</span></div>
+      <div><b>3</b><span>個工具</span></div>
+      <div><b>1</b><span>段錄音開做</span></div>
+    </div>
+    <div class="how">
+      <b>先講清楚，順序不要換</b>
+      <ol>
+        <li>先開資料夾、放錄音，工具才有地方工作。</li>
+        <li>再叫它裝好 3 個工具，裝之前先讓它講清楚要裝什麼。</li>
+        <li>丟 3 支你喜歡的影片，先做出風格表，不要直接開做。</li>
+        <li>最後用錄音照風格表做，先看一小段預覽再做完整支。</li>
+      </ol>
+    </div>
+  </header>
+
+  <section class="cat">
+    <h2>4 步設定指令</h2>
+    <p class="cat-note">這是填空示範版：複製後把【中括號】換掉就能貼給 Antigravity。完整的技能檔案和進階交代法在社群裡，這頁先讓你把第一支做出來。</p>
+
+    <details class="step" open>
+      <summary><span class="num">01</span>開資料夾，放錄音素材<span class="open-hint">點開看指令 ↓</span></summary>
+      <div class="step-body">
+        <p>先在電腦開一個新資料夾，把你的錄音放進去，再用 Antigravity 打開這個資料夾，貼下面這句。</p>
+        <pre>我要用這個資料夾做一支直式動畫影片，請先幫我整理好工作區：
+1. 建立 audio（放錄音）、reference（放參考影片）、output（放成品）三個子資料夾。
+2. 檢查 audio 裡的錄音檔【檔名，例如：voice.m4a】能不能正常讀取，告訴我長度幾秒。
+3. 不要刪除、不要改名我原本的檔案。
+整理好之後，回報資料夾結構和錄音長度，先不要開始做影片。</pre>
+        <button class="copy" type="button">複製這句</button>
+      </div>
+    </details>
+
+    <details class="step">
+      <summary><span class="num">02</span>打字叫它裝 HyperFrames＋FFmpeg＋Whisper<span class="open-hint">點開看指令 ↓</span></summary>
+      <div class="step-body">
+        <p>不用自己找安裝檔。直接打字叫它裝，但先讓它講清楚要裝什麼、從哪裡來，你點頭它再動手。</p>
+        <pre>請幫我把做動畫影片需要的 3 個工具裝好並檢查能不能用：
+1. HyperFrames：做動畫畫面用。
+2. FFmpeg：輸出和合成影片用。
+3. Whisper：把錄音轉成有時間軸的字幕用。
+
+動手之前，先告訴我：每個工具會從哪裡下載、會不會改到我電腦的其他設定、需要我給什麼權限。等我回「可以」再開始裝。
+裝好之後逐一回報版本，並各跑一個最小測試證明能用。任何一個裝不起來，直接告訴我卡在哪，不要假裝裝好了。</pre>
+        <button class="copy" type="button">複製這句</button>
+      </div>
+    </details>
+
+    <details class="step">
+      <summary><span class="num">03</span>丟 3 支喜歡的影片，做風格表<span class="open-hint">點開看指令 ↓</span></summary>
+      <div class="step-body">
+        <p>把 3 支你喜歡的影片放進 reference 資料夾。先讓它拆風格、寫成一張表，之後每一支都照這張表做，畫面才不會每支長不一樣。</p>
+        <pre>reference 資料夾裡有 3 支我喜歡的影片【檔名或連結】，請看完之後幫我做一張風格表，存成 style-guide.md，內容包含：
+1. 字幕：位置、大小、顏色、一次出現幾行。
+2. 畫面：配色、背景、角色或圖卡放在哪裡、畫面密度（擠還是空）。
+3. 節奏：幾秒換一個畫面、轉場怎麼接、有沒有音效和背景音樂。
+4. 封面：標題放哪、多大、第一眼先看到什麼。
+
+只學風格和做法，不要複製裡面的台詞和畫面內容。寫好先給我看，我確認之後再用這張表做影片。</pre>
+        <button class="copy" type="button">複製這句</button>
+      </div>
+    </details>
+
+    <details class="step">
+      <summary><span class="num">04</span>用錄音照風格表，做直式影片<span class="open-hint">點開看指令 ↓</span></summary>
+      <div class="step-body">
+        <p>最後一步：錄音是主角，畫面跟著你講的話走。先做一小段預覽，確認對了再做完整支，才不會整支做完才發現字幕對不上。</p>
+        <pre>現在用 audio 裡的錄音【檔名】，照 style-guide.md 的風格表，做一支直式動畫影片：
+1. 先用 Whisper 把錄音轉成逐字稿和時間軸，字幕照我實際講的話，不要自己改詞。
+2. 用 HyperFrames 做 1080x1920 的動畫畫面，我講到哪、畫面就證明到哪；重要文字避開畫面右側和底部，不要被平台介面擋住。
+3. 用 FFmpeg 輸出成 MP4，放到 output 資料夾。
+
+先只做開頭【15 秒】預覽給我看，附上幾個關鍵畫面的截圖。我說可以，再把整支做完；做完回報檔案位置和影片長度。</pre>
+        <button class="copy" type="button">複製這句</button>
+      </div>
+    </details>
+
+    <p class="tip">小提醒：第一支先求做得出來，不要一開始就追求完美。預覽那 15 秒如果字幕對不上、畫面太空或太擠，直接打字告訴它改哪裡，改到你點頭再做完整支。</p>
+  </section>
+
+  <section class="sales" id="join">
+    <div class="tag">ABOUT — 介紹</div>
+    <h2>我是阿瑋，一個人用 AI 做完團隊的事</h2>
+    <p>我離開家族企業，一個人出來做自媒體。沒有團隊、沒有剪輯師，寫腳本、做影片、經營 IG 和 TikTok，全部靠 AI 工具把事情做完。</p>
+    <p><b>AI Video Lab｜AI 短影音實驗室</b>：陪跑實作社群，不是買了就放著的課程。每週拆一個實作、每日技巧完整版、作業交上來我親自回饋。這頁的完整技能檔案和進階交代法，也在裡面。</p>
+    <a class="cta" href="https://www.skool.com/ai-video-labai-8100">加入 AI 短影音實驗室 →</a>
+    <div class="small">— 阿瑋，IG @wayne_fq，TikTok @cancerpapawei</div>
+  </section>
+
+  <footer>© 阿瑋｜AI 一人公司實驗室 · IG @wayne_fq</footer>
+</div>
+<script>
+document.querySelectorAll('details.step').forEach(function(step){
+  var btn = step.querySelector('button.copy');
+  var pre = step.querySelector('pre');
+  btn.addEventListener('click', function(){
+    var done = function(){ btn.textContent = '已複製'; btn.classList.add('done');
+      setTimeout(function(){ btn.textContent = '複製這句'; btn.classList.remove('done'); }, 1500); };
+    if (navigator.clipboard) { navigator.clipboard.writeText(pre.textContent).then(done, function(){ fallback(); }); } else fallback();
+    function fallback(){ var ta = document.createElement('textarea'); ta.value = pre.textContent;
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+  });
+});
+</script>
+</body>
+</html>
